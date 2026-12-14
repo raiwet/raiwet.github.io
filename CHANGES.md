@@ -1,5 +1,10 @@
 # Cleanup notes: raiwet.ca
 
+## December 13, 2026 update
+- The footer wrench turns steel grey on hover (the heart still turns red).
+- The QR Code page text stays on one line unless the screen is too narrow.
+
+
 Nothing looks different: every page was checked against screenshots taken
 before the cleanup (phone and desktop, light and dark, two colour schemes).
 All commented-out sections (Dischorus link, extra social icons) are kept.

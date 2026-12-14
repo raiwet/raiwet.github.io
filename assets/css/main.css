@@ -181,6 +181,10 @@ a, a:visited {
 	transition: all 0.6s;
 }
 
+.footer:hover .fa-wrench {
+	color: rgb(140, 149, 160);  /* steel grey */
+}
+
 .footer:hover .fa-heart {
 	color: rgb(221, 23, 16);
 }
@@ -223,10 +227,9 @@ a, a:visited {
 }
 
 .qr-details-text {
-	display: flex;
-	justify-content: center;
+	display: block;
 	width: 100%;
-	max-width: 375px;
+	text-wrap: balance;  /* one line when it fits; even lines when it has to wrap */
 }
 
 /* ── Phones and narrow windows ──────────────── */
