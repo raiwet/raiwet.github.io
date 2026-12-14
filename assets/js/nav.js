@@ -80,7 +80,7 @@ const navLinks = [
 		share.addEventListener('click', async () => {
 			const url = new URL(location.href);
 			url.searchParams.delete('scheme');
-			const data = { title: document.title, url: url.toString() };
+			const data = { title: document.title, url: url.toString().replace(/=(?=&|$)/g, '') };  // ?favourites= → ?favourites
 			try {
 				if (navigator.share) {
 					await navigator.share(data);
