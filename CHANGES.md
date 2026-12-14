@@ -3,6 +3,8 @@
 ## December 13, 2026 update
 - The footer wrench turns steel grey on hover (the heart still turns red).
 - Resume and Playlists open in the same tab.
+- The browser-tab icon (favicon) now matches the day's colours on every page
+  (homepage, QR code, resume, playlists). favicon.ico stays as the fallback.
 - The QR Code page text stays on one line unless the screen is too narrow.
 
 

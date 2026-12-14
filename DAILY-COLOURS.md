@@ -32,3 +32,12 @@ Add ?scheme=NAME to either address:
   back to violet.
 
 The original logo files in assets/svg are untouched (still used for link previews).
+
+## Favicon
+
+The little icon in the browser tab is redrawn each day in that scheme's
+`--logo-1` and `--logo-2` colours (by `assets/js/scheme.js`), so it follows the
+schemes automatically, including any you add. `assets/ico/favicon.ico` is
+still used if JavaScript is off, and for the icon a phone saves to its home
+screen, which can't change.
+
