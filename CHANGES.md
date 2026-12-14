@@ -1,0 +1,72 @@
+# Cleanup notes: raiwet.ca
+
+Nothing looks different: every page was checked against screenshots taken
+before the cleanup (phone and desktop, light and dark, two colour schemes).
+All commented-out sections (Dischorus link, extra social icons) are kept.
+
+## Fixes
+- Added `<!DOCTYPE html>`, `lang="en"` and `<meta charset>`. Without the doctype,
+  browsers drew the pages in old "quirks mode". The footer used to rely on that
+  to sit at the bottom of the screen; a `min-height` rule now does it properly.
+- Share button: the script loaded with `async`, so it could run before the
+  button existed and fail. It now loads with `defer`. Where a browser can't
+  open a share sheet (most desktops), it copies the link instead.
+- Removed a stray `</a>` inside the Share button.
+- Removed duplicated link-preview tags (og:url, og:title, og:description,
+  og:image were each listed twice; the second set was ignored).
+- twitter:creator was "chaelraiwet" with no @; now "@michaelraiwet".
+- Email, phone and contact-card links no longer open an empty new tab.
+- Footer wheat icon used the "regular" style, which this site doesn't load;
+  switched to the solid style, which is what was already being shown.
+
+## Tidying
+- Uses Font Awesome's minified stylesheets (smaller downloads).
+- The QR page no longer loads the brand-icon stylesheet (it has no brand icons).
+- main.css reorganized into labelled sections. Removed unused rules
+  (.biog with its test colours, .content, .content-item), invalid values
+  (`align-items: top`, `margin-right: 0 0.2rem`, `box-shadow: 0`),
+  an old Internet Explorer setting, and repeated transitions.
+- Logo SVGs: removed leftover editor attributes and duplicate ids.
+- Added labels for screen readers on the icon-only social links, and hid
+  decorative icons from them. Added alt text to the QR code image.
+
+## Round 2
+- LinkedIn link updated to linkedin.com/in/raiwet (matches the resume).
+- Removed all Twitter/X tags and the commented-out Twitter link.
+- Link previews: added og:site_name, og:locale and og:image:alt (used by
+  iMessage, Facebook, LinkedIn, Threads, Mastodon, Bluesky, Discord, Slack).
+- Added a commented-out Mastodon `fediverse:creator` tag, ready to switch on
+  with the Mastodon link.
+- QR page: "add it into your Contact List" -> "add it to your contacts".
+
+## Round 3: privacy
+- Phone ("Message") button commented out, so it's easy to bring back.
+- Contact card (assets/vcard/michael-raiwet.vcf): removed phone number and
+  birthday.
+- QR code (assets/png/michael-raiwet-vcard.png): regenerated with the same
+  contact details minus phone number and birthday. Tested: it scans.
+
+## Round 4
+- Icons are now inline SVGs instead of Font Awesome fonts: about 18 KB
+  instead of about 590 KB per visit, and they look the same. See ICONS.md
+  for adding new ones. The whole assets/font-awesome folder can be deleted.
+- Google Analytics removed (script tag and tracking code).
+- Contact card and QR code: removed the inactive Michael Raiwet Consulting
+  name, email and website, and added your LinkedIn. The QR code is
+  regenerated and tested.
+
+## Round 5
+- schemes.css: dark-mode colours now apply on screen only, so printed pages
+  (like the resume PDF) always use the light version of the day's scheme.
+
+## Round 6
+- schemes.css: new --accent-color-shade in every scheme (a deeper shade of
+  the accent; a lighter one in dark mode). The resume uses it for its second
+  colour, so upload this before the resume update.
+
+## Round 7
+- The top navigation now lives in one place: assets/js/nav.js (the buttons)
+  and assets/css/nav.css (the look). The homepage and raiwet.ca/playlists both
+  use it, so a change there updates both. The QR page uses nav.css too.
+- The Share button moved into nav.js and shares whichever page you're on.
+  assets/js/script.js is no longer used and can be deleted.

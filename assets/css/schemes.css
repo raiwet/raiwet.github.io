@@ -1,0 +1,263 @@
+/* ─────────────────────────────────────────────
+   Colour schemes, shared by raiwet.ca and raiwet.ca/resume
+   One scheme is picked each day by /assets/js/scheme.js.
+   Every block sets the same variables:
+     --accent-color       buttons, highlights, hovers
+     --accent-color-alt   secondary accent
+     --accent-color-grey  button background, rules, bullets, footer
+     --logo-1 … --logo-4  the four shades in the logo
+     --bg                 page background
+   Dark versions apply on screen only; printing always uses the light one.
+   To add a scheme: copy a light block and a dark block, rename them,
+   and add the name to the list in /assets/js/scheme.js.
+   ───────────────────────────────────────────── */
+
+html {
+	--bg: #ffffff;
+	--text: rgba(0, 0, 0, 0.8);
+}
+
+
+/* Violet: the original purple and blue */
+html, html[data-scheme="violet"] {
+	--accent-color: #562ad9;
+	--accent-color-alt: #004aff;
+	--accent-color-grey: #c0bec5;
+	--logo-1: #562bd9;
+	--logo-2: #6a2bd9;
+	--logo-3: #286fc3;
+	--logo-4: #2b7ad9;
+	--accent-color-shade: #381b8d;
+}
+
+/* Prairie: wheat gold and sky blue */
+html[data-scheme="prairie"] {
+	--accent-color: #a35f00;
+	--accent-color-alt: #2f80c8;
+	--accent-color-grey: #d3ccbe;
+	--logo-1: #c98a06;
+	--logo-2: #e0a526;
+	--logo-3: #2f74bd;
+	--logo-4: #3d8bd9;
+	--accent-color-shade: #6a3e00;
+}
+
+/* Ocean: blue and teal */
+html[data-scheme="ocean"] {
+	--accent-color: #1858c8;
+	--accent-color-alt: #0c8a9e;
+	--accent-color-grey: #bcc5d3;
+	--logo-1: #1d5fd1;
+	--logo-2: #3478ea;
+	--logo-3: #0c8496;
+	--logo-4: #17a0b5;
+	--accent-color-shade: #103982;
+}
+
+/* Ember: red-orange and magenta */
+html[data-scheme="ember"] {
+	--accent-color: #c0361a;
+	--accent-color-alt: #b0236b;
+	--accent-color-grey: #d2c4c0;
+	--logo-1: #d03a1a;
+	--logo-2: #e85a2c;
+	--logo-3: #a8205f;
+	--logo-4: #c93a7e;
+	--accent-color-shade: #7d2311;
+}
+
+/* Forest: green and teal */
+html[data-scheme="forest"] {
+	--accent-color: #1d7346;
+	--accent-color-alt: #0f6e78;
+	--accent-color-grey: #c0cac3;
+	--logo-1: #1f7a4a;
+	--logo-2: #2f9a5e;
+	--logo-3: #0e6872;
+	--logo-4: #168592;
+	--accent-color-shade: #134b2e;
+}
+
+/* Dusk: magenta and indigo */
+html[data-scheme="dusk"] {
+	--accent-color: #a8237f;
+	--accent-color-alt: #4b3bc7;
+	--accent-color-grey: #cdc0cb;
+	--logo-1: #b4258c;
+	--logo-2: #cf3fa6;
+	--logo-3: #4b3bc7;
+	--logo-4: #6252dd;
+	--accent-color-shade: #6d1753;
+}
+
+/* Coral: coral and mint */
+html[data-scheme="coral"] {
+	--accent-color: #b8432c;
+	--accent-color-alt: #1f9e78;
+	--accent-color-grey: #e3d0ca;
+	--logo-1: #ee6f58;
+	--logo-2: #ff8559;
+	--logo-3: #3fc59c;
+	--logo-4: #82fcd4;
+	--accent-color-shade: #782c1d;
+}
+
+/* Graphite: dark grey monotone */
+html[data-scheme="graphite"] {
+	--accent-color: #3c3c42;
+	--accent-color-alt: #6b6b73;
+	--accent-color-grey: #cfcfd3;
+	--logo-1: #3c3c42;
+	--logo-2: #5c5c64;
+	--logo-3: #2a2a2e;
+	--logo-4: #48484f;
+	--accent-color-shade: #76767b;
+}
+
+/* Canola: canola yellow and field green */
+html[data-scheme="canola"] {
+	--accent-color: #4a7a0e;
+	--accent-color-alt: #b98a00;
+	--accent-color-grey: #d6d6bf;
+	--logo-1: #e8b800;
+	--logo-2: #ffd21f;
+	--logo-3: #4d8c1a;
+	--logo-4: #66a82a;
+	--accent-color-shade: #304f09;
+}
+
+/* Midnight: navy and periwinkle */
+html[data-scheme="midnight"] {
+	--accent-color: #283593;
+	--accent-color-alt: #5c6bc0;
+	--accent-color-grey: #c3c7d9;
+	--logo-1: #3949ab;
+	--logo-2: #5c6fe0;
+	--logo-3: #1a237e;
+	--logo-4: #283593;
+	--accent-color-shade: #1a2260;
+}
+
+/* Clay: terracotta and sand */
+html[data-scheme="clay"] {
+	--accent-color: #a0482a;
+	--accent-color-alt: #b07438;
+	--accent-color-grey: #d8c9bc;
+	--logo-1: #b5562f;
+	--logo-2: #cf6e42;
+	--logo-3: #c98b4e;
+	--logo-4: #ddaa6f;
+	--accent-color-shade: #682f1b;
+}
+
+/* Aurora: northern-lights green and pink */
+html[data-scheme="aurora"] {
+	--accent-color: #0a7f62;
+	--accent-color-alt: #c22a5f;
+	--accent-color-grey: #bfd2cc;
+	--logo-1: #12b886;
+	--logo-2: #20c997;
+	--logo-3: #d6336c;
+	--logo-4: #e64980;
+	--accent-color-shade: #065340;
+}
+
+
+@media screen and (prefers-color-scheme: dark) {
+	html {
+		--text: rgba(255, 255, 255, 0.8);
+	}
+
+
+	html, html[data-scheme="violet"] {
+		--accent-color: #4822b6;
+		--accent-color-shade: #886fd0;
+		--accent-color-grey: #4a3b72;
+		--bg: #10082a;
+	}
+
+	html[data-scheme="prairie"] {
+		--accent-color: #8a5000;
+		--accent-color-shade: #b38d59;
+		--accent-color-grey: #4d3f27;
+		--bg: #17110a;
+	}
+
+	html[data-scheme="ocean"] {
+		--accent-color: #1a4ba8;
+		--accent-color-shade: #6a8ac6;
+		--accent-color-grey: #2e4068;
+		--bg: #06112a;
+	}
+
+	html[data-scheme="ember"] {
+		--accent-color: #a82e15;
+		--accent-color-shade: #c67767;
+		--accent-color-grey: #573029;
+		--bg: #1b0a07;
+	}
+
+	html[data-scheme="forest"] {
+		--accent-color: #1a6440;
+		--accent-color-shade: #6a9a83;
+		--accent-color-grey: #2c4a3b;
+		--bg: #06150e;
+	}
+
+	html[data-scheme="dusk"] {
+		--accent-color: #8f1f6d;
+		--accent-color-shade: #b66da0;
+		--accent-color-grey: #55304f;
+		--bg: #170719;
+	}
+
+	html[data-scheme="coral"] {
+		--accent-color: #a33a25;
+		--accent-color-shade: #c37f71;
+		--accent-color-grey: #5e3339;
+		--bg: #241014;
+	}
+
+	html[data-scheme="graphite"] {
+		--accent-color: #6a6a74;
+		--accent-color-shade: #9e9ea5;
+		--accent-color-grey: #34343a;
+		--bg: #161618;
+		--logo-1: #a9a9b1;
+		--logo-2: #c9c9cf;
+		--logo-3: #8c8c94;
+		--logo-4: #b9b9c0;
+	}
+
+	html[data-scheme="canola"] {
+		--accent-color: #3f6a0c;
+		--accent-color-shade: #829e61;
+		--accent-color-grey: #4a4320;
+		--bg: #1b1915;
+	}
+
+	html[data-scheme="midnight"] {
+		--accent-color: #3040a8;
+		--accent-color-shade: #7883c6;
+		--accent-color-grey: #2c3360;
+		--bg: #070a1c;
+		--logo-1: #5c6fe0;
+		--logo-2: #8a99ff;
+		--logo-3: #3949ab;
+		--logo-4: #4a5bc8;
+	}
+
+	html[data-scheme="clay"] {
+		--accent-color: #8c3d22;
+		--accent-color-shade: #b4816f;
+		--accent-color-grey: #4d3a2e;
+		--bg: #18100b;
+	}
+
+	html[data-scheme="aurora"] {
+		--accent-color: #0b7a5e;
+		--accent-color-shade: #60a996;
+		--accent-color-grey: #1f3a3a;
+		--bg: #050d1a;
+	}
+}

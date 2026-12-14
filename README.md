@@ -1,2 +1,0 @@
-# raiwet-ca
-Personal website

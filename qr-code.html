@@ -1,30 +1,36 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 	<head>
-		<link rel="stylesheet" href="assets/css/main.css">
-		<link href="assets/font-awesome/css/fontawesome.css" rel="stylesheet">
-		<link href="assets/font-awesome/css/brands.css" rel="stylesheet">
-		<link href="assets/font-awesome/css/solid.css" rel="stylesheet">
+		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>QR CODE</title>
+
+		<!-- Colours: today's scheme, shared with raiwet.ca/resume -->
+		<link rel="stylesheet" href="/assets/css/schemes.css">
+		<script src="/assets/js/scheme.js"></script>
+
+		<link rel="stylesheet" href="assets/css/main.css">
+		<link rel="stylesheet" href="/assets/css/nav.css">
+		<link rel="icon" type="image/x-icon" href="assets/ico/favicon.ico">
+		<!-- Icons: Font Awesome Pro 6.4.2 by @fontawesome - https://fontawesome.com - License: https://fontawesome.com/license (Commercial License) - Copyright 2023 Fonticons, Inc. -->
 	</head>
 	<body>
-		<div class="nav">
+		<nav class="nav">
 			<div class="nav-bar bio">
-					<div class="flex-item"><a href="../"><i class="fa-solid fa-chevron-left"></i>Back</a></div>
-
+				<div class="flex-item"><a href="./"><svg class="fa fa-chevron-left" viewBox="0 0 320 512" aria-hidden="true"><path d="M9 233Q0 243 0 256Q0 269 9 279L201 471Q211 480 224 480Q237 480 247 471Q256 461 256 448Q256 435 247 425L77 256L247 87Q256 77 256 64Q256 51 247 41Q237 32 224 32Q211 32 201 41L9 233Z"/></svg>Back</a></div>
 			</div>
-		</div>
-		<div class="card-container">
+		</nav>
+		<main class="card-container">
 			<div class="qr-header">
 				<div class="qr-logo">
-					<img class="qr-code" src="assets/png/michael-raiwet-vcard.png">
+					<img class="qr-code" src="assets/png/michael-raiwet-vcard.png" alt="QR code with Michael Raiwet's contact card">
 				</div>
 				<div class="qr-details">
 					<div class="qr-details-text">
-						Use this QR Code to view my contact information or add it into your Contact List
+						Use this QR Code to view my contact information or add it to your contacts
 					</div>
 				</div>
 			</div>
-		</div>
+		</main>
 	</body>
 </html>

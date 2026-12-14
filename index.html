@@ -1,55 +1,101 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 	<head>
-		<link rel="stylesheet" href="assets/css/main.css">
-		<link href="assets/font-awesome/css/fontawesome.css" rel="stylesheet">
-		<link href="assets/font-awesome/css/brands.css" rel="stylesheet">
-		<link href="assets/font-awesome/css/solid.css" rel="stylesheet">
-		<script src="assets/js/script.js" async></script>
-		<script src="https://www.googletagmanager.com/gtag/js?id=G-LV7R019EMV" async></script>
-		<link rel="apple-touch-icon" sizes="180x180" href="assets/png/apple-touch-icon.png">
-		<link rel="icon" type="image/x-icon" href="assets/ico/favicon.ico">
-		<meta property="og:title" content="Michael Raiwet"/>
-		<meta property="og:description" content="My personal website" />	
-		<meta property="og:image" content="https://www.raiwet.ca/assets/png/mr-logo-og.png"/>	
-		<meta property="og:image:secure_url" content="https://www.raiwet.ca/assets/png/mr-logo-og.png"/>	
-		<meta property="og:image:width" content="1200" />
-		<meta property="og:image:height" content="630" />
-		<meta property="og:url" content="https://www.raiwet.ca/"/>	
-		<meta property="og:type" content="website"/>
-		<meta name="twitter:card" content="summary" />
-		<meta name="twitter:site" content="@michaelraiwet" />
-		<meta name="twitter:creator" content="chaelraiwet" />
-		<meta property="og:url" content="https://raiwet.ca" />
-		<meta property="og:title" content="Michael Raiwet" />
-		<meta property="og:description" content="My personal website" />
-		<meta property="og:image" content="https://raiwet.ca/assets/png/mr-logo-twitter.png" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Michael Raiwet</title>
+		<meta name="description" content="My personal website">
+
+		<!-- Colours: today's scheme, shared with raiwet.ca/resume -->
+		<link rel="stylesheet" href="/assets/css/schemes.css">
+		<script src="/assets/js/scheme.js"></script>
+
+		<link rel="stylesheet" href="assets/css/main.css">
+		<link rel="stylesheet" href="/assets/css/nav.css">
+		<script src="/assets/js/nav.js" defer></script>
+
+		<link rel="icon" type="image/x-icon" href="assets/ico/favicon.ico">
+		<link rel="apple-touch-icon" sizes="180x180" href="assets/png/apple-touch-icon.png">
+
+		<!-- Link previews (used by iMessage, Facebook, LinkedIn, Threads, Mastodon, Bluesky, Discord, Slack…) -->
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Michael Raiwet">
+		<meta property="og:locale" content="en_CA">
+		<meta property="og:url" content="https://raiwet.ca/">
+		<meta property="og:title" content="Michael Raiwet">
+		<meta property="og:description" content="My personal website">
+		<meta property="og:image" content="https://raiwet.ca/assets/png/mr-logo-og.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="Michael Raiwet logo">
+		<!-- Mastodon: credits you as the author when someone shares a link to this site.
+		     Turn on together with the Mastodon link below, and add raiwet.ca under
+		     "Author attribution" in your Mastodon profile settings. -->
+		<!--<meta name="fediverse:creator" content="@michael@saskatchedon.ca">-->
+		<!-- Icons: Font Awesome Pro 6.4.2 by @fontawesome - https://fontawesome.com - License: https://fontawesome.com/license (Commercial License) - Copyright 2023 Fonticons, Inc. -->
 	</head>
 	<body>
-		<div class="nav">
-			<div class="nav-bar bio">
-					<div class="flex-item"><a href="https://raiwet.ca/playlists" target="_blank"><i class="fa-solid fa-list-music"></i>Playlists</a></div>
-					<div class="flex-item"><a href="assets/vcard/michael-raiwet.vcf" target="_blank"><i class="fa-solid fa-address-card"></i>Contact</a></div>
-					<!--<div class="flex-item"><a href="https://dischorus.com" target="_blank"><i class="fa-solid fa-compact-disc"></i>Dischorus</a></div> -->
-					<div class="flex-item"><a href="mailto:michael@raiwet.ca" target="_blank"><i class="fa-solid fa-envelope"></i>Email</a></div>
-					<div class="flex-item"><a href="tel:3065402995" target="_blank"><i class="fa-solid fa-phone"></i>Message</a></div>
-					<div class="flex-item"><a href="qr-code.html"><i class="fa-solid fa-qrcode"></i>QR Code</a></div>
-					<div class="flex-item"><a href="https://raiwet.ca/resume" target="_blank"><i class="fa-solid fa-memo"></i>Resume</a></div>
-					<div class="flex-item"><button><i class="fa-solid fa-share"></i>Share</a></button></div>
-			</div>
-		</div>
-		<div class="card-container">
+		<nav class="nav" id="site-nav"></nav>
+		<main class="card-container">
 			<div class="header">
 				<div class="header-logo">
-					<img class="logo-desktop" src="assets/svg/mr-logo-alt.svg">
-					<img class="logo-mobile" src="assets/svg/mr-logo.svg">
+					<svg class="logo-desktop" role="img" aria-label="Michael Raiwet logo" viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+						<g transform="matrix(2.52956,1.4151e-31,1.4151e-31,2.52956,226.063,-583.607)">
+							<g transform="matrix(1.01351,-1.07998e-47,1.10955e-47,1.01351,89.1163,29.4716)">
+								<g transform="matrix(1.09092,-4.93038e-32,-4.93038e-32,0.983324,-181.142,134.285)">
+									<path d="M134.628,75.857C137.721,69.67 143.597,65.832 149.975,65.832C156.352,65.832 162.228,69.67 165.321,75.857C179.941,105.097 201.784,148.783 216.102,177.418C219.117,183.449 219.032,190.799 215.878,196.742C212.724,202.684 206.971,206.333 200.755,206.333L69.39,206.333C69.39,206.333 111.247,122.619 134.628,75.857Z" style="fill:var(--logo-1);"/>
+								</g>
+								<g transform="matrix(1.09092,-5.73724e-32,-4.69029e-32,0.983324,-264.258,134.285)">
+									<path d="M134.628,75.857C137.721,69.67 143.597,65.832 149.975,65.832C156.352,65.832 162.228,69.67 165.321,75.857C179.941,105.097 201.784,148.783 216.102,177.418C219.117,183.449 219.032,190.799 215.878,196.742C212.724,202.684 206.971,206.333 200.755,206.333L99.194,206.333C92.978,206.333 87.226,202.684 84.072,196.742C80.917,190.799 80.832,183.449 83.848,177.418C98.165,148.783 120.008,105.097 134.628,75.857Z" style="fill:var(--logo-2);"/>
+								</g>
+							</g>
+							<g transform="matrix(1.07852,1.18072e-47,1.18072e-47,1.07852,-136.707,182.718)">
+								<g transform="matrix(2.92558e-16,1.03276,-0.949195,2.68885e-16,287.861,99.0637)">
+									<path d="M201.133,74.589C206.261,69.462 213.689,68.118 220.065,71.165C226.442,74.211 230.559,81.071 230.559,88.648L230.559,187.238C230.559,192.302 228.71,197.159 225.419,200.74C222.128,204.321 217.664,206.333 213.009,206.333L114.42,206.333C107.187,206.333 100.695,201.504 98.068,194.172C95.442,186.839 97.219,178.504 102.544,173.179C131.552,144.171 173.289,102.433 201.133,74.589Z" style="fill:var(--logo-1);"/>
+								</g>
+								<g transform="matrix(-2.92558e-16,-1.03276,-0.949195,2.68885e-16,287.861,437.132)">
+									<path d="M201.133,74.589C206.261,69.462 213.689,68.118 220.065,71.165C226.442,74.211 230.559,81.071 230.559,88.648L230.559,187.238C230.559,192.302 228.71,197.159 225.419,200.74C222.128,204.321 217.664,206.333 213.009,206.333L114.42,206.333C107.187,206.333 100.695,201.504 98.068,194.172C95.442,186.839 97.219,178.504 102.544,173.179C131.552,144.171 173.289,102.433 201.133,74.589Z" style="fill:var(--logo-2);"/>
+								</g>
+							</g>
+						</g>
+					</svg>
+					<svg class="logo-mobile" role="img" aria-label="Michael Raiwet logo" viewBox="0 0 800 278" xmlns="http://www.w3.org/2000/svg" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+						<g transform="matrix(2.00992,1.1244e-31,1.1244e-31,2.00992,353.117,-399.886)">
+							<g transform="matrix(2.92558e-16,1.03276,-1.03276,2.92558e-16,484.115,99.0637)">
+								<g transform="matrix(1,0,0,0.919082,0,190.029)">
+									<path d="M201.133,74.589C206.261,69.462 213.689,68.118 220.065,71.165C226.442,74.211 230.559,81.071 230.559,88.648C230.559,120.827 230.559,163.102 230.559,187.238C230.559,192.302 228.71,197.159 225.419,200.74C222.128,204.321 217.664,206.333 213.009,206.333L114.42,206.333C107.187,206.333 100.695,201.504 98.068,194.172C95.442,186.839 97.219,178.504 102.544,173.179C131.552,144.171 173.289,102.433 201.133,74.589Z" style="fill:var(--logo-3);"/>
+								</g>
+								<g transform="matrix(-1,1.47911e-31,0,0.919082,327.343,190.029)">
+									<path d="M201.133,74.589C206.261,69.462 213.689,68.118 220.065,71.165C226.442,74.211 230.559,81.071 230.559,88.648C230.559,120.827 230.559,163.102 230.559,187.238C230.559,192.302 228.71,197.159 225.419,200.74C222.128,204.321 217.664,206.333 213.009,206.333L114.42,206.333C107.187,206.333 100.695,201.504 98.068,194.172C95.442,186.839 97.219,178.504 102.544,173.179C131.552,144.171 173.289,102.433 201.133,74.589Z" style="fill:var(--logo-4);"/>
+								</g>
+							</g>
+							<g transform="matrix(1.09092,-5.73724e-32,-4.69029e-32,0.983324,-264.258,134.285)">
+								<g transform="matrix(1,0,0,1,76.1883,0)">
+									<path d="M134.628,75.857C137.721,69.67 143.597,65.832 149.975,65.832C156.352,65.832 162.228,69.67 165.321,75.857C179.941,105.097 201.784,148.783 216.102,177.418C219.117,183.449 219.032,190.799 215.878,196.742C212.724,202.684 206.971,206.333 200.755,206.333L69.39,206.333C69.39,206.333 111.247,122.619 134.628,75.857Z" style="fill:var(--logo-3);"/>
+								</g>
+								<path d="M134.628,75.857C137.721,69.67 143.597,65.832 149.975,65.832C156.352,65.832 162.228,69.67 165.321,75.857C179.941,105.097 201.784,148.783 216.102,177.418C219.117,183.449 219.032,190.799 215.878,196.742C212.724,202.684 206.971,206.333 200.755,206.333L99.194,206.333C92.978,206.333 87.226,202.684 84.072,196.742C80.917,190.799 80.832,183.449 83.848,177.418C98.165,148.783 120.008,105.097 134.628,75.857Z" style="fill:var(--logo-4);"/>
+							</g>
+						</g>
+						<g transform="matrix(2.00992,1.1244e-31,1.1244e-31,2.00992,353.117,-399.886)">
+							<g transform="matrix(2.92558e-16,1.03276,-1.03276,2.92558e-16,484.115,99.0637)">
+								<g transform="matrix(2.99229e-16,-1.05631,0.952129,2.69716e-16,34.1038,644.153)">
+									<path d="M134.628,75.857C137.721,69.67 143.597,65.832 149.975,65.832C156.352,65.832 162.228,69.67 165.321,75.857C179.941,105.097 201.784,148.783 216.102,177.418C219.117,183.449 219.032,190.799 215.878,196.742C212.724,202.684 206.971,206.333 200.755,206.333L69.39,206.333C69.39,206.333 111.247,122.619 134.628,75.857Z" style="fill:var(--logo-1);"/>
+								</g>
+								<g transform="matrix(1,0,0,0.919082,0,190.029)">
+									<path d="M201.133,74.589C206.261,69.462 213.689,68.118 220.065,71.165C226.442,74.211 230.559,81.071 230.559,88.648C230.559,120.827 230.559,163.102 230.559,187.238C230.559,192.302 228.71,197.159 225.419,200.74C222.128,204.321 217.664,206.333 213.009,206.333L114.42,206.333C107.187,206.333 100.695,201.504 98.068,194.172C95.442,186.839 97.219,178.504 102.544,173.179C131.552,144.171 173.289,102.433 201.133,74.589Z" style="fill:var(--logo-1);"/>
+								</g>
+							</g>
+							<g transform="matrix(1.09092,-5.73724e-32,-4.69029e-32,0.983324,-264.258,134.285)">
+								<g transform="matrix(-2.68175e-16,-1.05028,-0.870084,2.73445e-16,506.102,307.983)">
+									<path d="M201.133,74.589C206.261,69.462 213.689,68.118 220.065,71.165C226.442,74.211 230.559,81.071 230.559,88.648C230.559,120.827 230.559,163.102 230.559,187.238C230.559,192.302 228.71,197.159 225.419,200.74C222.128,204.321 217.664,206.333 213.009,206.333L114.42,206.333C107.187,206.333 100.695,201.504 98.068,194.172C95.442,186.839 97.219,178.504 102.544,173.179C131.552,144.171 173.289,102.433 201.133,74.589Z" style="fill:var(--logo-2);"/>
+								</g>
+								<path d="M134.628,75.857C137.721,69.67 143.597,65.832 149.975,65.832C156.352,65.832 162.228,69.67 165.321,75.857C179.941,105.097 201.784,148.783 216.102,177.418C219.117,183.449 219.032,190.799 215.878,196.742C212.724,202.684 206.971,206.333 200.755,206.333L99.194,206.333C92.978,206.333 87.226,202.684 84.072,196.742C80.917,190.799 80.832,183.449 83.848,177.418C98.165,148.783 120.008,105.097 134.628,75.857Z" style="fill:var(--logo-2);"/>
+							</g>
+						</g>
+					</svg>
 				</div>
 				<div class="header-details">
-					<div class="details name">
-						Michael Raiwet
-					</div>
+					<h1 class="details name">Michael Raiwet</h1>
 					<div class="details byline">
 						<ul>
 							<li>2&times; Uncle</li>
@@ -64,35 +110,32 @@
 						</ul>
 					</div>
 					<div class="details social">
-							<div class="flex-item"><a href="https://music.apple.com/profile/michaelraiwet" target="_blank" rel="me"><i class="fa-brands fa-itunes-note"></i></a></div>
-							<div class="flex-item"><a href="https://bandcamp.com/michaelraiwet" target="_blank" rel="me"><i class="fa-brands fa-bandcamp"></i></a></div>
-							<!--<div class="flex-item"><a href="https://bsky.app/profile/raiwet.ca" target="_blank"><i class="fa-brands fa-bluesky"></i></a></div>-->
-							<!--<div class="flex-item"><a href="https://facebook.com/michaelraiwet" target="_blank"><i class="fa-brands fa-square-facebook"></i></a></div>-->
-							<div class="flex-item"><a href="https://github.com/raiwet" target="_blank"><i class="fa-brands fa-github"></i></a></div>
-							<!--<div class="flex-item"><a href="https://instagram.com/_u/michaelraiwet" target="_blank"><i class="fa-brands fa-instagram"></i></a></div>-->	
-							<div class="flex-item"><a href="https://linkedin.com/in/mraiwet" target="_blank"><i class="fa-brands fa-linkedin"></i></a></div>
-							<!--<div class="flex-item"><a href="https://saskatchedon.ca/@michael" target="_blank" rel="me"><i class="fa-brands fa-mastodon"></i></a></div>-->
-							<!--<div class="flex-item"><a href="https://m.me/michaelraiwet" target="_blank"><i class="fa-brands fa-facebook-messenger"></i></a></div>-->
-							<!--<div class="flex-item"><a href="https://mypixelfedaccount" target="_blank"><i class="fa-brands fa-pixelfed-icon-when-it-exists"></i></a></div>-->
-							<!--<div class="flex-item"><a href="https://threads.net/@michaelraiwet" target="_blank" rel="me"><i class="fa-brands fa-threads"></i></a></div>-->
-							<!--<div class="flex-item"><a href="https://twitter.com/michaelraiwet" target="_blank"><i class="fa-brands fa-twitter"></i></a></div>-->
-							<div class="flex-item"><a href="https://youtube.com/michaelraiwet" target="_blank"><i class="fa-brands fa-youtube"></i></a></div>
+						<div class="flex-item"><a href="https://music.apple.com/profile/michaelraiwet" target="_blank" rel="me" aria-label="Apple Music"><svg class="fa fa-itunes-note" viewBox="0 0 384 512" aria-hidden="true"><path d="M382 388Q370 429 327 436Q309 440 293 439Q277 437 262 426Q244 410 244 389Q243 368 260 352Q271 341 289 336Q306 331 330 327Q333 326 336 326Q345 325 352 318Q352 318 352 318Q355 316 356 308Q357 300 357 266Q356 233 356 155Q357 139 339 143Q332 144 288 152Q245 161 202 169Q159 177 154 177Q154 178 154 178Q139 179 140 194Q140 276 140 323Q141 373 140 394Q140 416 140 422Q139 429 138 434Q131 461 108 473Q94 480 76 483Q57 486 44 484Q11 476 2 448Q-6 420 15 397Q27 386 44 381Q61 376 85 372Q89 372 92 371Q101 370 107 364Q111 359 112 330Q113 301 113 260Q113 220 112 180Q112 146 112 122Q112 98 113 94Q114 86 120 81Q128 75 133 75Q211 61 258 52Q324 39 345 36Q366 32 366 32Q383 32 384 50Q384 173 384 241Q384 312 384 342Q384 372 383 378Q383 385 382 388Z"/></svg></a></div>
+						<div class="flex-item"><a href="https://bandcamp.com/michaelraiwet" target="_blank" rel="me" aria-label="Bandcamp"><svg class="fa fa-bandcamp" viewBox="0 0 512 512" aria-hidden="true"><path d="M256 8Q187 9 131 42Q75 75 42 131Q9 187 8 256Q9 325 42 381Q75 437 131 470Q187 503 256 504Q325 503 381 470Q437 437 470 381Q503 325 504 256Q503 187 470 131Q437 75 381 42Q325 9 256 8ZM304 334H123L208 178H389Z"/></svg></a></div>
+						<!--<div class="flex-item"><a href="https://bsky.app/profile/raiwet.ca" target="_blank"><i class="fa-brands fa-bluesky"></i></a></div>  Needs an SVG icon first, see ICONS.md -->
+						<!--<div class="flex-item"><a href="https://facebook.com/michaelraiwet" target="_blank"><svg class="fa fa-square-facebook" viewBox="0 0 448 512" aria-hidden="true"><path d="M400 32H48Q28 32 14 46Q0 60 0 80V432Q0 452 14 466Q28 480 48 480H185V328H122V256H185V201Q186 155 211 130Q236 105 279 105Q300 105 317 107Q333 109 334 110Q334 110 334 110V171H303Q280 171 271 183Q262 194 263 209V256H332L321 328H263V480H400Q420 480 434 466Q448 452 448 432V80Q448 60 434 46Q420 32 400 32Z"/></svg></a></div>-->
+						<div class="flex-item"><a href="https://github.com/raiwet" target="_blank" aria-label="GitHub"><svg class="fa fa-github" viewBox="0 0 496 512" aria-hidden="true"><path d="M166 397Q165 401 161 401Q155 401 155 397Q156 394 160 394Q165 394 166 397ZM135 393Q134 396 139 398Q144 399 145 396Q146 392 141 391Q136 390 135 393ZM179 391Q174 392 174 396Q175 399 180 399Q185 397 185 394Q184 391 179 391ZM245 8Q138 10 70 78Q2 146 0 252Q1 337 47 401Q93 465 170 491Q188 492 187 479Q187 475 187 464Q187 441 187 418Q185 418 168 420Q150 421 130 416Q110 410 102 388Q102 386 94 372Q86 359 74 351Q72 350 66 343Q59 337 76 336Q77 335 90 340Q103 344 114 362Q132 389 153 389Q175 389 187 383Q191 359 203 349Q159 347 126 327Q93 308 91 238Q91 218 97 205Q102 192 114 180Q112 174 110 156Q108 138 117 112Q135 109 159 123Q184 136 186 139Q186 139 186 139Q216 130 249 130Q281 130 312 139Q312 138 325 130Q337 122 353 116Q369 109 381 112Q390 138 388 156Q386 174 383 180Q395 192 402 205Q409 218 409 238Q408 286 392 309Q375 331 349 339Q323 347 294 349Q310 360 311 395Q311 432 311 461Q311 474 311 479Q310 492 328 491Q404 465 450 401Q495 337 496 252Q495 182 462 127Q428 72 372 40Q315 9 245 8ZM97 353Q95 355 98 358Q101 361 103 359Q105 357 102 354Q100 351 97 353ZM86 345Q86 347 89 349Q92 350 93 348Q94 346 91 344Q88 343 86 345ZM119 380Q117 383 120 387Q124 390 127 388Q128 385 125 381Q121 378 119 380ZM107 366Q105 368 107 372Q110 375 113 374Q115 372 113 368Q110 364 107 366Z"/></svg></a></div>
+						<!--<div class="flex-item"><a href="https://instagram.com/_u/michaelraiwet" target="_blank"><svg class="fa fa-instagram" viewBox="0 0 448 512" aria-hidden="true"><path d="M224 141Q175 142 143 175Q110 207 109 256Q110 305 143 337Q175 370 224 371Q273 370 305 337Q338 305 339 256Q338 207 305 175Q273 142 224 141ZM224 331Q192 330 171 309Q150 288 149 256Q150 224 171 203Q192 182 224 181Q256 182 277 203Q298 224 299 256Q298 288 277 309Q256 330 224 331ZM371 136Q368 161 344 163Q319 161 317 136Q317 125 325 117Q332 110 344 110Q355 110 363 117Q370 125 371 136ZM447 164Q447 109 410 70Q371 33 317 33Q297 32 260 32Q224 32 188 32Q151 32 132 33Q78 33 38 70Q1 109 2 163Q0 183 0 220Q0 256 0 292Q0 328 2 348Q1 403 38 442Q77 479 132 478Q151 479 188 480Q224 480 260 480Q297 479 317 478Q371 479 410 442Q447 403 447 348Q448 328 448 292Q448 256 448 220Q448 183 447 163ZM399 388Q386 418 356 431Q336 438 302 439Q268 440 240 440Q231 440 224 440Q217 440 208 440Q180 440 146 439Q113 438 92 431Q62 418 49 388Q42 367 41 334Q40 300 40 272Q40 263 40 256Q40 249 40 240Q40 212 41 178Q42 144 49 124Q62 94 92 81Q113 74 146 73Q180 71 208 72Q217 72 224 72Q231 72 240 72Q268 72 302 73Q336 74 356 81Q386 94 399 124Q406 144 407 178Q409 212 408 240Q408 249 408 256Q408 263 408 272Q409 300 407 334Q406 368 399 388Z"/></svg></a></div>-->
+						<div class="flex-item"><a href="https://linkedin.com/in/raiwet" target="_blank" aria-label="LinkedIn"><svg class="fa fa-linkedin" viewBox="0 0 448 512" aria-hidden="true"><path d="M416 32H32Q18 32 9 41Q0 51 0 64V448Q0 461 9 471Q18 480 32 480H416Q430 480 439 471Q448 461 448 448V64Q448 51 439 41Q430 32 416 32ZM135 416H69V202H136V416ZM102 173Q86 173 75 162Q64 151 64 135Q64 118 75 107Q86 96 102 96Q119 96 129 107Q140 118 141 135Q140 151 129 162Q119 173 102 173ZM384 416H318V312Q319 292 313 274Q308 257 283 255Q258 256 250 272Q243 288 244 310V416H177V202H241V231H242Q248 218 264 208Q280 197 305 197Q354 198 370 226Q386 255 384 299V416Z"/></svg></a></div>
+						<!--<div class="flex-item"><a href="https://saskatchedon.ca/@michael" target="_blank" rel="me"><svg class="fa fa-mastodon" viewBox="0 0 448 512" aria-hidden="true"><path d="M433 179Q432 131 416 103Q401 76 386 64Q370 53 369 53Q369 53 369 53Q336 39 280 34Q224 30 168 34Q112 39 79 53Q78 53 62 64Q47 76 32 103Q16 131 15 179Q15 188 15 197Q14 255 19 311Q23 368 46 410Q69 453 121 468Q182 483 224 480Q262 477 283 470Q303 462 303 462Q303 462 303 462L302 425Q301 425 278 430Q256 435 225 435Q193 435 167 426Q141 417 135 381Q134 374 134 367Q195 380 241 379Q288 378 308 374Q311 374 313 374Q356 368 387 346Q418 325 424 301Q431 260 432 221Q433 182 433 179ZM358 304H311V190Q310 165 295 157Q279 148 264 158Q248 168 247 197V260H201V197Q200 168 184 158Q169 148 154 157Q138 165 137 190V304H90Q90 273 90 249Q89 194 92 169Q95 144 109 129Q130 107 161 108Q193 108 212 135L224 155L236 135Q256 108 287 108Q318 107 339 129Q354 144 356 169Q359 194 358 249Q358 272 358 304Z"/></svg></a></div>-->
+						<!--<div class="flex-item"><a href="https://m.me/michaelraiwet" target="_blank"><svg class="fa fa-facebook-messenger" viewBox="0 0 512 512" aria-hidden="true"><path d="M257 8Q149 10 80 76Q10 143 8 249Q8 303 29 348Q49 394 86 427Q91 430 92 437Q93 444 94 463Q94 472 94 485Q95 495 103 501Q112 506 122 502Q137 496 147 491Q167 482 174 480Q180 478 185 480Q263 500 336 477Q408 455 455 396Q502 337 504 249Q502 143 433 76Q364 10 257 8ZM406 193 333 309Q324 322 308 325Q292 328 279 319L221 275Q212 269 203 275L124 335Q116 340 109 334Q103 328 107 319L180 203Q189 190 205 187Q221 184 234 193L292 237Q301 243 310 237L389 178Q397 172 404 178Q410 184 406 193Z"/></svg></a></div>-->
+						<!--<div class="flex-item"><a href="https://mypixelfedaccount" target="_blank"><i class="fa-brands fa-pixelfed-icon-when-it-exists"></i></a></div>  Needs an SVG icon first, see ICONS.md -->
+						<!--<div class="flex-item"><a href="https://threads.net/@michaelraiwet" target="_blank" rel="me"><svg class="fa fa-threads" viewBox="0 0 448 512" aria-hidden="true"><path d="M332 236Q333 236 335 237Q336 238 338 239Q382 260 400 300Q412 328 408 367Q404 406 369 443Q318 496 227 496H226Q121 495 66 426Q17 364 16 256Q17 148 66 86Q121 17 226 16H227Q333 17 389 86Q417 120 430 168L389 178Q379 140 357 113Q313 59 227 58Q141 59 98 113Q59 163 58 256Q59 349 98 399Q141 453 227 454Q301 454 340 413Q364 388 367 362Q370 336 362 317Q352 295 330 282Q324 322 305 347Q279 380 232 382Q196 384 168 366Q137 344 134 307Q133 270 158 247Q184 224 229 220Q261 219 289 223Q285 201 274 188Q259 170 228 170H227Q214 170 199 175Q185 181 174 197L139 173Q169 129 227 128H228Q324 131 332 236H331ZM176 305Q177 323 193 332Q210 341 230 340Q250 340 268 326Q285 312 290 267Q270 262 246 262Q239 262 232 263Q200 265 187 277Q174 290 176 304Z"/></svg></a></div>-->
+						<div class="flex-item"><a href="https://youtube.com/michaelraiwet" target="_blank" aria-label="YouTube"><svg class="fa fa-youtube" viewBox="0 0 576 512" aria-hidden="true"><path d="M550 124Q538 87 501 75Q477 70 427 67Q377 65 334 64Q291 64 288 64Q285 64 242 64Q199 65 149 67Q99 70 75 75Q38 87 26 124Q21 147 18 177Q16 208 15 232Q15 255 15 256Q15 258 15 281Q16 305 18 335Q21 366 26 389Q38 426 75 437Q99 442 149 445Q199 447 242 448Q285 448 288 448Q288 448 288 448Q291 448 334 448Q377 447 427 445Q477 442 501 437Q538 426 550 389Q555 366 558 335Q560 305 561 281Q561 258 561 256Q561 255 561 232Q560 208 558 177Q555 147 550 124ZM232 338V175L375 256L232 338Z"/></svg></a></div>
 					</div>
 				</div>
 			</div>
-		</div>
-		<div class="container">
+		</main>
+		<footer class="container">
 			<div class="footer">
-				<div class="footer-item footer-icons footer-list">
-						<div class="flex-item"><i class="fa-solid fa-wrench"></i></div>
-						<div class="flex-item"><i class="fa-solid fa-heart"></i></div>
-						<div class="flex-item"><i class="fa-regular fa-wheat"></i></div>
-						<div class="flex-item"><i class="fa-brands fa-canadian-maple-leaf"></i></div>
+				<div class="footer-item footer-icons" aria-hidden="true">
+					<div class="flex-item"><svg class="fa fa-wrench" viewBox="0 0 512 512" aria-hidden="true"><path d="M352 320Q420 318 465 273Q510 228 512 160Q512 137 506 116Q503 108 495 106Q488 105 482 111L405 187Q400 192 393 192H336Q321 191 320 176V119Q320 112 325 107L402 30Q407 24 406 17Q404 9 396 6Q375 0 352 0Q284 2 239 47Q194 92 192 160Q192 189 202 215L20 396Q0 416 0 444Q1 473 20 492Q39 511 68 512Q96 512 116 492L298 311Q323 320 352 320ZM80 408Q102 410 104 432Q102 454 80 456Q58 454 56 432Q58 410 80 408Z"/></svg></div>
+					<div class="flex-item"><svg class="fa fa-heart" viewBox="0 0 512 512" aria-hidden="true"><path d="M48 300 228 469Q240 480 256 480Q272 480 284 469L464 300Q511 256 512 191V185Q511 131 478 93Q445 54 393 44Q358 39 325 49Q293 59 268 84L256 96L244 84Q219 59 187 49Q154 39 119 44Q67 54 34 93Q1 131 0 185V191Q1 256 48 300Z"/></svg></div>
+					<div class="flex-item"><svg class="fa fa-wheat" viewBox="0 0 512 512" aria-hidden="true"><path d="M472 0Q435 1 410 26Q385 51 384 88V112Q385 127 400 128H424Q461 127 486 102Q511 77 512 40V16Q511 1 496 0H472ZM306 27Q294 18 283 27L272 39Q243 68 243 107Q243 145 272 174L282 185L251 215Q246 173 215 140L204 129Q192 120 181 129L170 140Q142 170 142 208Q142 247 170 276L180 287L150 317Q145 275 113 242L102 231Q91 222 79 231L68 242Q40 272 40 310Q40 349 68 378L78 389L9 457Q0 467 0 480Q0 493 9 503Q19 512 32 512Q45 512 55 503L124 434L136 446Q165 474 204 474Q242 474 272 446L283 435Q292 423 283 412L272 401Q238 368 194 364L225 332L238 344Q267 372 305 372Q344 372 373 344L385 333Q394 322 385 310L373 299Q339 266 295 262L327 230L339 242Q369 271 407 271Q446 271 475 242L487 231Q496 220 487 208L475 197Q449 171 416 163Q382 155 349 165Q359 131 350 98Q342 65 317 39L306 27Z"/></svg></div>
+					<div class="flex-item"><svg class="fa fa-canadian-maple-leaf" viewBox="0 0 512 512" aria-hidden="true"><path d="M384 352Q387 349 412 327Q437 304 462 283Q487 261 489 259L472 252Q464 248 464 243Q464 239 467 234Q468 230 473 214Q478 198 482 183Q486 168 487 167Q484 168 462 172Q439 177 429 180Q419 181 416 172Q414 167 408 154Q402 142 401 140Q401 140 401 140Q400 141 388 155Q375 170 362 185Q349 200 346 202Q338 207 333 204Q327 200 329 192Q329 185 336 154Q343 123 349 94Q356 65 356 62Q355 63 340 72Q325 80 316 85Q306 94 299 80Q295 75 285 56Q275 37 266 19Q257 1 256 0Q255 1 246 19Q237 37 227 56Q217 75 213 80Q207 94 196 85Q187 80 172 72Q157 63 156 62Q156 65 163 94Q170 123 176 154Q183 185 183 192Q185 200 179 204Q174 207 166 202Q164 200 150 185Q137 170 125 156Q112 141 111 140Q111 140 111 140Q110 141 104 154Q98 167 96 172Q93 181 83 180Q73 177 50 172Q28 168 25 167Q26 168 30 183Q34 197 39 213Q44 229 46 234Q52 244 41 252L23 259Q25 261 50 283Q75 304 100 327Q125 349 128 352Q129 352 130 353Q133 356 135 360Q136 364 133 374Q129 386 126 397Q123 409 123 409Q125 409 148 404Q172 399 197 394Q222 388 229 387Q244 385 247 399Q247 406 245 433Q244 459 243 484Q241 510 241 512Q241 512 241 512H271Q271 510 269 485Q268 460 267 433Q265 406 265 399Q268 385 284 387Q290 388 315 394Q340 399 363 404Q386 409 389 409Q389 409 389 409Q389 409 386 397Q383 386 379 374Q376 364 377 360Q379 356 382 353Q383 352 384 352Z"/></svg></div>
 				</div>
-				<div class="footer-item footer-text">
-					<div class="footer">Crafted with Love in Saskatchewan, Canada</div>
-				</div>
+				<div class="footer-item footer-text">Crafted with Love in Saskatchewan, Canada</div>
 			</div>
-		</div>
+		</footer>
 	</body>
 </html>
