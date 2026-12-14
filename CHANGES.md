@@ -2,6 +2,7 @@
 
 ## December 13, 2026 update
 - The footer wrench turns steel grey on hover (the heart still turns red).
+- Resume and Playlists open in the same tab.
 - The QR Code page text stays on one line unless the screen is too narrow.
 
 

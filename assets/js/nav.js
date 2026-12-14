@@ -15,13 +15,13 @@
 // <nav class="nav" id="site-nav" data-logo></nav>
 
 const navLinks = [
-	{ text: 'Playlists', href: '/playlists/', icon: 'list-music', newTab: true },
+	{ text: 'Playlists', href: '/playlists/', icon: 'list-music' },
 	{ text: 'Contact',   href: '/assets/vcard/michael-raiwet.vcf', icon: 'address-card' },
 	// { text: 'Dischorus', href: 'https://dischorus.com', icon: 'compact-disc', newTab: true },
 	{ text: 'Email',     href: 'mailto:michael@raiwet.ca', icon: 'envelope' },
 	// { text: 'Message', href: 'tel:3065402995', icon: 'phone' },
 	{ text: 'QR Code',   href: '/qr-code.html', icon: 'qrcode' },
-	{ text: 'Resume',    href: '/resume/', icon: 'memo', newTab: true },
+	{ text: 'Resume',    href: '/resume/', icon: 'memo' },
 	{ text: 'Share',     share: true, icon: 'share' },
 ];
 
