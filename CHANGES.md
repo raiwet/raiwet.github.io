@@ -1,5 +1,13 @@
 # Cleanup notes: raiwet.ca
 
+## December 15, 2026 update
+- The byline and social icons now come from `assets/js/home.js`, like the
+  nav. The Duolingo streak shows the exact count, going up at 3 pm Regina time daily
+  (from 2022-07-20). Byline items are capitalized like sentences.
+  Bluesky and Pixelfed icons are included, ready to switch on.
+- Nav buttons use a darker shade of the day's colour in light mode (still
+  white on hover). Dark mode is unchanged.
+
 ## December 13, 2026 update
 - The footer wrench turns steel grey on hover (the heart still turns red).
 - Resume and Playlists open in the same tab.

@@ -46,10 +46,17 @@ That's it: no files to rebuild and nothing to upload except the page.
   next to it says the same thing. For an icon with no text beside it (like
   the social icons), give the link a label instead:
   `<a href="…" aria-label="YouTube">`.
-- Bluesky's logo isn't in Font Awesome 6.4.2. When you switch that link back
-  on, copy its SVG from fontawesome.com. It's one of their free icons.
-- Pixelfed has no Font Awesome icon yet. Its official SVG logo would work
-  the same way.
+- Bluesky and Pixelfed aren't in Font Awesome 6.4.2, so their icons come
+  from Simple Icons (simpleicons.org, free to use, CC0). They're already in
+  `home.js`, ready to switch on.
+
+## Social icons on the homepage
+
+The social links and the byline are listed in `assets/js/home.js`. To show
+or hide a site, add or remove the `//` at the start of its line. For a new
+site, get its SVG as in steps 1–3 above (or from simpleicons.org), add it to
+the `icons` list at the bottom of `home.js` as one line in single quotes,
+then add a line for the link in the `social` list using that icon's name.
 
 ## Icons in the top navigation
 

@@ -52,7 +52,7 @@ html {
 	border: 2px solid var(--accent-color-grey);
 	border-radius: 20px;
 	background: var(--accent-color-grey);
-	color: var(--button-text);
+	color: color-mix(in srgb, var(--accent-color) 72%, #000000);  /* a darker shade of the day's colour */
 	font: inherit;
 	font-size: 0.9rem;
 	white-space: nowrap;
@@ -107,5 +107,10 @@ html {
 @media screen and (prefers-color-scheme: dark) {
 	html {
 		--button-text: rgba(255, 255, 255, 0.8);
+	}
+
+	/* In dark mode a tinted colour looks greyed out, so keep near-white text */
+	.nav button, .bio a {
+		color: var(--button-text);
 	}
 }
