@@ -54,7 +54,7 @@ html {
 	border: 2px solid var(--pill-bg);
 	border-radius: 20px;
 	background: var(--pill-bg);
-	color: var(--brand);  /* the darker logo colour */
+	color: color-mix(in srgb, var(--brand) 85%, #000000);  /* a touch darker than the darker logo colour, for contrast */
 	font: inherit;
 	font-size: 0.9rem;
 	white-space: nowrap;

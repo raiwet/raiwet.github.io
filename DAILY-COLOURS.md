@@ -1,7 +1,7 @@
 # Daily colour schemes for raiwet.ca and raiwet.ca/resume
 
 Twelve colour schemes rotate daily: violet, prairie, ocean, ember, forest, dusk,
-coral, graphite, canola, midnight, clay, aurora. Everyone sees the same scheme on
+coral, graphite, lagoon, midnight, clay, aurora. Everyone sees the same scheme on
 a given day, switching at their local midnight. The resume always matches the
 main site because both load the same two shared files.
 
@@ -53,7 +53,7 @@ the bottom of `assets/css/schemes.css`:
 - `--brand-soft-text`: the lighter colour, used for small text.
 - `--brand-ink` / `--brand-soft-ink`: the text colour on top of those.
 
-Where a logo colour is too pale to read on the page (yellow canola, for
+Where a logo colour is too pale to read on the page (a yellow, for
 example), `--brand` is nudged a little darker (lighter in dark mode) just
 enough to stay readable. When you add a scheme, add a block there too:
 copy one and set the colours from the new scheme's logo.

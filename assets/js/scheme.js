@@ -11,7 +11,7 @@
 // blocks in assets/css/schemes.css. The order is the order the days cycle in.
 (function () {
 	var schemes = ['violet', 'prairie', 'ocean', 'ember', 'forest', 'dusk',
-	               'coral', 'graphite', 'canola', 'midnight', 'clay', 'aurora'];
+	               'coral', 'graphite', 'lagoon', 'midnight', 'clay', 'aurora'];
 
 	var pick = new URLSearchParams(location.search).get('scheme');
 	if (schemes.indexOf(pick) === -1) {
