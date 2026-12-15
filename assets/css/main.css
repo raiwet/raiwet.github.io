@@ -114,7 +114,7 @@ a, a:visited {
 .byline li:after {
 	content: '\00a0\2022';
 	margin: 0 0.2rem;
-	color: var(--accent-color-grey);
+	color: var(--brand);
 }
 
 .byline li:last-child:after {
@@ -140,7 +140,7 @@ a, a:visited {
 }
 
 .social a:hover {
-	color: var(--accent-color);
+	color: var(--brand);
 }
 
 /* ── Footer: icons light up on hover ────────── */
@@ -163,6 +163,7 @@ a, a:visited {
 	height: 100%;
 	font-size: 0.9rem;
 	color: var(--accent-color-grey);
+	transition: color 0.6s;
 	user-select: none;
 	-webkit-user-select: none;
 	cursor: default;
@@ -179,6 +180,11 @@ a, a:visited {
 .footer .fa {
 	font-size: 1.6rem;
 	transition: all 0.6s;
+}
+
+/* The "Crafted with Love…" text darkens to the normal text colour too */
+.footer:hover {
+	color: var(--text);
 }
 
 .footer:hover .fa-wrench {

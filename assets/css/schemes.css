@@ -261,3 +261,208 @@ html[data-scheme="aurora"] {
 		--bg: #050d1a;
 	}
 }
+
+
+/* ── Logo colours for the interface (generated) ──────────
+   --brand            the darker logo colour (--logo-1), nudged darker/lighter
+                      only if needed so it stays readable on the background:
+                      icons, job titles, bullets, lines, buttons, scrollbars
+   --brand-ink        text on a --brand background
+   --brand-soft       the lighter logo colour (--logo-2): resume timeline boxes
+   --brand-soft-ink   text on a --brand-soft background
+   --brand-soft-text  the lighter logo colour, readable as text
+   ───────────────────────────────────────────── */
+
+html, html[data-scheme="violet"] {
+	--brand: #562bd9;
+	--brand-ink: #ffffff;
+	--brand-soft: #6a2bd9;
+	--brand-soft-ink: #ffffff;
+	--brand-soft-text: #6a2bd9;
+}
+
+html[data-scheme="prairie"] {
+	--brand: #c48706;
+	--brand-ink: #ffffff;
+	--brand-soft: #e0a526;
+	--brand-soft-ink: #1f1f1f;
+	--brand-soft-text: #bd8a1b;
+}
+
+html[data-scheme="ocean"] {
+	--brand: #1d5fd1;
+	--brand-ink: #ffffff;
+	--brand-soft: #3478ea;
+	--brand-soft-ink: #ffffff;
+	--brand-soft-text: #3478ea;
+}
+
+html[data-scheme="ember"] {
+	--brand: #d03a1a;
+	--brand-ink: #ffffff;
+	--brand-soft: #e85a2c;
+	--brand-soft-ink: #ffffff;
+	--brand-soft-text: #e85a2c;
+}
+
+html[data-scheme="forest"] {
+	--brand: #1f7a4a;
+	--brand-ink: #ffffff;
+	--brand-soft: #2f9a5e;
+	--brand-soft-ink: #ffffff;
+	--brand-soft-text: #2f9a5e;
+}
+
+html[data-scheme="dusk"] {
+	--brand: #b4258c;
+	--brand-ink: #ffffff;
+	--brand-soft: #cf3fa6;
+	--brand-soft-ink: #ffffff;
+	--brand-soft-text: #cf3fa6;
+}
+
+html[data-scheme="coral"] {
+	--brand: #ee6b53;
+	--brand-ink: #ffffff;
+	--brand-soft: #ff8559;
+	--brand-soft-ink: #1f1f1f;
+	--brand-soft-text: #ff6026;
+}
+
+html[data-scheme="graphite"] {
+	--brand: #3c3c42;
+	--brand-ink: #ffffff;
+	--brand-soft: #5c5c64;
+	--brand-soft-ink: #ffffff;
+	--brand-soft-text: #5c5c64;
+}
+
+html[data-scheme="canola"] {
+	--brand: #b59000;
+	--brand-ink: #ffffff;
+	--brand-soft: #ffd21f;
+	--brand-soft-ink: #1f1f1f;
+	--brand-soft-text: #b38f00;
+}
+
+html[data-scheme="midnight"] {
+	--brand: #3949ab;
+	--brand-ink: #ffffff;
+	--brand-soft: #5c6fe0;
+	--brand-soft-ink: #ffffff;
+	--brand-soft-text: #5c6fe0;
+}
+
+html[data-scheme="clay"] {
+	--brand: #b5562f;
+	--brand-ink: #ffffff;
+	--brand-soft: #cf6e42;
+	--brand-soft-ink: #ffffff;
+	--brand-soft-text: #cf6e42;
+}
+
+html[data-scheme="aurora"] {
+	--brand: #10a578;
+	--brand-ink: #ffffff;
+	--brand-soft: #20c997;
+	--brand-soft-ink: #1f1f1f;
+	--brand-soft-text: #1aa67d;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+	html, html[data-scheme="violet"] {
+		--brand: #724edf;
+		--brand-ink: #ffffff;
+		--brand-soft: #6a2bd9;
+		--brand-soft-ink: #ffffff;
+		--brand-soft-text: #7338db;
+	}
+
+	html[data-scheme="prairie"] {
+		--brand: #c98a06;
+		--brand-ink: #1f1f1f;
+		--brand-soft: #e0a526;
+		--brand-soft-ink: #1f1f1f;
+		--brand-soft-text: #e0a526;
+	}
+
+	html[data-scheme="ocean"] {
+		--brand: #1f65de;
+		--brand-ink: #ffffff;
+		--brand-soft: #3478ea;
+		--brand-soft-ink: #ffffff;
+		--brand-soft-text: #3478ea;
+	}
+
+	html[data-scheme="ember"] {
+		--brand: #d03a1a;
+		--brand-ink: #ffffff;
+		--brand-soft: #e85a2c;
+		--brand-soft-ink: #ffffff;
+		--brand-soft-text: #e85a2c;
+	}
+
+	html[data-scheme="forest"] {
+		--brand: #1f7a4a;
+		--brand-ink: #ffffff;
+		--brand-soft: #2f9a5e;
+		--brand-soft-ink: #ffffff;
+		--brand-soft-text: #2f9a5e;
+	}
+
+	html[data-scheme="dusk"] {
+		--brand: #bc2793;
+		--brand-ink: #ffffff;
+		--brand-soft: #cf3fa6;
+		--brand-soft-ink: #ffffff;
+		--brand-soft-text: #cf3fa6;
+	}
+
+	html[data-scheme="coral"] {
+		--brand: #ee6f58;
+		--brand-ink: #1f1f1f;
+		--brand-soft: #ff8559;
+		--brand-soft-ink: #1f1f1f;
+		--brand-soft-text: #ff8559;
+	}
+
+	html[data-scheme="graphite"] {
+		--brand: #6d6d77;
+		--brand-ink: #ffffff;
+		--brand-soft: #5c5c64;
+		--brand-soft-ink: #ffffff;
+		--brand-soft-text: #63636c;
+	}
+
+	html[data-scheme="canola"] {
+		--brand: #e8b800;
+		--brand-ink: #1f1f1f;
+		--brand-soft: #ffd21f;
+		--brand-soft-ink: #1f1f1f;
+		--brand-soft-text: #ffd21f;
+	}
+
+	html[data-scheme="midnight"] {
+		--brand: #5262c5;
+		--brand-ink: #ffffff;
+		--brand-soft: #5c6fe0;
+		--brand-soft-ink: #ffffff;
+		--brand-soft-text: #5c6fe0;
+	}
+
+	html[data-scheme="clay"] {
+		--brand: #b5562f;
+		--brand-ink: #ffffff;
+		--brand-soft: #cf6e42;
+		--brand-soft-ink: #ffffff;
+		--brand-soft-text: #cf6e42;
+	}
+
+	html[data-scheme="aurora"] {
+		--brand: #12b886;
+		--brand-ink: #1f1f1f;
+		--brand-soft: #20c997;
+		--brand-soft-ink: #1f1f1f;
+		--brand-soft-text: #20c997;
+	}
+}

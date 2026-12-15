@@ -41,3 +41,20 @@ schemes automatically, including any you add. `assets/ico/favicon.ico` is
 still used if JavaScript is off, and for the icon a phone saves to its home
 screen, which can't change.
 
+## Logo colours in the interface
+
+Most coloured details use the two colours of the logo, through variables at
+the bottom of `assets/css/schemes.css`:
+
+- `--brand`: the darker logo colour (`--logo-1`): icons, job titles,
+  bullets, lines, buttons, hovers, scroll bars.
+- `--brand-soft`: the lighter logo colour (`--logo-2`): the resume's
+  timeline boxes.
+- `--brand-soft-text`: the lighter colour, used for small text.
+- `--brand-ink` / `--brand-soft-ink`: the text colour on top of those.
+
+Where a logo colour is too pale to read on the page (yellow canola, for
+example), `--brand` is nudged a little darker (lighter in dark mode) just
+enough to stay readable. When you add a scheme, add a block there too:
+copy one and set the colours from the new scheme's logo.
+

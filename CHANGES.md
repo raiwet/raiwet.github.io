@@ -1,6 +1,9 @@
 # Cleanup notes: raiwet.ca
 
 ## December 15, 2026 update
+- Icons, bullets, buttons, hovers and pills use the logo's colours
+  (`--brand` variables in schemes.css). Visited nav links keep their colour.
+- Footer text darkens on hover along with the icons.
 - The byline and social icons now come from `assets/js/home.js`, like the
   nav. The Duolingo streak shows the exact count, going up at 3 pm Regina time daily
   (from 2022-07-20). Byline items are capitalized like sentences.

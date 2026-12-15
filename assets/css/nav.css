@@ -6,6 +6,8 @@
 
 html {
 	--button-text: rgba(0, 0, 0, 0.65);
+	/* Pill background: a light tint of the lighter logo colour */
+	--pill-bg: color-mix(in srgb, var(--brand-soft) 20%, var(--bg));
 }
 
 .nav {
@@ -43,16 +45,16 @@ html {
 	height: 100%;
 }
 
-/* Pill buttons */
-.nav button, .bio a {
+/* Pill buttons (a:visited too, so visited links keep the same colours) */
+.nav button, .bio a, .bio a:visited {
 	display: flex;
 	align-items: center;
 	height: 10px;
 	padding: 0.5rem 0.9rem;
-	border: 2px solid var(--accent-color-grey);
+	border: 2px solid var(--pill-bg);
 	border-radius: 20px;
-	background: var(--accent-color-grey);
-	color: color-mix(in srgb, var(--accent-color) 72%, #000000);  /* a darker shade of the day's colour */
+	background: var(--pill-bg);
+	color: var(--brand);  /* the darker logo colour */
 	font: inherit;
 	font-size: 0.9rem;
 	white-space: nowrap;
@@ -65,9 +67,9 @@ html {
 }
 
 .nav button:hover, .bio a:hover, .bio a[aria-current] {
-	border-color: var(--accent-color);
-	background: var(--accent-color);
-	color: #ffffff;
+	border-color: var(--brand);
+	background: var(--brand);
+	color: var(--brand-ink);
 }
 
 .bio .fa {
@@ -107,10 +109,11 @@ html {
 @media screen and (prefers-color-scheme: dark) {
 	html {
 		--button-text: rgba(255, 255, 255, 0.8);
+		--pill-bg: color-mix(in srgb, var(--brand-soft) 22%, var(--bg));
 	}
 
 	/* In dark mode a tinted colour looks greyed out, so keep near-white text */
-	.nav button, .bio a {
+	.nav button, .bio a, .bio a:visited {
 		color: var(--button-text);
 	}
 }
