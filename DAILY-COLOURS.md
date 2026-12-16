@@ -12,7 +12,7 @@ main site because both load the same two shared files.
    - assets/css/main.css      now uses the scheme colours
    - assets/js/nav.js, assets/css/nav.css   shared top navigation (see CHANGES.md)
    - assets/vcard/…, assets/png/michael-raiwet-vcard.png, ICONS.md
-   - index.html, qr-code.html load the two shared files; logo is built in so it changes colour
+   - index.html, qr/index.html load the two shared files; logo is built in so it changes colour
 2. resume repo SECOND (from the resume zip):
    - index.html, assets/css/main.css, assets/js/script.js, assets/js/resume.js (new), RESUME-GUIDE.md, CHANGES.md
    The resume loads /assets/css/schemes.css and /assets/js/scheme.js from the

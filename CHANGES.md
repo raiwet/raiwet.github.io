@@ -1,6 +1,12 @@
 # Cleanup notes: raiwet.ca
 
 ## December 15, 2026 update
+- Playlists moved into this repo, in the `playlists/` folder (same address,
+  raiwet.ca/playlists). Its guide is playlists/PLAYLISTS-GUIDE.md.
+- The QR code page moved to raiwet.ca/qr/ ("QR code" in the nav). The old
+  qr-code.html now forwards there.
+- New Current page (raiwet.ca/current/), edited in `assets/js/current.js`.
+  Linked in the nav before Playlists.
 - The nav row now spans the full window width, so when it has to scroll
   sideways nothing is cut off in the middle of the page.
 - Dischorus link turned on in the nav (opens dischorus.com in a new tab).

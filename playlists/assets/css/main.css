@@ -1,0 +1,396 @@
+/* ─────────────────────────────────────────────
+   raiwet.ca/playlists
+   Colours come from raiwet.ca's shared /assets/css/schemes.css
+   (one scheme per day), so this matches the homepage and resume.
+
+   Contents
+     1. Base
+     2. Pill buttons
+     3. Artwork grid
+     4. Playlist page: artwork and details
+     5. Song list
+     6. Footer (playlists home page only)
+     7. Phones
+     8. Dark mode
+   ───────────────────────────────────────────── */
+
+
+/* ── 1. Base ─────────────────────────────────── */
+
+html {
+	--muted: rgba(0, 0, 0, 0.55);
+	--rule: color-mix(in srgb, var(--accent-color-grey) 45%, transparent);
+	overscroll-behavior-x: none;
+	scrollbar-gutter: stable;  /* keeps the page from shifting when the scroll bar comes and goes */
+}
+
+body {
+	position: relative;
+	box-sizing: border-box;
+	min-height: 100vh;
+	min-height: 100svh;
+	margin: 0;
+	padding-bottom: 140px;
+	font-family: -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif;
+	font-size: 0.95rem;
+	line-height: 1.6;
+	color: var(--text);
+	background: var(--bg);
+}
+
+a, a:visited {
+	color: inherit;
+	text-decoration: none;
+}
+
+.page {
+	width: 90%;
+	max-width: 960px;
+	margin: 0 auto;
+}
+
+/* Icons: inline SVGs, sized and coloured by the surrounding text */
+.fa {
+	display: inline-block;
+	width: auto;
+	height: 1em;
+	overflow: visible;
+	vertical-align: -0.125em;
+	fill: currentColor;
+}
+
+/* "a • b • c" lists, like the homepage bio line */
+.dots {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.dots li {
+	display: inline;
+}
+
+.dots li:not(:last-child)::after {
+	content: '\00a0\2022';
+	margin: 0 0.3rem;
+	color: var(--brand);
+}
+
+
+/* ── 2. Pill buttons and navigation ──────────── */
+
+.pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.35rem 0.95rem;
+	border: 2px solid var(--pill-bg);
+	border-radius: 20px;
+	background: var(--pill-bg);  /* set in /assets/css/nav.css, like the nav */
+	color: color-mix(in srgb, var(--brand) 85%, #000000);  /* a touch darker than the darker logo colour, like the nav */
+	font: inherit;
+	font-size: 0.9rem;
+	line-height: 1.4;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: all 0.3s;
+}
+
+.pill:hover, .pill.active {
+	border-color: var(--brand);
+	background: var(--brand);
+	color: var(--brand-ink);
+}
+
+/* Top navigation: shared with the homepage, see /assets/css/nav.css */
+
+.back {
+	margin-bottom: 1.5rem;
+}
+
+.page-title {
+	margin: 0 0 1.5rem;
+	font-size: 2.6rem;
+	line-height: 1.1;
+}
+
+
+/* ── 3. Artwork grid ─────────────────────────── */
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+	gap: 1.25rem;
+}
+
+.tile {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	aspect-ratio: 1;
+	border-radius: 16px;
+	background: var(--accent-color-grey);
+	outline: 5px solid transparent;
+	outline-offset: 2px;
+	transition: outline-color 0.3s;
+}
+
+.tile img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Shade the bottom so the name is readable on any artwork */
+.tile::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent 45%);
+}
+
+.tile-name {
+	position: absolute;
+	left: 0.9rem;
+	bottom: 0.7rem;
+	z-index: 1;
+	color: #ffffff;
+	font-size: 1.15rem;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+/* A thick border in the day's colour, with a small gap around the cover:
+   when tabbed to with the keyboard… */
+.tile:focus-visible {
+	outline-color: var(--brand);
+}
+
+/* …and on hover, but only on devices with a mouse or trackpad, so tapping
+   a cover on a phone doesn't leave it outlined */
+@media (hover: hover) {
+	.tile:hover {
+		outline-color: var(--brand);
+	}
+}
+
+
+/* ── 4. Playlist page: artwork and details ───── */
+
+.playlist-header {
+	display: flex;
+	align-items: center;
+	gap: 2.25rem;
+	margin-bottom: 2.25rem;
+}
+
+.artwork {
+	flex: none;
+	width: 280px;
+	height: auto;
+	border-radius: 16px;
+	box-shadow: 0 10px 24px color-mix(in srgb, var(--accent-color) 25%, transparent);
+}
+
+.playlist-info h1 {
+	margin: 0;
+	font-size: 3rem;
+	line-height: 1.05;
+}
+
+.meta {
+	margin: 0.5rem 0 1.1rem;
+	color: var(--muted);
+}
+
+.toggle, .services {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+}
+
+.toggle {
+	margin-bottom: 0.75rem;
+}
+
+/* Category pills above the grid */
+.categories {
+	margin: -0.5rem 0 1.5rem;
+}
+
+.empty {
+	color: var(--muted);
+}
+
+.about {
+	max-width: 40rem;
+	margin: 0 0 2rem;
+	padding-left: 1.1rem;
+	border-left: 4px solid var(--brand);
+}
+
+.about p {
+	margin: 0 0 0.75rem;
+}
+
+
+/* ── 5. Song list ────────────────────────────── */
+
+.tracks {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: track;
+}
+
+.tracks li {
+	display: grid;
+	grid-template-columns: 2.6rem 1fr;
+	padding: 0.55rem 0;
+	border-bottom: 1px solid var(--rule);
+	counter-increment: track;
+}
+
+/* Number */
+.tracks li::before {
+	content: counter(track);
+	grid-row: span 2;
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.track-title {
+	font-weight: 600;
+}
+
+.track-artist {
+	color: var(--muted);
+	font-size: 0.9rem;
+}
+
+.track-fav {
+	margin-left: 0.65rem;
+	color: var(--brand);
+	font-size: 0.95em;
+}
+
+
+
+/* ── 6. Footer (playlists home page only) ───── */
+
+.container {
+	position: absolute;
+	bottom: 0;
+	display: flex;
+	width: 100%;
+	height: 120px;
+	margin-bottom: 10px;
+}
+
+.footer {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-evenly;
+	align-items: center;
+	width: 100%;
+	height: 100%;
+	font-size: 0.9rem;
+	color: var(--pill-bg);  /* same as the nav buttons' background */
+	user-select: none;
+	-webkit-user-select: none;
+	cursor: default;
+}
+
+.footer-item {
+	display: flex;
+}
+
+.footer-icons {
+	gap: 2.4rem;
+}
+
+.footer .fa {
+	font-size: 1.6rem;
+	transition: all 0.6s;
+}
+
+.footer:hover .fa-wrench { color: rgb(140, 149, 160); }  /* steel grey */
+.footer:hover .fa-heart { color: rgb(221, 23, 16); }
+.footer:hover .fa-wheat { color: rgb(255, 212, 0); }
+.footer:hover .fa-canadian-maple-leaf { color: rgb(255, 0, 0); }
+
+
+/* Individual playlist pages have no footer */
+.single-playlist {
+	min-height: 0;
+	padding-bottom: 4rem;
+}
+
+.single-playlist .container {
+	display: none;
+}
+
+
+/* ── 7. Phones ───────────────────────────────── */
+
+@media only screen and (max-width: 640px) {
+	.page-title {
+		font-size: 2.1rem;
+	}
+
+	.grid {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 0.9rem;
+	}
+
+	.tile-name {
+		left: 0.7rem;
+		bottom: 0.55rem;
+		font-size: 1rem;
+	}
+
+	/* Artwork on top, details underneath */
+	.playlist-header {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1.25rem;
+	}
+
+	.artwork {
+		width: 100%;
+		max-width: 360px;
+	}
+
+	.playlist-info h1 {
+		font-size: 2.3rem;
+	}
+
+	.footer-icons {
+		justify-content: space-evenly;
+		gap: 0;
+		width: 75%;
+		max-width: 320px;
+	}
+}
+
+
+/* ── 8. Dark mode (colours come from schemes.css) ── */
+
+@media screen and (prefers-color-scheme: dark) {
+	html {
+		--button-text: rgba(255, 255, 255, 0.8);
+		--muted: rgba(255, 255, 255, 0.55);
+	}
+
+	/* The lighter logo colour, brightened, like the nav */
+	.pill {
+		color: color-mix(in srgb, var(--logo-2) 65%, #ffffff);
+	}
+
+	.pill:hover, .pill.active {
+		border-color: var(--logo-1);
+		background: var(--logo-1);
+		color: #ffffff;
+	}
+}
