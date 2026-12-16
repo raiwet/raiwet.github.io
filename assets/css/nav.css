@@ -112,8 +112,15 @@ html {
 		--pill-bg: color-mix(in srgb, var(--brand-soft) 22%, var(--bg));
 	}
 
-	/* In dark mode a tinted colour looks greyed out, so keep near-white text */
+	/* The lighter logo colour, brightened so it reads well on the dark pills */
 	.nav button, .bio a, .bio a:visited {
-		color: var(--button-text);
+		color: color-mix(in srgb, var(--logo-2) 65%, #ffffff);
+	}
+
+	/* Hovered and current pills: always white text on the darker logo colour */
+	.nav button:hover, .bio a:hover, .bio a[aria-current] {
+		border-color: var(--logo-1);
+		background: var(--logo-1);
+		color: #ffffff;
 	}
 }

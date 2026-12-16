@@ -4,6 +4,8 @@
 - Icons, bullets, buttons, hovers and pills use the logo's colours
   (`--brand` variables in schemes.css). Visited nav links keep their colour.
 - Footer icons and text use the nav buttons' background colour.
+- Dark mode pills: text in a brightened lighter logo colour; hovered and
+  current pills filled with the darker logo colour, white text.
 - New Lagoon scheme (deep teal and sea glass) replaces Canola.
 - The byline and social icons now come from `assets/js/home.js`, like the
   nav. The Duolingo streak shows the exact count, going up at 3 pm Regina time daily
