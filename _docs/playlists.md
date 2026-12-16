@@ -4,7 +4,8 @@ A grid of playlist artwork, plus a page for each playlist with a Full /
 Favourites toggle, links to each music service and a numbered song list.
 It uses raiwet.ca's daily colour scheme, so it always matches the homepage
 and resume. It lives in the `playlists/` folder of the main site's repo
-(raiwet.github.io); all paths below are inside that folder.
+(raiwet.github.io); file paths below are inside that `playlists/` folder.
+This guide lives in the main repo's `_docs/` folder with the other guides.
 
 ## Files
 
@@ -38,7 +39,7 @@ them.
   and that playlist simply has no toggle.
 - Each category has an icon: Annual has a calendar, Activities a hiker, Genres
   a guitar. To use a different one, get its SVG as described in raiwet.ca's
-  ICONS.md, add it to the `icons` list at the top of `assets/js/app.js` as
+  icons.md, add it to the `icons` list at the top of `assets/js/app.js` as
   `'name': '<svg …>…</svg>',`, then put that name in the category's `icon`.
 
 ## Sharing

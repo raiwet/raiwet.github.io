@@ -2,9 +2,8 @@
 
 ## December 15, 2026 update
 - Playlists moved into this repo, in the `playlists/` folder (same address,
-  raiwet.ca/playlists). Its guide is playlists/PLAYLISTS-GUIDE.md.
-- The QR code page moved to raiwet.ca/qr/ ("QR code" in the nav). The old
-  qr-code.html now forwards there.
+  raiwet.ca/playlists). Its guide is _docs/playlists.md.
+- The QR code page moved to raiwet.ca/qr/ ("QR" in the nav).
 - New Current page (raiwet.ca/current/), edited in `assets/js/current.js`.
   Linked in the nav before Playlists.
 - The nav row now spans the full window width, so when it has to scroll
@@ -79,7 +78,7 @@ All commented-out sections (Dischorus link, extra social icons) are kept.
 
 ## Round 4
 - Icons are now inline SVGs instead of Font Awesome fonts: about 18 KB
-  instead of about 590 KB per visit, and they look the same. See ICONS.md
+  instead of about 590 KB per visit, and they look the same. See icons.md
   for adding new ones. The whole assets/font-awesome folder can be deleted.
 - Google Analytics removed (script tag and tracking code).
 - Contact card and QR code: removed the inactive Michael Raiwet Consulting

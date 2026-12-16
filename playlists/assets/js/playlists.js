@@ -22,7 +22,7 @@
 //               ["Song title", "Artist", "fav"].
 //
 // The quickest way to fill in tracks is the import tool:
-// raiwet.ca/playlists/tools/import.html (see PLAYLISTS-GUIDE.md).
+// raiwet.ca/playlists/tools/import.html (see _docs/playlists.md in the main repo).
 //
 // Song text goes in "double quotes", so apostrophes are fine (Don't Stop).
 // If a title contains a double quote, type \" instead. Every entry ends
@@ -31,7 +31,7 @@
 // The pills on the playlists home page, in order. The first one is shown
 // when someone opens raiwet.ca/playlists. Rename them freely; the id is what
 // each playlist's `category` refers to. `icon` is one of the icons listed at
-// the top of assets/js/app.js (PLAYLISTS-GUIDE.md explains adding another).
+// the top of assets/js/app.js (_docs/playlists.md explains adding another).
 const categories = [
 	{ id: "annual",     name: "Annual",     icon: "calendar-days" },
 	{ id: "activities", name: "Activities", icon: "person-hiking" },

@@ -21,7 +21,7 @@ const navLinks = [
 	{ text: 'Contact',   href: '/assets/vcard/michael-raiwet.vcf', icon: 'address-card' },
 	{ text: 'Email',     href: 'mailto:michael@raiwet.ca', icon: 'envelope' },
 	// { text: 'Message', href: 'tel:3065402995', icon: 'phone' },
-	{ text: 'QR code',   href: '/qr/', icon: 'qrcode' },
+	{ text: 'QR',        href: '/qr/', icon: 'qrcode' },
 	{ text: 'Resume',    href: '/resume/', icon: 'memo' },
 	{ text: 'Share',     share: true, icon: 'share' },
 ];
