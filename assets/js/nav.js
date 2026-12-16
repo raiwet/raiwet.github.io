@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// Site navigation: the row of buttons at the top of raiwet.ca and (test)
+// Site navigation: the row of buttons at the top of raiwet.ca and 
 // raiwet.ca/playlists. Edit the list below once and both pages update.
 // ─────────────────────────────────────────────
 //
