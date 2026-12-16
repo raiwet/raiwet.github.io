@@ -1,6 +1,8 @@
 # Cleanup notes: raiwet.ca
 
 ## December 15, 2026 update
+- The nav row now spans the full window width, so when it has to scroll
+  sideways nothing is cut off in the middle of the page.
 - Dischorus link turned on in the nav (opens dischorus.com in a new tab).
 - Icons, bullets, buttons, hovers and pills use the logo's colours
   (`--brand` variables in schemes.css). Visited nav links keep their colour.

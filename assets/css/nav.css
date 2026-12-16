@@ -26,8 +26,7 @@ html {
 	display: flex;
 	justify-content: center;  /* buttons grouped in the middle, 15px apart */
 	gap: 15px;
-	width: 100%;
-	max-width: 900px;
+	width: 100%;  /* full window width, so if it has to scroll, nothing is cut off mid-page */
 	height: 100%;
 	padding: 0 25px;
 	overflow-x: scroll;
