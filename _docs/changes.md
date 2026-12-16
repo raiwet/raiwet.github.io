@@ -1,6 +1,8 @@
 # Cleanup notes: raiwet.ca
 
 ## December 16, 2026 update
+- Playlists moved back to its own repo, `playlists` (same address). Its
+  guide and change notes are there now.
 - Playlist pages: Complete / Favourites is now a "Favourites" switch,
   below the streaming buttons, which light up in each service's own colour on
   hover.
