@@ -16,8 +16,8 @@
 
 const navLinks = [
 	{ text: 'Playlists', href: '/playlists/', icon: 'list-music' },
-	{ text: 'Contact',   href: '/assets/vcard/michael-raiwet.vcf', icon: 'address-card' },
 	{ text: 'Dischorus', href: 'https://dischorus.com', icon: 'compact-disc', newTab: true },
+	{ text: 'Contact',   href: '/assets/vcard/michael-raiwet.vcf', icon: 'address-card' },
 	{ text: 'Email',     href: 'mailto:michael@raiwet.ca', icon: 'envelope' },
 	// { text: 'Message', href: 'tel:3065402995', icon: 'phone' },
 	{ text: 'QR Code',   href: '/qr-code.html', icon: 'qrcode' },
