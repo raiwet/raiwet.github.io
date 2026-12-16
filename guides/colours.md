@@ -10,11 +10,11 @@ main site because both load the same two shared files.
    - assets/css/schemes.css   NEW: all twelve schemes (the only file to edit for colours)
    - assets/js/scheme.js      NEW: picks today's scheme
    - assets/css/main.css      now uses the scheme colours
-   - assets/js/nav.js, assets/css/nav.css   shared top navigation (see _docs/changes.md)
-   - assets/vcard/…, assets/png/michael-raiwet-vcard.png, _docs/icons.md
+   - assets/js/nav.js, assets/css/nav.css   shared top navigation (see guides/changes.md)
+   - assets/vcard/…, assets/png/michael-raiwet-vcard.png, guides/icons.md
    - index.html, qr/index.html load the two shared files; logo is built in so it changes colour
 2. resume repo SECOND (from the resume zip):
-   - index.html, assets/css/main.css, assets/js/script.js, assets/js/resume.js (new), _docs/resume.md, _docs/changes.md
+   - index.html, assets/css/main.css, assets/js/script.js, assets/js/resume.js (new), guides/resume.md, guides/changes.md
    The resume loads /assets/css/schemes.css and /assets/js/scheme.js from the
    main site, so upload the main site first or the resume will lose its colours.
 

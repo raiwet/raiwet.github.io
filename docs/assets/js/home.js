@@ -15,7 +15,7 @@
 //               yours. Mastodon only checks the page's HTML, so when you turn
 //               Mastodon on, also uncomment its <link rel="me"> line near the
 //               top of index.html.
-//   A new site needs an icon in the `icons` list at the bottom (see _docs/icons.md).
+//   A new site needs an icon in the `icons` list at the bottom (see guides/icons.md).
 
 const byline = [
 	"2× uncle",

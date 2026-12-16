@@ -29,7 +29,7 @@ a, a:visited {
 	text-decoration: none;
 }
 
-/* Icons: inline SVGs from Font Awesome (see _docs/icons.md). They take the
+/* Icons: inline SVGs from Font Awesome (see guides/icons.md). They take the
    size of the surrounding text (font-size) and its colour. */
 .fa {
 	display: inline-block;

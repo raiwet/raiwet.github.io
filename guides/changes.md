@@ -14,7 +14,7 @@
 
 ## December 15, 2026 update
 - Playlists moved into this repo, in the `playlists/` folder (same address,
-  raiwet.ca/playlists). Its guide is _docs/playlists.md.
+  raiwet.ca/playlists). Its guide is guides/playlists.md.
 - The QR code page moved to raiwet.ca/qr/ ("QR" in the nav).
 - New Current page (raiwet.ca/current/), edited in `assets/js/current.js`.
   Linked in the nav before Playlists.
