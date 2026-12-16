@@ -1,6 +1,7 @@
 # Cleanup notes: raiwet.ca
 
 ## December 15, 2026 update
+- Dischorus link turned on in the nav (opens dischorus.com in a new tab).
 - Icons, bullets, buttons, hovers and pills use the logo's colours
   (`--brand` variables in schemes.css). Visited nav links keep their colour.
 - Footer icons and text use the nav buttons' background colour.
