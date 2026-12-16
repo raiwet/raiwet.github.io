@@ -1,5 +1,15 @@
 # Cleanup notes: raiwet.ca
 
+## December 16, 2026 update
+- Playlist pages: Complete / Favourites is now a "Favourites" switch,
+  below the streaming buttons, which light up in each service's own colour on
+  hover.
+- Playlist import tool: reads YouTube Music exports and any CSV/JSON with
+  title and artist columns; picks playlists out of whole-library files.
+- The import tool moved to raiwet.ca/playlists/import/ and now builds a whole
+  playlist entry: details, links, songs with tappable favourites, and
+  800 × 800 artwork. It can also load and update an existing playlist.
+
 ## December 15, 2026 update
 - Playlists moved into this repo, in the `playlists/` folder (same address,
   raiwet.ca/playlists). Its guide is _docs/playlists.md.

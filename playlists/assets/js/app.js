@@ -22,7 +22,7 @@
 	};
 
 	const services = [
-		{ key: 'apple',   name: 'Apple Music',   icon: 'itunes-note' },
+		{ key: 'apple',   name: 'Apple Music',   icon: 'itunes-note' },     // hover colours: .service-apple etc. in main.css
 		{ key: 'spotify', name: 'Spotify',       icon: 'spotify' },
 		{ key: 'youtube', name: 'YouTube Music', icon: 'youtube-music' },
 	];
@@ -94,12 +94,13 @@
 				<div class="playlist-info">
 					<h1>${esc(p.title)}</h1>
 					<ul class="dots meta" id="meta"></ul>
-					${p.favourites ? `
-					<div class="toggle" role="group" aria-label="Which list">
-						<button type="button" class="pill" data-view="full">${icons['list-music']}Complete</button>
-						<button type="button" class="pill" data-view="favourites">${icons.heart}Favourites</button>
-					</div>` : ''}
 					<div class="services" id="services"></div>
+					${p.favourites ? `
+					<label class="switch">
+						<input type="checkbox" role="switch" id="fav-switch">
+						<span class="switch-track" aria-hidden="true"></span>
+						<span class="switch-label">${icons.heart}Favourites</span>
+					</label>` : ''}
 				</div>
 			</section>
 			${about ? `<section class="about">${about.split(/\n\s*\n/).map(par => `<p>${esc(par.trim())}</p>`).join('')}</section>` : ''}
@@ -115,7 +116,7 @@
 
 			document.getElementById('services').innerHTML = services
 				.filter(s => links[s.key])
-				.map(s => `<a class="pill" href="${esc(links[s.key])}" target="_blank" rel="noopener">${icons[s.icon]}${s.name}</a>`)
+				.map(s => `<a class="pill service-${s.key}" href="${esc(links[s.key])}" target="_blank" rel="noopener">${icons[s.icon]}${s.name}</a>`)
 				.join('');
 			// (Sharing is done with the Share button in the top navigation)
 
@@ -125,19 +126,16 @@
 					<span class="track-artist">${esc(artist)}</span>
 				</li>`).join('');
 
-			app.querySelectorAll('.toggle .pill').forEach(b => {
-				const on = (b.dataset.view === 'favourites') === fav;
-				b.classList.toggle('active', on);
-				b.setAttribute('aria-pressed', on);
-			});
+			const sw = document.getElementById('fav-switch');
+			if (sw) sw.checked = fav;
 
 			const url = new URL(location.href);
 			fav ? url.searchParams.set('favourites', '') : url.searchParams.delete('favourites');
 			history.replaceState(null, '', url.toString().replace('favourites=', 'favourites'));
 		};
 
-		app.querySelectorAll('.toggle .pill').forEach(b =>
-			b.addEventListener('click', () => render(b.dataset.view === 'favourites')));
+		const sw = document.getElementById('fav-switch');
+		if (sw) sw.addEventListener('change', () => render(sw.checked));
 		render(favourites);
 	}
 })();

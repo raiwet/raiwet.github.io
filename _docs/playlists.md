@@ -1,7 +1,7 @@
 # raiwet.ca/playlists
 
-A grid of playlist artwork, plus a page for each playlist with a Full /
-Favourites toggle, links to each music service and a numbered song list.
+A grid of playlist artwork, plus a page for each playlist with a
+"Favourites" switch, links to each music service and a numbered song list.
 It uses raiwet.ca's daily colour scheme, so it always matches the homepage
 and resume. It lives in the `playlists/` folder of the main site's repo
 (raiwet.github.io); file paths below are inside that `playlists/` folder.
@@ -13,7 +13,7 @@ This guide lives in the main repo's `_docs/` folder with the other guides.
 |---|---|
 | `assets/js/playlists.js` | **The only file you normally edit**: every playlist and its songs |
 | `artwork/annual/`, `artwork/activities/`, `artwork/genres/` | Square cover images, about 800 × 800 px, JPG or PNG, one folder per category |
-| `tools/import.html` | Turns an exported playlist into song lines |
+| `import/index.html` | The import tool (raiwet.ca/playlists/import/): builds or updates a whole playlist entry |
 | `assets/js/app.js` | Builds the pages from `playlists.js` (no need to edit) |
 | `assets/css/main.css` | The look |
 | `index.html` | The page itself |
@@ -36,7 +36,7 @@ them.
 - raiwet.ca/playlists opens on the first category, Annual.
 - raiwet.ca/playlists/?c=activities opens straight to Activities.
 - Favourites are optional for any playlist. Leave out the `favourites` block
-  and that playlist simply has no toggle.
+  and that playlist simply has no "Favourites" switch.
 - Each category has an icon: Annual has a calendar, Activities a hiker, Genres
   a guitar. To use a different one, get its SVG as described in raiwet.ca's
   icons.md, add it to the `icons` list at the top of `assets/js/app.js` as
@@ -51,30 +51,54 @@ showing.
 
 ## Adding a new playlist
 
+The easy way is the import tool (below): it builds the whole entry and the
+artwork. By hand:
+
 1. Put the cover image in its category's folder, e.g. `artwork/annual/2027.jpg`
    or `artwork/activities/hiking.jpg`. (If you add a new category, make a new
    folder for it the same way.)
 2. In `playlists.js`, copy a playlist block, paste it where it should appear
    (playlists show in list order within their category), and change `id`,
-   `category`, `title`, `artwork`, `updated` and the `links`.
-3. Fill in `tracks` with the import tool (below).
-4. Upload the changed files to GitHub. The site updates in a minute or two.
+   `category`, `title`, `artwork`, `updated`, the `links` and the `tracks`.
+3. Upload the changed files to GitHub. The site updates in a minute or two.
 
-## Updating songs with the import tool
+## The import tool (raiwet.ca/playlists/import/)
 
-1. **Export the playlist.**
+It builds a whole playlist entry for you, ready to paste into `playlists.js`.
+
+1. **New or existing:** pick "A new playlist", or choose one of yours to
+   update. An existing one comes in with all its details, links, songs and
+   favourites.
+2. **Details:** name, category, date and an optional write-up. The short name
+   for the address is made from the name; change it if you like.
+3. **Links:** paste each service's link. Tick "It has a favourites playlist"
+   to add those links and show the "Favourites" switch.
+4. **Songs:** export the playlist and load it on the left:
    - **Apple Music (Mac or Windows):** select the playlist, then
      **File → Library → Export Playlist…** and save as a text file.
    - **Spotify:** export it as a CSV with a free tool like Exportify.
+   - **YouTube Music:** export it as a CSV or JSON with a tool such as the
+     free *YTM Playlist Exporter* browser add-on, PlaylistGo, Soundiiz or
+     Free Your Music. Google Takeout's playlist files won't work: they only
+     contain video IDs, not song names.
+   - **Anything else:** any CSV or JSON with a title column and an artist
+     column. "Artist - Topic" channel names are cleaned up.
    - Or type lines like `Song title - Artist`.
-2. Open **raiwet.ca/playlists/tools/import.html**. Load or paste the full
-   playlist on the left. If there's a favourites playlist, export it the same
-   way and load it on the right.
-3. Click **Make song lines**, then **Copy result**.
-4. In `playlists.js`, replace everything between `tracks: [` and `],` with
-   the result. Update the `updated` date.
 
-The tool runs entirely in your browser; nothing is uploaded anywhere.
+   Load the favourites playlist on the right (or pick it from the same file
+   if the export holds several playlists), then click **Import songs**. Tap a
+   heart to mark or unmark a favourite, or × to drop a song. When updating,
+   favourites you'd already marked are kept, new songs are labelled "new" and
+   removed ones are listed.
+5. **Artwork:** choose any image. It's cropped to a square and resized to
+   800 × 800. Click **Download artwork** and put the file where the tool says
+   (e.g. `artwork/activities/road-trip.jpg`). When updating, skip this to keep
+   the current artwork.
+6. **Result:** click **Copy result**. For a new playlist, paste it inside
+   `const playlists = [ … ];` where you want it in its category. For an
+   existing one, replace its whole block (from its `{` to its `},`).
+
+Everything runs in your browser; nothing is uploaded anywhere.
 
 ## The optional write-up
 

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Playlist import tool</title>
+		<meta name="robots" content="noindex">
+		<link rel="stylesheet" href="/assets/css/schemes.css">
+		<script src="/assets/js/scheme.js"></script>
+		<link rel="stylesheet" href="/assets/css/nav.css">
+		<link rel="stylesheet" href="../assets/css/main.css">
+		<script src="../assets/js/playlists.js"></script>  <!-- your playlists, so existing ones can be updated -->
+		<style>
+			[hidden] { display: none !important; }
+			.tool-back { width: 90%; max-width: 960px; margin: 1.5rem auto 1.5rem; }
+			.field textarea, .box textarea { display: block; width: 100%; max-width: none; }
+			.tool { width: 90%; max-width: 960px; margin: 0 auto; padding-bottom: 4rem; }
+			.tool h1 { font-size: 2rem; margin: 0 0 0.5rem; }
+			.tool > p { margin: 0 0 1.5rem; color: var(--muted); max-width: 46rem; }
+			.step { margin: 0 0 2rem; padding: 1.25rem 1.25rem 0.5rem; border: 2px solid var(--pill-bg); border-radius: 16px; }
+			.step h2 { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1rem; font-size: 1.15rem; }
+			.step h2 .num { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--brand); color: var(--brand-ink); font-size: 0.9rem; }
+			.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1.25rem; margin-bottom: 1rem; }
+			.grid .wide { grid-column: 1 / -1; }
+			.field label, .box label { display: block; font-weight: 700; margin-bottom: 0.35rem; font-size: 0.9rem; }
+			.field small, .box small, .hint { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 0.3rem; }
+			input[type=text], input[type=url], input[type=date], select, textarea { box-sizing: border-box; width: 100%; padding: 0.55rem 0.7rem; border: 2px solid var(--pill-bg); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; font-size: 0.95rem; }
+			textarea { height: 11rem; font: 0.8rem/1.4 ui-monospace, Menlo, Consolas, monospace; }
+			textarea.writeup { height: 6rem; font: inherit; font-size: 0.95rem; }
+			input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brand); }
+			input[type=file] { margin-bottom: 0.5rem; font-size: 0.85rem; color: var(--muted); }
+			.boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1rem; }
+			.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 1rem; }
+			.actions label { display: flex; gap: 0.4rem; align-items: center; font-size: 0.9rem; }
+			.actions select { width: auto; max-width: 16rem; padding: 0.3rem 0.5rem; }
+			.report { margin: 0 0 1rem; font-size: 0.9rem; }
+			.warn { color: var(--brand); }
+			.songs { margin: 0 0 1rem; padding: 0; list-style: none; max-height: 28rem; overflow: auto; border-top: 1px solid var(--pill-bg); }
+			.songs li { display: grid; grid-template-columns: 2.2rem 1fr auto auto; align-items: center; gap: 0.5rem; padding: 0.35rem 0.25rem; border-bottom: 1px solid var(--pill-bg); font-size: 0.92rem; }
+			.songs .n { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+			.songs .artist { color: var(--muted); }
+			.songs li.new .t::after { content: "new"; margin-left: 0.5rem; padding: 0 0.4rem; border-radius: 6px; background: var(--pill-bg); color: var(--brand); font-size: 0.7rem; vertical-align: 0.1em; }
+			.icon-btn { padding: 0.25rem; border: 0; background: none; cursor: pointer; color: var(--muted); line-height: 0; }
+			.icon-btn svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+			.icon-btn.fav { color: var(--brand); }
+			.icon-btn:hover { color: var(--brand); }
+			.art { display: flex; gap: 1.25rem; align-items: flex-start; flex-wrap: wrap; margin-bottom: 1rem; }
+			.art canvas, .art img { width: 160px; height: 160px; border-radius: 12px; background: var(--pill-bg); object-fit: cover; }
+			#result { height: 18rem; }
+			.pill:disabled { opacity: 0.5; cursor: default; }
+			@media (max-width: 700px) { .grid, .boxes { grid-template-columns: 1fr; } }
+		</style>
+	</head>
+	<body>
+		<div class="tool-back"><a class="pill" href="../">← All playlists</a></div>
+		<main class="tool">
+			<h1>Playlist import tool</h1>
+			<p>Builds a whole playlist entry for <code>assets/js/playlists.js</code>: details, links, songs with favourites, and square artwork. Start a new playlist or update one you already have. Nothing here leaves your browser.</p>
+
+			<section class="step">
+				<h2><span class="num">1</span>New or existing?</h2>
+				<div class="grid">
+					<div class="field wide">
+						<label for="existing">Playlist</label>
+						<select id="existing"><option value="">A new playlist</option></select>
+						<small>Pick an existing playlist to update it: its details, links, songs and favourites are filled in for you.</small>
+					</div>
+				</div>
+			</section>
+
+			<section class="step">
+				<h2><span class="num">2</span>Details</h2>
+				<div class="grid">
+					<div class="field"><label for="title">Name</label><input type="text" id="title" placeholder="e.g. 2027 or Road Trip"></div>
+					<div class="field"><label for="id">Short name for the address</label><input type="text" id="id" placeholder="made from the name"><small>raiwet.ca/playlists/?p=<b id="id-preview">…</b></small></div>
+					<div class="field"><label for="category">Category</label><select id="category"></select></div>
+					<div class="field"><label for="updated">Last updated</label><input type="date" id="updated"></div>
+					<div class="field wide"><label for="about">Write-up (optional)</label><textarea class="writeup" id="about" placeholder="A few words shown above the songs. Leave empty to hide it."></textarea></div>
+				</div>
+			</section>
+
+			<section class="step">
+				<h2><span class="num">3</span>Links</h2>
+				<div class="grid">
+					<div class="field"><label for="l-apple">Apple Music</label><input type="url" id="l-apple" placeholder="https://music.apple.com/…"></div>
+					<div class="field"><label for="l-spotify">Spotify</label><input type="url" id="l-spotify" placeholder="https://open.spotify.com/…"></div>
+					<div class="field"><label for="l-youtube">YouTube Music</label><input type="url" id="l-youtube" placeholder="https://music.youtube.com/…"></div>
+					<div class="field"><label><input type="checkbox" id="has-favs"> It has a favourites playlist</label><small>Shows the "Favourites" switch on its page.</small></div>
+				</div>
+				<div class="grid" id="fav-links" hidden>
+					<div class="field"><label for="f-apple">Favourites on Apple Music</label><input type="url" id="f-apple"></div>
+					<div class="field"><label for="f-spotify">Favourites on Spotify</label><input type="url" id="f-spotify"></div>
+					<div class="field"><label for="f-youtube">Favourites on YouTube Music</label><input type="url" id="f-youtube"></div>
+				</div>
+				<p class="hint" style="margin-bottom:1rem">Leave a link empty to hide that button.</p>
+			</section>
+
+			<section class="step">
+				<h2><span class="num">4</span>Songs</h2>
+				<div class="boxes">
+					<div class="box">
+						<label for="full">Full playlist</label>
+						<small>Apple Music: File → Library → Export Playlist… · Spotify: an Exportify CSV · YouTube Music or anything else: a CSV or JSON export with title and artist columns (e.g. the free YTM Playlist Exporter add-on, PlaylistGo, Soundiiz or Free Your Music) · or lines like <em>Title - Artist</em></small>
+						<input type="file" id="full-file" accept=".txt,.csv,.tsv,.json,text/plain,text/csv,application/json">
+						<textarea id="full" spellcheck="false" placeholder="Paste here…"></textarea>
+					</div>
+					<div class="box">
+						<label for="favs">Favourites playlist (optional)</label>
+						<small>Same format. Songs on it are marked as favourites. You can also tap the hearts below.</small>
+						<input type="file" id="favs-file" accept=".txt,.csv,.tsv,.json,text/plain,text/csv,application/json">
+						<textarea id="favs" spellcheck="false" placeholder="Paste here…"></textarea>
+					</div>
+				</div>
+				<div class="actions" id="pick-wrap" hidden>
+					<label>This file has several playlists. Full: <select id="pick-full"></select></label>
+					<label>Favourites: <select id="pick-favs"><option value="">(none)</option></select></label>
+				</div>
+				<div class="actions">
+					<button class="pill active" type="button" id="import">Import songs</button>
+					<label><input type="checkbox" id="swap"> Plain lines are "Artist - Title"</label>
+					<label id="keep-wrap" hidden><input type="checkbox" id="keep" checked> Keep favourites already marked</label>
+				</div>
+				<div class="report" id="report"></div>
+				<ol class="songs" id="songs"></ol>
+			</section>
+
+			<section class="step">
+				<h2><span class="num">5</span>Artwork</h2>
+				<div class="art">
+					<img id="art-current" alt="" hidden>
+					<canvas id="art-canvas" width="800" height="800" hidden></canvas>
+					<div style="flex:1;min-width:14rem">
+						<input type="file" id="art-file" accept="image/*">
+						<small class="hint">Any image: it's cropped to a square from the middle and resized to 800 × 800.</small>
+						<div class="actions" style="margin-top:0.75rem">
+							<button class="pill" type="button" id="art-save" disabled>Download artwork</button>
+						</div>
+						<p class="hint" id="art-where"></p>
+					</div>
+				</div>
+			</section>
+
+			<section class="step">
+				<h2><span class="num">6</span>Result</h2>
+				<p class="hint" id="result-how" style="margin:-0.5rem 0 0.75rem"></p>
+				<textarea id="result" spellcheck="false" readonly></textarea>
+				<div class="actions" style="margin-top:0.75rem"><button class="pill active" type="button" id="copy">Copy result</button></div>
+			</section>
+		</main>
+
+		<script>
+			// Reads a text file in UTF-8 or UTF-16 (Apple Music exports can be either).
+			async function readText(file) {
+				const buf = new Uint8Array(await file.arrayBuffer());
+				let enc = 'utf-8';
+				if (buf[0] === 0xFF && buf[1] === 0xFE) enc = 'utf-16le';
+				else if (buf[0] === 0xFE && buf[1] === 0xFF) enc = 'utf-16be';
+				else if (buf.length > 1 && buf[1] === 0 && buf[0] !== 0) enc = 'utf-16le';
+				return new TextDecoder(enc).decode(buf).replace(/^﻿/, '');
+			}
+
+			// Reads a whole CSV / TSV / semicolon file into rows (handles "quoted, fields",
+			// "" inside quotes and line breaks inside quotes).
+			function parseTable(text) {
+				const first = text.split(/\r?\n/, 1)[0];
+				const delim = first.includes('\t') ? '\t' : (first.split(';').length > first.split(',').length ? ';' : ',');
+				const rows = []; let row = [], cur = '', q = false;
+				for (let i = 0; i < text.length; i++) {
+					const c = text[i];
+					if (q) {
+						if (c === '"' && text[i + 1] === '"') { cur += '"'; i++; }
+						else if (c === '"') q = false;
+						else cur += c;
+					} else if (c === '"' && cur === '') q = true;
+					else if (c === delim) { row.push(cur); cur = ''; }
+					else if (c === '\n' || c === '\r') {
+						if (c === '\r' && text[i + 1] === '\n') i++;
+						row.push(cur); cur = '';
+						if (row.some(x => x.trim())) rows.push(row);
+						row = [];
+					} else cur += c;
+				}
+				row.push(cur); if (row.some(x => x.trim())) rows.push(row);
+				return rows.map(r => r.map(x => x.trim()));
+			}
+
+			// Recognises the title, artist and playlist columns by their names
+			const norm = h => h.toLowerCase().replace(/[^a-z]/g, '');
+			const TITLE = ['title', 'name', 'track', 'trackname', 'tracktitle', 'song', 'songname', 'songtitle', 'videotitle'];
+			const ARTIST = ['artist', 'artists', 'artistname', 'artistnames', 'artistnamess', 'performer', 'creator'];
+			const PLAYLIST = ['playlist', 'playlistname', 'playlisttitle'];
+			const findCol = (head, names) => head.findIndex(h => names.includes(norm(h)));
+
+			// "Artist - Topic" (YouTube's auto channels) → "Artist"; "a; b" → "a, b"
+			const cleanArtist = a => String(a || '').replace(/\s+-\s+Topic$/i, '').replace(/\s*;\s*/g, ', ').trim();
+			// A YouTube video title like "Artist - Song (Official Video)" when there's no artist column
+			const splitVideoTitle = t => {
+				const m = t.match(/^(.+?)\s+[-–—]\s+(.+)$/);
+				if (!m) return [t, ''];
+				return [m[2].replace(/\s*[([](official|lyric|audio|music|visuali[sz]er|hd|4k)[^)\]]*[)\]]/gi, '').trim(), m[1].trim()];
+			};
+
+			// Returns { songs: [[title, artist, playlist], …], playlists: [names…] }
+			function parseAll(text, swap) {
+				text = text.trim();
+				if (!text) return { songs: [], playlists: [] };
+
+				// JSON: an array of songs, or { tracks: [...] } / { playlists: [{ name, tracks }] }
+				if (/^[\[{]/.test(text)) {
+					try {
+						const data = JSON.parse(text);
+						const songs = [];
+						const take = (list, pl) => (list || []).forEach(o => {
+							if (!o || typeof o !== 'object') return;
+							const t = o.title || o.name || o.track || o.song || o.videoTitle || '';
+							let a = o.artist || o.artists || o.artistName || o.author || o.channel || '';
+							if (Array.isArray(a)) a = a.map(x => typeof x === 'string' ? x : (x && x.name) || '').filter(Boolean).join(', ');
+							else if (a && typeof a === 'object') a = a.name || '';
+							if (t) songs.push(a ? [String(t).trim(), cleanArtist(a), pl] : [...splitVideoTitle(String(t).trim()), pl]);
+						});
+						if (Array.isArray(data)) take(data, '');
+						else if (Array.isArray(data.playlists)) data.playlists.forEach(p => take(p.tracks || p.songs || p.items, p.name || p.title || ''));
+						else take(data.tracks || data.songs || data.items, data.name || data.title || '');
+						return { songs, playlists: [...new Set(songs.map(s => s[2]).filter(Boolean))] };
+					} catch (e) { /* not JSON after all: carry on */ }
+				}
+
+				const rows = parseTable(text);
+				const head = rows[0] || [];
+				const ti = findCol(head, TITLE), ai = findCol(head, ARTIST), pi = findCol(head, PLAYLIST);
+				if (rows.length > 1 && head.length > 1 && ti >= 0) {
+					const songs = rows.slice(1).filter(r => r[ti]).map(r => {
+						const pl = pi >= 0 ? r[pi] || '' : '';
+						return ai >= 0 && r[ai] ? [r[ti], cleanArtist(r[ai]), pl] : [...splitVideoTitle(r[ti]), pl];
+					});
+					return { songs, playlists: [...new Set(songs.map(s => s[2]).filter(Boolean))] };
+				}
+
+				// Google Takeout's playlist files only have video IDs, no song names
+				if (head.some(h => norm(h) === 'videoid') && ti < 0) {
+					return { songs: [], playlists: [], note: "This looks like a Google Takeout playlist file, which only has video IDs, not song names. Use a CSV from an exporter instead (see the note above the box)." };
+				}
+
+				// Tab-separated with no header row: title first, then artist (skipping a time like 3:45)
+				if (text.split(/\r?\n/, 1)[0].includes('\t')) {
+					return { songs: rows.map(c => [c[0], (/^\d+:\d\d$/.test(c[1] || '') ? c[2] : c[1]) || '', '']), playlists: [] };
+				}
+
+				// Plain lines: "Title - Artist" (or "Artist - Title" with the box ticked)
+				const songs = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => {
+					const parts = l.replace(/^\d+[.)]\s*/, '').split(/\s+[-–—]\s+/);
+					const [a, b = ''] = [parts[0], parts.slice(1).join(' - ')];
+					return swap ? [b.trim(), a.trim(), ''] : [a.trim(), b.trim(), ''];
+				});
+				return { songs, playlists: [] };
+			}
+
+
+			// ── State ─────────────────────────────────────────────
+			const $ = id => document.getElementById(id);
+			const cats = typeof categories !== 'undefined' ? categories : [{ id: 'annual', name: 'Annual' }];
+			const lists = typeof playlists !== 'undefined' ? playlists : [];
+			let songs = [];          // [{ t, a, fav, isNew }]
+			let original = null;     // the existing playlist being updated, if any
+			let artChosen = false;
+			const key = (t, a) => (t + '|' + a).toLowerCase().replace(/[^\p{L}\p{N}|]+/gu, '');
+			const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+			const today = () => new Date().toLocaleDateString('en-CA');
+
+			$('category').innerHTML = cats.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+			$('existing').innerHTML += cats.map(c => {
+				const mine = lists.filter(p => p.category === c.id);
+				return mine.length ? `<optgroup label="${c.name}">${mine.map(p => `<option value="${p.id}">${p.title}</option>`).join('')}</optgroup>` : '';
+			}).join('');
+			$('updated').value = today();
+
+			// ── Step 1: load an existing playlist ─────────────────
+			$('existing').addEventListener('change', () => {
+				original = lists.find(p => p.id === $('existing').value) || null;
+				const p = original || {};
+				$('title').value = p.title || '';
+				$('id').value = p.id || '';
+				$('id').dataset.touched = p.id ? '1' : '';
+				$('category').value = p.category || cats[0].id;
+				$('updated').value = today();
+				$('about').value = (p.about || '').trim();
+				['apple', 'spotify', 'youtube'].forEach(s => {
+					$('l-' + s).value = (p.links && p.links[s]) || '';
+					$('f-' + s).value = (p.favourites && p.favourites[s]) || '';
+				});
+				$('has-favs').checked = !!p.favourites;
+				$('fav-links').hidden = !p.favourites;
+				songs = (p.tracks || []).map(([t, a, f]) => ({ t, a, fav: f === 'fav', isNew: false }));
+				$('keep-wrap').hidden = !original;
+				$('report').textContent = original ? `Loaded ${songs.length} songs. Import a fresh export to update them.` : '';
+				artChosen = false; $('art-canvas').hidden = true;
+				const cur = $('art-current');
+				if (p.artwork) { cur.src = '../' + p.artwork; cur.hidden = false; } else cur.hidden = true;
+				renderSongs(); update();
+			});
+
+			// ── Step 2: details ───────────────────────────────────
+			$('title').addEventListener('input', () => { if (!$('id').dataset.touched) $('id').value = slug($('title').value); update(); });
+			$('id').addEventListener('input', () => { $('id').dataset.touched = $('id').value ? '1' : ''; update(); });
+			['category', 'updated', 'about', 'l-apple', 'l-spotify', 'l-youtube', 'f-apple', 'f-spotify', 'f-youtube']
+				.forEach(id => $(id).addEventListener('input', update));
+			$('has-favs').addEventListener('change', () => { $('fav-links').hidden = !$('has-favs').checked; update(); });
+
+			// ── Step 4: songs ─────────────────────────────────────
+			const pickWrap = $('pick-wrap'), pickFull = $('pick-full'), pickFavs = $('pick-favs');
+			function refreshPicker() {
+				const names = parseAll($('full').value, false).playlists;
+				pickWrap.hidden = names.length < 2;
+				const opts = names.map(n => `<option>${n.replace(/</g, '&lt;')}</option>`).join('');
+				pickFull.innerHTML = opts;
+				pickFavs.innerHTML = '<option value="">(none)</option>' + opts;
+			}
+			for (const [fileId, boxId] of [['full-file', 'full'], ['favs-file', 'favs']]) {
+				$(fileId).addEventListener('change', async () => {
+					$(boxId).value = await readText($(fileId).files[0]);
+					if (boxId === 'full') refreshPicker();
+				});
+			}
+			$('full').addEventListener('input', refreshPicker);
+
+			let parseNote = '';
+			function parse(text, swap, wanted) {
+				const { songs, note } = parseAll(text, swap);
+				if (note) parseNote = note;
+				return songs.filter(s => !wanted || s[2] === wanted).map(s => [s[0], s[1]]);
+			}
+
+			$('import').addEventListener('click', () => {
+				parseNote = '';
+				const swap = $('swap').checked, several = !pickWrap.hidden;
+				const full = parse($('full').value, swap, several ? pickFull.value : '');
+				if (!full.length) { $('report').innerHTML = `<span class="warn">${parseNote || 'No songs found in the full playlist box.'}</span>`; return; }
+				const favs = several && pickFavs.value ? parse($('full').value, swap, pickFavs.value) : parse($('favs').value, swap);
+				const favKeys = new Set(favs.map(([t, a]) => key(t, a)));
+				const before = new Map(songs.map(s => [key(s.t, s.a), s]));
+				const keep = original && $('keep').checked;
+				const found = new Set();
+				songs = full.map(([t, a]) => {
+					const k = key(t, a), old = before.get(k);
+					const fav = favKeys.has(k) || (keep && old && old.fav);
+					if (favKeys.has(k)) found.add(k);
+					return { t, a, fav, isNew: !!original && !old };
+				});
+				const removed = original ? [...before.values()].filter(s => !full.some(([t, a]) => key(t, a) === key(s.t, s.a))) : [];
+				const missing = favs.filter(([t, a]) => !found.has(key(t, a)));
+				if (favs.length && !$('has-favs').checked) { $('has-favs').checked = true; $('fav-links').hidden = false; }
+				$('report').innerHTML =
+					(parseNote ? `<span class="warn">${parseNote}</span><br>` : '') +
+					`${songs.length} songs, ${songs.filter(s => s.fav).length} favourites.` +
+					(original ? ` ${songs.filter(s => s.isNew).length} new, ${removed.length} removed${removed.length ? ': ' + removed.map(s => `${s.t} – ${s.a}`).join('; ') : ''}.` : '') +
+					(missing.length ? `<br><span class="warn">These favourites weren't found in the full playlist (check the spelling): ${missing.map(([t, a]) => `${t} – ${a}`).join('; ')}</span>` : '');
+				renderSongs(); update();
+			});
+
+			const HEART = '<svg viewBox="0 0 512 512" aria-hidden="true"><path d="M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9L464.4 300.4c30.4-28.3 47.6-68 47.6-109.5v-5.8c0-69.9-50.5-129.5-119.4-141C347 36.5 300.6 51.4 268 84L256 96 244 84c-32.6-32.6-79-47.5-124.6-39.9C50.5 55.6 0 115.2 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5z"/></svg>';
+			const CROSS = '<svg viewBox="0 0 384 512" aria-hidden="true"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg>';
+			const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+			function renderSongs() {
+				$('songs').innerHTML = songs.map((s, i) => `
+					<li class="${s.isNew ? 'new' : ''}">
+						<span class="n">${i + 1}</span>
+						<span><span class="t">${esc(s.t)}</span> <span class="artist">· ${esc(s.a)}</span></span>
+						<button class="icon-btn${s.fav ? ' fav' : ''}" type="button" data-fav="${i}" title="Favourite" aria-pressed="${s.fav}">${HEART}</button>
+						<button class="icon-btn" type="button" data-del="${i}" title="Remove from the list">${CROSS}</button>
+					</li>`).join('');
+			}
+			$('songs').addEventListener('click', e => {
+				const b = e.target.closest('button'); if (!b) return;
+				if (b.dataset.fav) { const s = songs[+b.dataset.fav]; s.fav = !s.fav; if (s.fav && !$('has-favs').checked) { $('has-favs').checked = true; $('fav-links').hidden = false; } }
+				if (b.dataset.del) songs.splice(+b.dataset.del, 1);
+				renderSongs(); update();
+			});
+
+			// ── Step 5: artwork ───────────────────────────────────
+			const artPath = () => `artwork/${$('category').value}/${$('id').value || 'name'}.jpg`;
+			$('art-file').addEventListener('change', async () => {
+				const file = $('art-file').files[0]; if (!file) return;
+				const img = await createImageBitmap(file);
+				const side = Math.min(img.width, img.height);
+				const c = $('art-canvas'), ctx = c.getContext('2d');
+				ctx.imageSmoothingQuality = 'high';
+				ctx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 800, 800);
+				c.hidden = false; $('art-current').hidden = true; artChosen = true;
+				update();
+			});
+			$('art-save').addEventListener('click', () => {
+				$('art-canvas').toBlob(blob => {
+					const a = document.createElement('a');
+					a.href = URL.createObjectURL(blob); a.download = ($('id').value || 'artwork') + '.jpg'; a.click();
+					setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+				}, 'image/jpeg', 0.88);
+			});
+
+			// ── Step 6: the result ────────────────────────────────
+			const str = s => JSON.stringify(String(s));
+			const tick = s => String(s).replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${');
+			function update() {
+				const id = $('id').value || 'name';
+				$('id-preview').textContent = id;
+				const path = (original && !artChosen && original.artwork && original.category === $('category').value && original.id === $('id').value) ? original.artwork : artPath();
+				$('art-save').disabled = !artChosen;
+				$('art-where').innerHTML = artChosen
+					? `Download it, then put it in the <code>artwork/${$('category').value}/</code> folder as <code>${id}.jpg</code>.`
+					: (original ? `Keeping the current artwork (<code>${esc(path)}</code>). Choose an image to replace it.` : `Choose an image for the cover.`);
+				const links = pre => ['apple', 'spotify', 'youtube'].map(s => `\t\t\t${s}: ${str($(pre + s).value.trim())},`).join('\n');
+				const out = [
+					'\t{',
+					`\t\tid: ${str(id)},`,
+					`\t\tcategory: ${str($('category').value)},`,
+					`\t\ttitle: ${str($('title').value || id)},`,
+					`\t\tartwork: ${str(path)},`,
+					`\t\tupdated: ${str($('updated').value || today())},`,
+					'\t\tlinks: {', links('l-'), '\t\t},',
+					...($('has-favs').checked ? ['\t\tfavourites: {', links('f-'), '\t\t},'] : []),
+					`\t\tabout: \`${tick($('about').value.trim())}\`,`,
+					'\t\ttracks: [',
+					...songs.map(s => `\t\t\t[${str(s.t)}, ${str(s.a)}${s.fav ? ', "fav"' : ''}],`),
+					'\t\t],',
+					'\t},',
+				];
+				$('result').value = out.join('\n');
+				$('result-how').innerHTML = original
+					? `In <code>playlists.js</code>, replace the whole block for <b>${esc(original.title)}</b> (from its <code>{</code> to its <code>},</code>) with this.`
+					: `In <code>playlists.js</code>, paste this inside <code>const playlists = [</code> … <code>];</code>, where you want it to appear among its category.`;
+			}
+
+			$('copy').addEventListener('click', async () => {
+				await navigator.clipboard.writeText($('result').value);
+				$('copy').textContent = 'Copied'; setTimeout(() => $('copy').textContent = 'Copy result', 1500);
+			});
+
+			renderSongs(); update();
+		</script>
+	</body>
+</html>

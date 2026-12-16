@@ -13,7 +13,7 @@
 //   updated     date the playlist last changed, as "YYYY-MM-DD"
 //   links       the full playlist on each service (leave "" to hide a button)
 //   favourites  optional: links to the shorter favourites playlists. When this
-//               is here, the page shows a Complete / Favourites toggle.
+//               is here, the page shows a "Favourites" switch.
 //   about       optional: a short write-up shown above the songs, written
 //               between `backticks` so it can span lines. A blank line starts
 //               a new paragraph. Leave it as `` to hide it.
@@ -22,7 +22,7 @@
 //               ["Song title", "Artist", "fav"].
 //
 // The quickest way to fill in tracks is the import tool:
-// raiwet.ca/playlists/tools/import.html (see _docs/playlists.md in the main repo).
+// raiwet.ca/playlists/import/ (see _docs/playlists.md in the main repo).
 //
 // Song text goes in "double quotes", so apostrophes are fine (Don't Stop).
 // If a title contains a double quote, type \" instead. Every entry ends
