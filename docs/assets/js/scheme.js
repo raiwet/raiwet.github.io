@@ -6,7 +6,8 @@
 // Preview any scheme by adding ?scheme=NAME to the address, e.g.
 //   https://raiwet.ca/?scheme=ocean
 //
-// Used by raiwet.ca and raiwet.ca/resume, so both always match.
+// Used by raiwet.ca, raiwet.ca/resume and raiwet.ca/playlists, so they
+// always match.
 // To add, remove or reorder schemes, edit this list and the matching
 // blocks in assets/css/schemes.css. The order is the order the days cycle in.
 (function () {

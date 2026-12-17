@@ -1,5 +1,23 @@
 # Cleanup notes: raiwet.ca
 
+## December 17, 2026 cleanup
+- Footer: now built by `assets/js/footer.js`, like the nav, so it's written
+  once for the homepage, Current and (soon) Playlists. Pages just have
+  `<footer class="container" id="site-footer"></footer>`.
+- Current page: its styles moved from the top of the page into `main.css`
+  (the "Current page" section). Also added the footer and home-screen icon.
+- Logo colours: the logo's shapes use classes (`fill-logo-1` to `fill-logo-4`,
+  in `schemes.css`) instead of `style=""` on each shape.
+- Deleted unused files: the `assets/font-awesome` folder (14 MB, and the
+  Pro files shouldn't be public anyway), `assets/js/script.js`,
+  `assets/svg/pixel-logo.svg` and `assets/png/mr-logo-twitter.png`.
+- Removed the phone number from the commented-out Message button in
+  `nav.js` (it was visible in the page source).
+- Homepage links to its own files now all start with `/`, like the other pages.
+- QR page: added a description and home-screen icon.
+- Removed two unused CSS variables (`--icon-space`, `--button-text`) and
+  updated comments that listed the wrong pages.
+
 ## December 16, 2026 update
 - Playlists moved back to its own repo, `playlists` (same address). Its
   guide and change notes are there now.

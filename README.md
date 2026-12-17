@@ -9,7 +9,7 @@ stays in the repo but isn't on the website.
 | Folder | What's there |
 |---|---|
 | `docs/` | **The website.** `index.html` (homepage), `current/`, `qr/`, `CNAME` |
-| `docs/assets/` | Shared colours, nav, icons and images (also used by the resume and playlists) |
+| `docs/assets/` | Shared colours, nav, footer, icons and images (also used by the resume and playlists) |
 | `guides/` | How-to guides and change notes |
 
 ## Guides

@@ -31,7 +31,7 @@ Add ?scheme=NAME to either address:
 - Turn rotation off: delete the scheme.js line from the pages. Everything falls
   back to violet.
 
-The original logo files in assets/svg are untouched (still used for link previews).
+The original logo files are in assets/svg. Link previews use assets/png/mr-logo-og.png.
 
 ## Favicon
 

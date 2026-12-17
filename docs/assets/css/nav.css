@@ -1,11 +1,10 @@
 /* ─────────────────────────────────────────────
-   Site navigation, shared by raiwet.ca, its QR page and
-   raiwet.ca/playlists. The buttons themselves are listed in
+   Site navigation, shared by raiwet.ca, Current, QR,
+   raiwet.ca/playlists and raiwet.ca/resume. The buttons themselves are listed in
    /assets/js/nav.js. Colours come from schemes.css.
    ───────────────────────────────────────────── */
 
 html {
-	--button-text: rgba(0, 0, 0, 0.65);
 	/* Pill background: a light tint of the lighter logo colour */
 	--pill-bg: color-mix(in srgb, var(--brand-soft) 20%, var(--bg));
 }
@@ -107,7 +106,6 @@ html {
 
 @media screen and (prefers-color-scheme: dark) {
 	html {
-		--button-text: rgba(255, 255, 255, 0.8);
 		--pill-bg: color-mix(in srgb, var(--brand-soft) 22%, var(--bg));
 	}
 

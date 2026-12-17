@@ -5,7 +5,7 @@ Font Awesome icon fonts the sites used before. Pages now load about 18 KB of
 icons instead of about 590 KB. They size and colour themselves from the text
 around them, so they follow the daily colour scheme automatically.
 
-You can delete the whole `assets/font-awesome` folder from both repos.
+The `assets/font-awesome` folder has been deleted; nothing needs it.
 Nothing uses it anymore.
 
 ## Adding a new icon

@@ -12,28 +12,12 @@
 		<link rel="stylesheet" href="/assets/css/nav.css">
 		<script src="/assets/js/nav.js" defer></script>
 		<script src="/assets/js/current.js" defer></script>  <!-- edit this page there -->
+		<script src="/assets/js/footer.js" defer></script>
 		<link rel="icon" type="image/x-icon" href="/assets/ico/favicon.ico">
+		<link rel="apple-touch-icon" sizes="180x180" href="/assets/png/apple-touch-icon.png">
 
-		<style>
-			body { padding-bottom: 205px; }  /* room for the footer plus a gap above it */
-			@media only screen and (max-width: 725px) { body { padding-bottom: 165px; } }  /* the footer sits 40px lower on phones */
-			.now { max-width: 40rem; margin: 0 auto; padding: 0 25px; text-align: left; }
-			.now h1 { margin: 0 0 0.3rem; font-size: 2.6rem; line-height: 1.1; }
-			.now .updated { margin: 0 0 2.5rem; color: color-mix(in srgb, var(--text) 60%, transparent); font-size: 0.95rem; }
-			.now .updated b { color: var(--brand); font-weight: 600; }
-			.now section { margin: 0 0 2.2rem; }
-			.now h2 { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.6rem; font-size: 1.15rem; }
-			.now h2 .fa { height: 1.05rem; fill: var(--brand); }
-			.now li b { font-weight: 600; }
-			.now p, .now li { margin: 0 0 0.5rem; font-size: 1.05rem; line-height: 1.6; }
-			.now ul { margin: 0; padding-left: 1.2rem; }
-			.now li::marker { color: var(--brand); }
-			.now a { color: inherit; text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: 0.2em; }
-			.now .footnote { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid color-mix(in srgb, var(--brand) 35%, transparent);
-				color: color-mix(in srgb, var(--text) 60%, transparent); font-size: 0.9rem; }
-		</style>
 	</head>
-	<body>
+	<body class="current-page">
 		<nav class="nav" id="site-nav" data-logo></nav>
 
 		<main class="now">
@@ -44,16 +28,6 @@
 
 			<p class="footnote">A snapshot of what I'm focused on these days, in the spirit of a <a href="https://nownownow.com/about" target="_blank" rel="noopener">now page</a>.</p>
 		</main>
-		<footer class="container">
-			<div class="footer">
-				<div class="footer-item footer-icons" aria-hidden="true">
-					<div class="flex-item"><svg class="fa fa-wrench" viewBox="0 0 512 512" aria-hidden="true"><path d="M352 320Q420 318 465 273Q510 228 512 160Q512 137 506 116Q503 108 495 106Q488 105 482 111L405 187Q400 192 393 192H336Q321 191 320 176V119Q320 112 325 107L402 30Q407 24 406 17Q404 9 396 6Q375 0 352 0Q284 2 239 47Q194 92 192 160Q192 189 202 215L20 396Q0 416 0 444Q1 473 20 492Q39 511 68 512Q96 512 116 492L298 311Q323 320 352 320ZM80 408Q102 410 104 432Q102 454 80 456Q58 454 56 432Q58 410 80 408Z"/></svg></div>
-					<div class="flex-item"><svg class="fa fa-heart" viewBox="0 0 512 512" aria-hidden="true"><path d="M48 300 228 469Q240 480 256 480Q272 480 284 469L464 300Q511 256 512 191V185Q511 131 478 93Q445 54 393 44Q358 39 325 49Q293 59 268 84L256 96L244 84Q219 59 187 49Q154 39 119 44Q67 54 34 93Q1 131 0 185V191Q1 256 48 300Z"/></svg></div>
-					<div class="flex-item"><svg class="fa fa-wheat" viewBox="0 0 512 512" aria-hidden="true"><path d="M472 0Q435 1 410 26Q385 51 384 88V112Q385 127 400 128H424Q461 127 486 102Q511 77 512 40V16Q511 1 496 0H472ZM306 27Q294 18 283 27L272 39Q243 68 243 107Q243 145 272 174L282 185L251 215Q246 173 215 140L204 129Q192 120 181 129L170 140Q142 170 142 208Q142 247 170 276L180 287L150 317Q145 275 113 242L102 231Q91 222 79 231L68 242Q40 272 40 310Q40 349 68 378L78 389L9 457Q0 467 0 480Q0 493 9 503Q19 512 32 512Q45 512 55 503L124 434L136 446Q165 474 204 474Q242 474 272 446L283 435Q292 423 283 412L272 401Q238 368 194 364L225 332L238 344Q267 372 305 372Q344 372 373 344L385 333Q394 322 385 310L373 299Q339 266 295 262L327 230L339 242Q369 271 407 271Q446 271 475 242L487 231Q496 220 487 208L475 197Q449 171 416 163Q382 155 349 165Q359 131 350 98Q342 65 317 39L306 27Z"/></svg></div>
-					<div class="flex-item"><svg class="fa fa-canadian-maple-leaf" viewBox="0 0 512 512" aria-hidden="true"><path d="M384 352Q387 349 412 327Q437 304 462 283Q487 261 489 259L472 252Q464 248 464 243Q464 239 467 234Q468 230 473 214Q478 198 482 183Q486 168 487 167Q484 168 462 172Q439 177 429 180Q419 181 416 172Q414 167 408 154Q402 142 401 140Q401 140 401 140Q400 141 388 155Q375 170 362 185Q349 200 346 202Q338 207 333 204Q327 200 329 192Q329 185 336 154Q343 123 349 94Q356 65 356 62Q355 63 340 72Q325 80 316 85Q306 94 299 80Q295 75 285 56Q275 37 266 19Q257 1 256 0Q255 1 246 19Q237 37 227 56Q217 75 213 80Q207 94 196 85Q187 80 172 72Q157 63 156 62Q156 65 163 94Q170 123 176 154Q183 185 183 192Q185 200 179 204Q174 207 166 202Q164 200 150 185Q137 170 125 156Q112 141 111 140Q111 140 111 140Q110 141 104 154Q98 167 96 172Q93 181 83 180Q73 177 50 172Q28 168 25 167Q26 168 30 183Q34 197 39 213Q44 229 46 234Q52 244 41 252L23 259Q25 261 50 283Q75 304 100 327Q125 349 128 352Q129 352 130 353Q133 356 135 360Q136 364 133 374Q129 386 126 397Q123 409 123 409Q125 409 148 404Q172 399 197 394Q222 388 229 387Q244 385 247 399Q247 406 245 433Q244 459 243 484Q241 510 241 512Q241 512 241 512H271Q271 510 269 485Q268 460 267 433Q265 406 265 399Q268 385 284 387Q290 388 315 394Q340 399 363 404Q386 409 389 409Q389 409 389 409Q389 409 386 397Q383 386 379 374Q376 364 377 360Q379 356 382 353Q383 352 384 352Z"/></svg></div>
-				</div>
-				<div class="footer-item footer-text">Crafted with Love in Saskatchewan, Canada</div>
-			</div>
-		</footer>
+		<footer class="container" id="site-footer"></footer>
 	</body>
 </html>
