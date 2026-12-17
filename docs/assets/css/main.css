@@ -235,6 +235,9 @@ a, a:visited {
 	padding: 0.4rem;
 	background: #ffffff;
 	border-radius: 20px;
+	/* A soft shadow in the day's colour, like the playlist covers, so the
+	   white card shows against the white page (stronger in dark mode) */
+	box-shadow: 0 8px 22px color-mix(in srgb, var(--accent-color) 25%, transparent);
 }
 
 /* ── Current page ───────────────────────────── */
