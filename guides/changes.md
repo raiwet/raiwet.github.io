@@ -1,5 +1,9 @@
 # Cleanup notes: raiwet.ca
 
+## December 17, 2026: Tools
+- New "Tools" button in the nav (`assets/js/nav.js`), linking to
+  raiwet.ca/tools, which lives in its own repo, `tools`.
+
 ## December 17, 2026 cleanup
 - Footer: now built by `assets/js/footer.js`, like the nav, with its styles
   in `assets/css/footer.css`, so it's written once for the homepage, Current
