@@ -1,25 +1,39 @@
 /* ─────────────────────────────────────────────
-   raiwet.ca
-   Colours come from /assets/css/schemes.css (one scheme per day,
-   shared with the resume). This file only uses its variables.
+   raiwet.ca/playlists
+   Colours come from raiwet.ca's shared /assets/css/schemes.css
+   (one scheme per day), so this matches the homepage and resume.
+
+   Contents
+     1. Base
+     2. Pill buttons
+     3. Artwork grid
+     4. Playlist page: artwork and details
+     5. Song list
+     6. Footer (playlists home page only)
+     7. Phones
+     8. Dark mode
    ───────────────────────────────────────────── */
 
+
+/* ── 1. Base ─────────────────────────────────── */
+
 html {
-	--icon-space: 25px;
-	--button-text: rgba(0, 0, 0, 0.65);
+	--muted: rgba(0, 0, 0, 0.55);
+	--rule: color-mix(in srgb, var(--accent-color-grey) 45%, transparent);
 	overscroll-behavior-x: none;
+	scrollbar-gutter: stable;  /* keeps the page from shifting when the scroll bar comes and goes */
 }
 
 body {
 	position: relative;
 	box-sizing: border-box;
-	min-height: 100vh;  /* keeps the footer at the bottom of the screen */
+	min-height: 100vh;
 	min-height: 100svh;
 	margin: 0;
-	padding-bottom: 100px;
+	padding-bottom: 230px;  /* room for the footer plus a gap above it */
 	font-family: -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif;
-	font-size: 0.9rem;
-	line-height: 1.6rem;
+	font-size: 0.95rem;
+	line-height: 1.6;
 	color: var(--text);
 	background: var(--bg);
 }
@@ -29,8 +43,13 @@ a, a:visited {
 	text-decoration: none;
 }
 
-/* Icons: inline SVGs from Font Awesome (see guides/icons.md). They take the
-   size of the surrounding text (font-size) and its colour. */
+.page {
+	width: 90%;
+	max-width: 960px;
+	margin: 0 auto;
+}
+
+/* Icons: inline SVGs, sized and coloured by the surrounding text */
 .fa {
 	display: inline-block;
 	width: auto;
@@ -40,110 +59,300 @@ a, a:visited {
 	fill: currentColor;
 }
 
-.flex-item {
-	display: flex;
-	justify-content: space-evenly;
-	align-items: center;
-	height: 100%;
-}
-
-/* Top navigation: see /assets/css/nav.css and /assets/js/nav.js */
-
-/* ── Header: logo, name, bio, social icons ──── */
-
-.card-container {
-	max-width: 900px;
-	margin: 2rem auto;
-}
-
-.header {
-	display: flex;
-	justify-content: space-evenly;
-	margin-bottom: 60px;
-}
-
-.header-logo {
-	display: flex;
-	width: 250px;
-	user-select: none;
-	-webkit-user-select: none;
-	cursor: default;
-}
-
-.header-logo svg {
-	width: 100%;
-	height: auto;
-}
-
-.logo-mobile {
-	display: none;
-}
-
-.header-details {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	gap: 0.4rem;
-	width: 440px;
-}
-
-.details {
-	display: flex;
-	padding: 15px 0;
-}
-
-.name {
-	align-items: center;
-	margin: 0;
-	font-size: 3.5rem;
-	font-weight: bold;
-	line-height: 3rem;
-}
-
-/* Bio line: items separated by grey bullets */
-.byline ul {
+/* "a • b • c" lists, like the homepage bio line */
+.dots {
 	margin: 0;
 	padding: 0;
+	list-style: none;
 }
 
-.byline li {
+.dots li {
 	display: inline;
-	word-wrap: break-word;
 }
 
-.byline li:after {
+.dots li:not(:last-child)::after {
 	content: '\00a0\2022';
-	margin: 0 0.2rem;
+	margin: 0 0.3rem;
 	color: var(--brand);
 }
 
-.byline li:last-child:after {
-	content: '';
-	margin: 0;
+
+/* ── 2. Pill buttons and navigation ──────────── */
+
+.pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.35rem 0.95rem;
+	border: 2px solid var(--pill-bg);
+	border-radius: 20px;
+	background: var(--pill-bg);  /* set in /assets/css/nav.css, like the nav */
+	color: color-mix(in srgb, var(--brand) 85%, #000000);  /* a touch darker than the darker logo colour, like the nav */
+	font: inherit;
+	font-size: 0.9rem;
+	line-height: 1.4;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: all 0.3s;
 }
 
-.social {
-	display: flex;
-	gap: 1.6rem;
+.pill:hover, .pill.active {
+	border-color: var(--brand);
+	background: var(--brand);
+	color: var(--brand-ink);
+}
+
+/* Top navigation: shared with the homepage, see /assets/css/nav.css */
+
+.back {
+	margin-bottom: 1.5rem;
+}
+
+.page-title {
+	margin: 0 0 1.5rem;
+	font-size: 2.6rem;
+	line-height: 1.1;
+}
+
+
+/* ── 3. Artwork grid ─────────────────────────── */
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+	gap: 1.6rem 1.25rem;
+}
+
+.tile {
+	display: block;
+	color: var(--text);
+	text-decoration: none;
+}
+
+/* The cover: square, rounded, with room for the outline below */
+.tile-art {
+	display: block;
+	overflow: hidden;
+	aspect-ratio: 1;
+	border-radius: 16px;
+	background: var(--accent-color-grey);
+	outline: 5px solid transparent;
+	outline-offset: 2px;
+	transition: outline-color 0.3s;
+}
+
+.tile img {
+	display: block;
 	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* The name sits under the cover */
+.tile-name {
+	display: block;
+	margin-top: 0.85rem;
+	padding: 0 0.15rem;
+	font-size: 1.05rem;
+	font-weight: 700;
+	line-height: 1.25;
+	transition: color 0.3s;
+}
+
+/* A thick border in the day's colour, with a small gap around the cover:
+   when tabbed to with the keyboard… */
+.tile:focus-visible {
+	outline: none;
+}
+
+.tile:focus-visible .tile-art {
+	outline-color: var(--brand);
+}
+
+/* …and on hover, but only on devices with a mouse or trackpad, so tapping
+   a cover on a phone doesn't leave it outlined */
+@media (hover: hover) {
+	.tile:hover .tile-art {
+		outline-color: var(--brand);
+	}
+
+	.tile:hover .tile-name {
+		color: var(--brand);
+	}
+}
+
+
+/* ── 4. Playlist page: artwork and details ───── */
+
+.playlist-header {
+	display: flex;
+	align-items: center;
+	gap: 2.25rem;
+	margin-bottom: 2.25rem;
+}
+
+.artwork {
+	flex: none;
+	width: 280px;
+	height: auto;
+	border-radius: 16px;
+	box-shadow: 0 10px 24px color-mix(in srgb, var(--accent-color) 25%, transparent);
+}
+
+.playlist-info h1 {
+	margin: 0;
+	font-size: 3rem;
+	line-height: 1.05;
+}
+
+.meta {
+	margin: 0.5rem 0 1.1rem;
+	color: var(--muted);
+}
+
+.toggle, .services {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+}
+
+.toggle {
+	margin-bottom: 0.75rem;
+}
+
+/* Favourites: an on/off switch like on a phone */
+.switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin-top: 1rem;
+	cursor: pointer;
 	user-select: none;
-	-webkit-user-select: none;
-	cursor: default;
 }
 
-.social .fa {
-	font-size: 1.65rem;
+.switch input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
 }
 
-.social a {
-	transition: color 0.2s;
+.switch-track {
+	position: relative;
+	flex: none;
+	width: 2.9rem;
+	height: 1.7rem;
+	border-radius: 1rem;
+	background: var(--pill-bg);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 12%, transparent);
+	transition: background 0.25s;
 }
 
-.social a:hover {
+.switch-track::after {
+	content: '';
+	position: absolute;
+	top: 0.15rem;
+	left: 0.15rem;
+	width: 1.4rem;
+	height: 1.4rem;
+	border-radius: 50%;
+	background: #ffffff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+	transition: transform 0.25s;
+}
+
+.switch input:checked + .switch-track {
+	background: var(--brand);
+}
+
+.switch input:checked + .switch-track::after {
+	transform: translateX(1.2rem);
+}
+
+.switch input:focus-visible + .switch-track {
+	outline: 2px solid var(--brand);
+	outline-offset: 2px;
+}
+
+.switch-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	font-size: 0.95rem;
+}
+
+.switch-label .fa {
+	fill: var(--brand);
+}
+
+/* Streaming buttons light up in each service's own colour on hover */
+.pill.service-apple:hover   { border-color: #000000; background: #000000; color: #ffffff; }  /* Apple's black and white (inverted in dark mode) */
+.pill.service-spotify:hover { border-color: #1db954; background: #1db954; color: #ffffff; }
+.pill.service-youtube:hover { border-color: #ff0000; background: #ff0000; color: #ffffff; }
+
+/* Category pills above the grid */
+.categories {
+	margin: -0.5rem 0 1.5rem;
+}
+
+.empty {
+	color: var(--muted);
+}
+
+.about {
+	max-width: 40rem;
+	margin: 0 0 2rem;
+	padding-left: 1.1rem;
+	border-left: 4px solid var(--brand);
+}
+
+.about p {
+	margin: 0 0 0.75rem;
+}
+
+
+/* ── 5. Song list ────────────────────────────── */
+
+.tracks {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: track;
+}
+
+.tracks li {
+	display: grid;
+	grid-template-columns: 2.6rem 1fr;
+	padding: 0.55rem 0;
+	border-bottom: 1px solid var(--rule);
+	counter-increment: track;
+}
+
+/* Number */
+.tracks li::before {
+	content: counter(track);
+	grid-row: span 2;
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.track-title {
+	font-weight: 600;
+}
+
+.track-artist {
+	color: var(--muted);
+	font-size: 0.9rem;
+}
+
+.track-fav {
+	margin-left: 0.65rem;
 	color: var(--brand);
+	font-size: 0.95em;
 }
 
-/* ── Footer: icons light up on hover ────────── */
+
+
+/* ── 6. Footer (playlists home page only) ───── */
 
 .container {
 	position: absolute;
@@ -151,7 +360,7 @@ a, a:visited {
 	display: flex;
 	width: 100%;
 	height: 120px;
-	margin: 0 0 40px 0;
+	margin-bottom: 10px;
 }
 
 .footer {
@@ -181,124 +390,60 @@ a, a:visited {
 	transition: all 0.6s;
 }
 
-.footer-icons:hover .fa-wrench {
-	color: rgb(140, 149, 160);  /* steel grey */
+.footer-icons:hover .fa-wrench { color: rgb(140, 149, 160); }  /* steel grey */
+.footer-icons:hover .fa-heart { color: rgb(221, 23, 16); }
+.footer-icons:hover .fa-wheat { color: rgb(255, 212, 0); }
+.footer-icons:hover .fa-canadian-maple-leaf { color: rgb(255, 0, 0); }
+
+
+/* Individual playlist pages are narrower than the grid, so the song list
+   is easier to read on a wide screen */
+.single-playlist .page {
+	max-width: 760px;
 }
 
-.footer-icons:hover .fa-heart {
-	color: rgb(221, 23, 16);
+/* Individual playlist pages have no footer */
+.single-playlist {
+	min-height: 0;
+	padding-bottom: 4rem;
 }
 
-.footer-icons:hover .fa-wheat {
-	color: rgb(255, 212, 0);
+.single-playlist .container {
+	display: none;
 }
 
-.footer-icons:hover .fa-canadian-maple-leaf {
-	color: rgb(255, 0, 0);
-}
 
-/* ── QR code page ───────────────────────────── */
+/* ── 7. Phones ───────────────────────────────── */
 
-.qr-header {
-	flex-direction: column;
-}
-
-.qr-logo {
-	display: flex;
-	justify-content: center;
-	width: 100%;
-}
-
-.qr-logo img {
-	width: 90%;
-	max-width: 450px;
-	margin: 0 0 3rem 0;
-	padding: 0.4rem;
-	background: #ffffff;
-	border: 1px solid #ffffff;
-	border-radius: 20px;
-}
-
-.qr-details {
-	display: flex;
-	justify-content: center;
-	width: 100%;
-	text-align: center;
-}
-
-.qr-details-text {
-	display: block;
-	width: 100%;
-	text-wrap: balance;  /* one line when it fits; even lines when it has to wrap */
-}
-
-/* ── Phones and narrow windows ──────────────── */
-
-@media only screen and (max-width: 725px) {
-	.card-container {
-		width: 90%;
+@media only screen and (max-width: 640px) {
+	.page-title {
+		font-size: 2.1rem;
 	}
 
-	.logo-desktop {
-		display: none;
+	.grid {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1.2rem 0.9rem;
 	}
 
-	.logo-mobile {
-		display: block;
+	.tile-name {
+		margin-top: 0.55rem;
+		font-size: 0.95rem;
 	}
 
-	.header {
+	/* Artwork on top, details underneath */
+	.playlist-header {
 		flex-direction: column;
+		align-items: flex-start;
+		gap: 1.25rem;
+	}
+
+	.artwork {
 		width: 100%;
+		max-width: 360px;
 	}
 
-	.header-logo {
-		justify-content: center;
-		width: 100%;
-	}
-
-	.header-logo svg {
-		width: 85%;
-		max-width: 300px;
-		margin: 0 0 0.2rem 0;
-	}
-
-	.header-details {
-		align-items: center;
-		width: 100%;
-	}
-
-	.details {
-		max-width: 450px;
-	}
-
-	.name {
-		font-size: 2.4rem;
-		line-height: 2.4rem;
-		text-align: center;
-	}
-
-	.byline {
-		text-align: center;
-	}
-
-	.social {
-		gap: 0;
-		max-width: 400px; /* defaults to 450px if this line is missing; any less than six social icons is best to reduce max-width from default */
-	}
-
-	.social .flex-item {
-		/* justify-content: space-evenly; */
-		justify-content: space-around;
-		width: 100%;
-	}
-
-	.container {
-		margin: 0;
-	}
-
-	.footer-text {
-		text-align: center;
+	.playlist-info h1 {
+		font-size: 2.3rem;
 	}
 
 	.footer-icons {
@@ -309,14 +454,27 @@ a, a:visited {
 	}
 }
 
-/* ── Dark mode (colours come from schemes.css) ── */
+
+/* ── 8. Dark mode (colours come from schemes.css) ── */
 
 @media screen and (prefers-color-scheme: dark) {
 	html {
 		--button-text: rgba(255, 255, 255, 0.8);
+		--muted: rgba(255, 255, 255, 0.55);
 	}
 
-	.qr-logo img {
-		box-shadow: 0px 8px 15px color-mix(in srgb, var(--accent-color) 35%, transparent);
+	/* The lighter logo colour, brightened, like the nav */
+	.pill {
+		color: color-mix(in srgb, var(--logo-2) 65%, #ffffff);
 	}
+
+	.pill:hover, .pill.active {
+		border-color: var(--logo-1);
+		background: var(--logo-1);
+		color: #ffffff;
+	}
+}
+
+@media screen and (prefers-color-scheme: dark) {
+	.pill.service-apple:hover { border-color: #ffffff; background: #ffffff; color: #000000; }
 }
