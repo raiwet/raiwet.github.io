@@ -9,6 +9,10 @@
 - raiwet.ca/qr/ now forwards to the Contact page, so old links still work.
   The QR code itself still points to the contact card file, so printed
   codes are unaffected.
+- The QR code is now an SVG (`assets/svg/michael-raiwet-vcard.svg`, 5 KB
+  instead of a 28 KB PNG), so it stays sharp at any size and prints cleanly.
+  It holds exactly the same contact details as the old PNG, so it scans the
+  same as printed copies.
 - The Contact page's text is written straight in `contact/index.html`; its
   look is the "Contact page" section of `main.css`; `assets/js/contact.js`
   runs the Copy address button.
