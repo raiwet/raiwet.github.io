@@ -163,7 +163,7 @@ a, a:visited {
 
 .contact .lede {
 	margin: 0 0 2.5rem;
-	color: color-mix(in srgb, var(--text) 60%, transparent);
+	color: var(--text-muted);
 	font-size: 0.95rem;
 }
 
@@ -259,7 +259,7 @@ a, a:visited {
 
 .now .updated {
 	margin: 0 0 2.5rem;
-	color: color-mix(in srgb, var(--text) 60%, transparent);
+	color: var(--text-muted);
 	font-size: 0.95rem;
 }
 
@@ -315,7 +315,7 @@ a, a:visited {
 	margin-top: 3rem;
 	padding-top: 1.2rem;
 	border-top: 1px solid color-mix(in srgb, var(--brand) 35%, transparent);
-	color: color-mix(in srgb, var(--text) 60%, transparent);
+	color: var(--text-muted);
 	font-size: 0.9rem;
 }
 

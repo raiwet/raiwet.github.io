@@ -1,6 +1,14 @@
 # Cleanup notes: raiwet.ca
 
 
+
+## December 17, 2026: tinted grey text
+- The quieter grey text (Current's "updated" line and footnote, Contact's
+  intro line, and on Playlists the dates, song counts and artists) now has a
+  tint of the day's colour. It's one variable, `--text-muted` in
+  `schemes.css`, so every page shares it.
+- It's also easier to read than the old grey: at least 4.5:1 contrast in
+  every scheme, light and dark (the old light grey was as low as 3.7:1).
 ## December 17, 2026: Contact page
 - New Contact page at raiwet.ca/contact: email (with a Copy address button),
   the contact card download and the QR code, all in one place.

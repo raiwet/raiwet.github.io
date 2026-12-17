@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────
-   Colour schemes, shared by raiwet.ca and raiwet.ca/resume
+   Colour schemes, shared by raiwet.ca, raiwet.ca/resume and raiwet.ca/playlists
    One scheme is picked each day by /assets/js/scheme.js.
    Every block sets the same variables:
      --accent-color       buttons, highlights, hovers
@@ -15,6 +15,9 @@
 html {
 	--bg: #ffffff;
 	--text: rgba(0, 0, 0, 0.8);
+	/* Quieter text (dates, captions, notes): grey with a tint of the day's
+	   colour. Checked in every scheme: at least 4.5:1 contrast for small text. */
+	--text-muted: color-mix(in srgb, var(--brand) 40%, #595959);
 }
 
 
@@ -166,6 +169,7 @@ html[data-scheme="aurora"] {
 @media screen and (prefers-color-scheme: dark) {
 	html {
 		--text: rgba(255, 255, 255, 0.8);
+		--text-muted: color-mix(in srgb, var(--logo-2) 40%, #a6a6a6);
 	}
 
 
