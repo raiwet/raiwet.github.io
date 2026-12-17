@@ -141,39 +141,100 @@ a, a:visited {
 	color: var(--brand);
 }
 
-/* ── QR code page ───────────────────────────── */
+/* ── Contact page ───────────────────────────── */
 
-.qr-header {
-	flex-direction: column;
+/* Room for the footer, plus a gap above it (the footer sits 40px lower on phones) */
+.contact-page {
+	padding-bottom: 205px;
 }
 
-.qr-logo {
+.contact {
+	max-width: 30rem;
+	margin: 0 auto;
+	padding: 0 25px;
+	text-align: left;
+}
+
+.contact h1 {
+	margin: 0 0 0.3rem;
+	font-size: 2.6rem;
+	line-height: 1.1;
+}
+
+.contact .lede {
+	margin: 0 0 2.5rem;
+	color: color-mix(in srgb, var(--text) 60%, transparent);
+	font-size: 0.95rem;
+}
+
+.contact section {
+	margin: 0 0 2.4rem;
+}
+
+.contact h2 {
 	display: flex;
-	justify-content: center;
-	width: 100%;
+	align-items: center;
+	gap: 0.6rem;
+	margin: 0 0 0.5rem;
+	font-size: 1.15rem;
 }
 
-.qr-logo img {
-	width: 90%;
-	max-width: 450px;
-	margin: 0 0 3rem 0;
-	padding: 0.4rem;
-	background: #ffffff;
-	border: 1px solid #ffffff;
+.contact h2 .fa {
+	height: 1.05rem;
+	fill: var(--brand);
+}
+
+.contact p {
+	margin: 0 0 0.9rem;
+	font-size: 1.05rem;
+	line-height: 1.6;
+}
+
+.contact .contact-address {
+	font-size: 1.2rem;
+	font-weight: 600;
+	user-select: all;
+	-webkit-user-select: all;
+}
+
+.contact-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+}
+
+/* Buttons: the nav's pill shape. The main one is filled with the day's
+   colour; the other looks like a nav button until hovered. */
+.contact-button {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.55rem 1.1rem;
+	border: 0;
 	border-radius: 20px;
+	background: var(--pill-bg);
+	color: color-mix(in srgb, var(--brand) 85%, #000000);
+	font: inherit;
+	font-size: 0.95rem;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background 0.3s, color 0.3s;
 }
 
-.qr-details {
-	display: flex;
-	justify-content: center;
-	width: 100%;
-	text-align: center;
+.contact-button.primary,
+.contact-button:hover {
+	background: var(--brand);
+	color: var(--brand-ink);
 }
 
-.qr-details-text {
+.contact-qr {
 	display: block;
 	width: 100%;
-	text-wrap: balance;  /* one line when it fits; even lines when it has to wrap */
+	max-width: 260px;
+	height: auto;
+	padding: 0.4rem;
+	background: #ffffff;
+	border-radius: 20px;
 }
 
 /* ── Current page ───────────────────────────── */
@@ -326,7 +387,17 @@ a, a:visited {
 /* ── Dark mode (colours come from schemes.css) ── */
 
 @media screen and (prefers-color-scheme: dark) {
-	.qr-logo img {
+	.contact-qr {
 		box-shadow: 0px 8px 15px color-mix(in srgb, var(--accent-color) 35%, transparent);
+	}
+
+	.contact-button:not(.primary):not(:hover) {
+		color: color-mix(in srgb, var(--logo-2) 65%, #ffffff);
+	}
+
+	.contact-button.primary,
+	.contact-button:hover {
+		background: var(--logo-1);
+		color: #ffffff;
 	}
 }

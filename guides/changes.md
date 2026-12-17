@@ -1,5 +1,17 @@
 # Cleanup notes: raiwet.ca
 
+
+## December 17, 2026: Contact page
+- New Contact page at raiwet.ca/contact: email (with a Copy address button),
+  the contact card download and the QR code, all in one place.
+- The nav's Contact, Email and QR buttons became one Contact button, so the
+  nav is now Current, Playlists, Dischorus, Resume, Tools, Contact, Share.
+- raiwet.ca/qr/ now forwards to the Contact page, so old links still work.
+  The QR code itself still points to the contact card file, so printed
+  codes are unaffected.
+- The Contact page's text is written straight in `contact/index.html`; its
+  look is the "Contact page" section of `main.css`; `assets/js/contact.js`
+  runs the Copy address button.
 ## December 17, 2026: Scroll bars
 - Every page now leaves room for the scroll bar, so the nav stays put when you
   go between short and long pages.
