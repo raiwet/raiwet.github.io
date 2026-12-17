@@ -1,5 +1,12 @@
 # Cleanup notes: raiwet.ca
 
+## December 17, 2026: Scroll bars
+- Every page now leaves room for the scroll bar, so the nav stays put when you
+  go between short and long pages.
+- Scroll bars are thin and rounded with no arrows, like the playlist import
+  tool's. Both are at the end of `assets/css/schemes.css`, which every page
+  loads, including the resume, playlists and tools.
+
 ## December 17, 2026: Tools
 - New "Tools" button in the nav (`assets/js/nav.js`), linking to
   raiwet.ca/tools, which lives in its own repo, `tools`.
