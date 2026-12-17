@@ -1,8 +1,9 @@
 # Cleanup notes: raiwet.ca
 
 ## December 17, 2026 cleanup
-- Footer: now built by `assets/js/footer.js`, like the nav, so it's written
-  once for the homepage, Current and (soon) Playlists. Pages just have
+- Footer: now built by `assets/js/footer.js`, like the nav, with its styles
+  in `assets/css/footer.css`, so it's written once for the homepage, Current
+  and Playlists. Pages just have
   `<footer class="container" id="site-footer"></footer>`.
 - Current page: its styles moved from the top of the page into `main.css`
   (the "Current page" section). Also added the footer and home-screen icon.
