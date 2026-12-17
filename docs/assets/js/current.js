@@ -9,8 +9,6 @@
 // In a line you can use:
 //   [link text](https://…)    a link
 //   **bold**                  bold, e.g. "**Watching:** Severance"
-//   { duolingo: true }        your Duolingo streak, counted the same way as on
-//                             the homepage (the start date lives in home.js)
 //
 // To add, remove or reorder sections, edit the `sections` list. Each needs a
 // title, an icon from the list at the bottom, and its lines.
@@ -36,8 +34,7 @@ const sections = [
 		"**Playing:** [a video game]",
 	]},
 	{ title: "Learning", icon: "graduation-cap", lines: [
-		{ duolingo: true },
-		"[Something else you're learning]",
+		"[Something you're learning]",
 	]},
 	{ title: "Making", icon: "hammer", lines: [
 		"Launching [Dischorus](https://dischorus.com), a blog for album (and maybe movie) reviews",
@@ -68,24 +65,12 @@ const sections = [
 		})
 		.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
 
-	// Duolingo streak from the homepage's settings in home.js (same 3 pm rollover)
-	const duolingo = () => {
-		const item = typeof byline !== 'undefined' && byline.find(i => i && i.duolingo);
-		if (!item) return '';
-		const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
-			timeZone: 'America/Regina', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', hourCycle: 'h23',
-		}).formatToParts(new Date()).map(p => [p.type, Number(p.value)]));
-		const [y, m, d] = item.duolingo.split('-').map(Number);
-		const days = Math.round((Date.UTC(parts.year, parts.month - 1, parts.day) - Date.UTC(y, m - 1, d)) / 86400000) + (parts.hour >= 15 ? 1 : 0);
-		return `Duolingo: a ${days.toLocaleString('en-CA')}-day streak and counting`;
-	};
-
 	const [y, m, d] = updated.split('-').map(Number);
 	document.getElementById('current-updated').textContent =
 		new Date(y, m - 1, d).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
 
 	document.getElementById('current-sections').innerHTML = sections
-		.map(sec => ({ ...sec, lines: sec.lines.map(l => (l && l.duolingo) ? esc(duolingo()) : inline(l)).filter(Boolean) }))
+		.map(sec => ({ ...sec, lines: sec.lines.map(inline).filter(Boolean) }))
 		.filter(sec => sec.lines.length)
 		.map(sec => `
 			<section>

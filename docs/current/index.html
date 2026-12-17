@@ -11,12 +11,12 @@
 		<link rel="stylesheet" href="/assets/css/main.css">
 		<link rel="stylesheet" href="/assets/css/nav.css">
 		<script src="/assets/js/nav.js" defer></script>
-		<script src="/assets/js/home.js" defer></script>  <!-- for the Duolingo start date -->
 		<script src="/assets/js/current.js" defer></script>  <!-- edit this page there -->
 		<link rel="icon" type="image/x-icon" href="/assets/ico/favicon.ico">
 
 		<style>
-			body { padding-bottom: 250px; }  /* room for the footer plus a gap above it */
+			body { padding-bottom: 205px; }  /* room for the footer plus a gap above it */
+			@media only screen and (max-width: 725px) { body { padding-bottom: 165px; } }  /* the footer sits 40px lower on phones */
 			.now { max-width: 40rem; margin: 0 auto; padding: 0 25px; text-align: left; }
 			.now h1 { margin: 0 0 0.3rem; font-size: 2.6rem; line-height: 1.1; }
 			.now .updated { margin: 0 0 2.5rem; color: color-mix(in srgb, var(--text) 60%, transparent); font-size: 0.95rem; }
