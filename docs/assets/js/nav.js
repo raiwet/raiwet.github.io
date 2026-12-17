@@ -19,12 +19,12 @@ const navLinks = [
 	{ text: 'Current',   href: '/current/', icon: 'clock' },
 	{ text: 'Playlists', href: '/playlists/', icon: 'list-music' },
 	{ text: 'Dischorus', href: 'https://dischorus.com', icon: 'compact-disc', newTab: true },
-	{ text: 'Tools',     href: '/tools/', icon: 'wrench' },
 	{ text: 'Contact',   href: '/assets/vcard/michael-raiwet.vcf', icon: 'address-card' },
 	{ text: 'Email',     href: 'mailto:michael@raiwet.ca', icon: 'envelope' },
 	// { text: 'Message', href: 'tel:PHONE-NUMBER', icon: 'phone' },
 	{ text: 'QR',        href: '/qr/', icon: 'qrcode' },
 	{ text: 'Resume',    href: '/resume/', icon: 'memo' },
+	{ text: 'Tools',     href: '/tools/', icon: 'wrench' },
 	{ text: 'Share',     share: true, icon: 'share' },
 ];
 
