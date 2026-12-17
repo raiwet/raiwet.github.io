@@ -23,7 +23,7 @@ const navLinks = [
 	{ text: 'Tools',     href: '/tools/', icon: 'wrench' },
 	{ text: 'Contact',   href: '/contact/', icon: 'address-card' },  // email, contact card and QR code
 	// { text: 'Message', href: 'tel:PHONE-NUMBER', icon: 'phone' },
-	{ text: 'Share',     share: true, icon: 'share' },
+	// { text: 'Share',  share: true, icon: 'share' },  // shares the page you're on (playlists have their own)
 ];
 
 

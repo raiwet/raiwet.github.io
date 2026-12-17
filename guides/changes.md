@@ -2,6 +2,11 @@
 
 
 
+
+## December 17, 2026: Share moves to the playlists
+- Share is no longer in the nav (the line is commented out in `nav.js`, so
+  it's easy to bring back). Each playlist page has its own share button
+  over the cover instead.
 ## December 17, 2026: tinted grey text
 - The quieter grey text (Current's "updated" line and footnote, Contact's
   intro line, and on Playlists the dates, song counts and artists) now has a
