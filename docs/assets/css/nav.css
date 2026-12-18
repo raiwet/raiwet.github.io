@@ -91,6 +91,9 @@ html {
 	display: block;
 	width: auto;
 	height: 38px;  /* the buttons are 30px tall: 4px extra above and below */
+	/* The glow is always there, just invisible: starting from the same colour
+	   means hovering only fades it in, instead of passing through grey */
+	filter: drop-shadow(0 3px 6px color-mix(in srgb, var(--accent-color) 0.1%, transparent));
 	transition: filter 0.3s;
 }
 
