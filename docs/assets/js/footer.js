@@ -2,7 +2,12 @@
 // Site footer: the four icons and "Crafted with Love in Saskatchewan,
 // Canada" at the bottom of the homepage, Current and Playlists. Edit it
 // here once and every page with <footer class="container" id="site-footer">
-// updates. Icon colours on hover are in main.css.
+// updates. Its look is in footer.css.
+//
+// Optional hidden link on the wrench: give the page's footer a
+// data-wrench-link, e.g. <footer … data-wrench-link="import/">, and the wrench
+// quietly links there. It looks exactly the same (Playlists uses it for the
+// import tool).
 // ─────────────────────────────────────────────
 
 const footerText = 'Crafted with Love in Saskatchewan, Canada';
@@ -20,6 +25,9 @@ const footerText = 'Crafted with Love in Saskatchewan, Canada';
 
 	const footer = document.getElementById('site-footer');
 	if (!footer) return;
+
+	const wrenchLink = footer.dataset.wrenchLink;
+	if (wrenchLink) icons[0] = `<a href="${wrenchLink}" tabindex="-1">${icons[0]}</a>`;
 
 	footer.innerHTML = `
 		<div class="footer">

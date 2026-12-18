@@ -3,6 +3,12 @@
 
 
 
+
+## December 17, 2026: hidden wrench link
+- The footer's wrench can quietly link somewhere: add `data-wrench-link`
+  to a page's `<footer>`. Playlists uses it to reach the import tool. It
+  looks and behaves like the other icons, isn't reachable with Tab, and is
+  hidden from screen readers like the rest of the icons.
 ## December 17, 2026: Share moves to the playlists
 - Share is no longer in the nav (the line is commented out in `nav.js`, so
   it's easy to bring back). Each playlist page has its own share button

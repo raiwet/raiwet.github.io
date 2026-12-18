@@ -49,6 +49,13 @@
 	transition: all 0.6s;
 }
 
+/* The optional hidden wrench link (see footer.js): no sign that it's a link */
+.footer a {
+	display: flex;
+	color: inherit;
+	cursor: inherit;
+}
+
 /* Each icon lights up in its own colour when you hover over the icons */
 .footer-icons:hover .fa-wrench { color: rgb(140, 149, 160); }  /* steel grey */
 .footer-icons:hover .fa-heart { color: rgb(221, 23, 16); }
