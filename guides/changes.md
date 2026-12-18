@@ -177,3 +177,10 @@ All commented-out sections (Dischorus link, extra social icons) are kept.
   use it, so a change there updates both. The QR page uses nav.css too.
 - The Share button moved into nav.js and shares whichever page you're on.
   assets/js/script.js is no longer used and can be deleted.
+
+## Tools became Projects (Dec 2026)
+
+- The nav button is now **Projects** (rocket icon), going to raiwet.ca/projects.
+- The `tools` repo was renamed `projects`. Its pages are grouped into Personal,
+  Work and Tools, at raiwet.ca/projects/personal/, /work/ and /tools/. Old
+  raiwet.ca/tools addresses no longer work.

@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────
 // Site navigation: the row of buttons at the top of raiwet.ca, Current,
-// Contact, raiwet.ca/playlists, raiwet.ca/tools and raiwet.ca/resume. Edit
+// Contact, raiwet.ca/playlists, raiwet.ca/projects and raiwet.ca/resume. Edit
 // the list below once and every page updates.
 // ─────────────────────────────────────────────
 //
@@ -20,7 +20,7 @@ const navLinks = [
 	{ text: 'Playlists', href: '/playlists/', icon: 'list-music' },
 	{ text: 'Dischorus', href: 'https://dischorus.com', icon: 'compact-disc', newTab: true },
 	{ text: 'Resume',    href: '/resume/', icon: 'memo' },
-	{ text: 'Tools',     href: '/tools/', icon: 'wrench' },
+	{ text: 'Projects',  href: '/projects/', icon: 'rocket' },
 	{ text: 'Contact',   href: '/contact/', icon: 'address-card' },  // email, contact card and QR code
 	// { text: 'Message', href: 'tel:PHONE-NUMBER', icon: 'phone' },
 	// { text: 'Share',  share: true, icon: 'share' },  // shares the page you're on (playlists have their own)
@@ -38,6 +38,7 @@ const navLinks = [
 		'phone': '<svg class="fa fa-phone" viewBox="0 0 512 512" aria-hidden="true"><path d="M165 25Q159 10 146 4Q132 -2 117 1L29 25Q2 35 0 64Q1 189 61 290Q121 391 222 451Q323 511 448 512Q477 510 487 483L511 395Q514 380 508 366Q502 353 487 347L391 307Q364 298 345 319L305 368Q252 343 210 302Q169 260 144 207L193 167Q214 148 205 121L165 25Z"/></svg>',
 		'memo': '<svg class="fa fa-memo" viewBox="0 0 384 512" aria-hidden="true"><path d="M0 64Q1 37 19 19Q37 1 64 0H320Q347 1 365 19Q383 37 384 64V448Q383 475 365 493Q347 511 320 512H64Q37 511 19 493Q1 475 0 448V64ZM64 144Q65 159 80 160H304Q319 159 320 144Q319 129 304 128H80Q65 129 64 144ZM80 224Q65 225 64 240Q65 255 80 256H304Q319 255 320 240Q319 225 304 224H80ZM80 320Q65 321 64 336Q65 351 80 352H208Q223 351 224 336Q223 321 208 320H80Z"/></svg>',
 		'share': '<svg class="fa fa-share" viewBox="0 0 512 512" aria-hidden="true"><path d="M307 35Q289 44 288 64V128H176Q101 130 52 180Q2 229 0 304Q1 360 22 397Q42 434 66 454Q90 473 100 478Q104 480 108 480Q126 478 128 460Q127 449 118 441Q111 434 104 420Q97 407 96 384Q97 343 124 316Q151 289 192 288H288V352Q289 372 307 381Q326 389 341 376L501 232Q512 222 512 208Q512 194 501 184L341 40Q326 27 307 35Z"/></svg>',
+		'rocket': '<svg class="fa fa-rocket" viewBox="0 0 512 512" aria-hidden="true"><path d="M478 34Q470 26 459 26Q356 29 286 85L245 118Q236 126 224 128L131 141Q118 143 110 153L66 207Q58 218 64 230Q70 242 84 242H156L270 356V428Q270 442 282 448Q294 454 305 446L359 402Q369 394 371 381L384 288Q386 276 394 267L427 226Q483 156 486 53Q486 42 478 34ZM368 192Q346 192 333 175Q320 158 325 137Q330 116 351 108Q372 101 389 113Q406 125 406 146Q406 166 394 179Q383 192 368 192ZM133 349Q112 328 82 330Q53 334 38 362Q22 395 19 452Q18 466 28 476Q38 486 52 485Q110 482 142 466Q170 451 174 422Q176 392 155 371L133 349Z"/></svg>',
 		'wrench': '<svg class="fa fa-wrench" viewBox="0 0 512 512" aria-hidden="true"><path d="M352 320Q420 318 465 273Q510 228 512 160Q512 137 506 116Q503 108 495 106Q488 105 482 111L405 187Q400 192 393 192H336Q321 191 320 176V119Q320 112 325 107L402 30Q407 24 406 17Q404 9 396 6Q375 0 352 0Q284 2 239 47Q194 92 192 160Q192 189 202 215L20 396Q0 416 0 444Q1 473 20 492Q39 511 68 512Q96 512 116 492L298 311Q323 320 352 320ZM80 408Q102 410 104 432Q102 454 80 456Q58 454 56 432Q58 410 80 408Z"/></svg>',
 	};
 
