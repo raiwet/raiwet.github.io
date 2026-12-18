@@ -91,11 +91,14 @@ html {
 	display: block;
 	width: auto;
 	height: 38px;  /* the buttons are 30px tall: 4px extra above and below */
-	transition: transform 0.3s;
+	transition: filter 0.3s;
 }
 
-.nav-logo a:hover .nav-logo-svg {
-	transform: scale(1.06);
+/* On hover: a soft glow in the day's colour around the logo's shape, like
+   the shadow under the QR code (drop-shadow follows the shape, not a box) */
+.nav-logo a:hover .nav-logo-svg,
+.nav-logo a:focus-visible .nav-logo-svg {
+	filter: drop-shadow(0 3px 6px color-mix(in srgb, var(--accent-color) 45%, transparent));
 }
 
 /* When the buttons don't fit (nav.js checks), start from the left so the
