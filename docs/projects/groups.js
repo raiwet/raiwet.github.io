@@ -5,7 +5,7 @@
 // ─────────────────────────────────────────────
 
 const groups = {
-	personal: 'My playlists and blog, a journal, and trackers for weight and workouts.',
+	personal: 'My playlists and blog, a journal, and trackers for spending, weight and workouts.',
 	work: 'Tools for geology in the field, a CPD tracker, and my resume.',
 	tools: 'Small tools for everyday things, like passwords, links, QR codes and text.',
 };
