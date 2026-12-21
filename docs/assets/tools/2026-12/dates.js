@@ -34,6 +34,8 @@
 	function enhance(input) {
 		if (input.dataset.iso) return;
 		input.dataset.iso = '1';
+		// A four-digit year, so typing moves on to the month after four digits (browsers allow six)
+		if (!input.max) input.max = '9999-12-31';
 		const wrap = document.createElement('span'), face = document.createElement('span');
 		wrap.className = 'iso-date';
 		face.className = 'iso-face';
