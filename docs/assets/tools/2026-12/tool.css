@@ -55,7 +55,7 @@ html body { padding-bottom: 0; }  /* the site leaves room for its footer, which 
 .tool a { color: inherit; text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: 0.2em; }
 .tool .status { min-height: 1.6rem; margin: 0.6rem 0 1rem; overflow-wrap: anywhere; }
 .tool .muted { color: var(--text-muted); }
-.tool ::placeholder { color: var(--text-muted); opacity: 0.75; font-style: italic; }  /* example text, in italics */
+.tool ::placeholder { color: var(--text-muted); opacity: 0.75; }
 
 /* ── Boxes to type in ─────────────────────────── */
 
