@@ -55,7 +55,7 @@ html body { padding-bottom: 0; }  /* the site leaves room for its footer, which 
 .tool a { color: inherit; text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: 0.2em; }
 .tool .status { min-height: 1.6rem; margin: 0.6rem 0 1rem; overflow-wrap: anywhere; }
 .tool .muted { color: var(--text-muted); }
-.tool ::placeholder { color: var(--text-muted); opacity: 0.75; }
+.tool ::placeholder { color: var(--text-muted); opacity: 0.75; font-style: italic; }  /* example text, in italics */
 
 /* ── Boxes to type in ─────────────────────────── */
 
@@ -121,7 +121,9 @@ html body { padding-bottom: 0; }  /* the site leaves room for its footer, which 
 /* Boxes you can't change right now, like a connected Sheet's address until you tap Edit */
 .tool input[type="date"].locked { pointer-events: none; }  /* a locked date shouldn't open its picker */
 .tool :is(input, textarea).locked, .tool input[type="date"].locked { border-color: color-mix(in srgb, var(--brand) 35%, var(--bg)); background: color-mix(in srgb, var(--brand) 7%, var(--bg)); color: var(--text-muted); cursor: default; }
-.tool :is(button, .button, input, select, textarea, summary):focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.tool :is(button, .button, input[type="checkbox"], summary):focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+/* Boxes you type in or pick from get no ring: the cursor shows where you are */
+.tool :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus { outline: none; }
 
 .row { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 0.9rem 0; }
 .row > * { flex: none; }  /* buttons fit their words */
