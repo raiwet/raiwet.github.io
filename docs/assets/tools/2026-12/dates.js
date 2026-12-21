@@ -1,6 +1,7 @@
 // Dates as yyyy-mm-dd
 // -------------------
 // A date box shows its date the way the device likes, which on many is 12/21/2026.
+// While you type a date with the keyboard, the box's own text shows instead.
 // This lays the date over it as 2026-12-21, so dates in numbers always read the
 // same way. The box underneath still opens the calendar, and the page reads and
 // sets its value as usual. Load it before the page's own code, so a date the page
@@ -19,6 +20,14 @@
 		.iso-date > input[type="date"]::-webkit-datetime-edit-day-field:focus { background: none; color: transparent; }
 		.iso-face { position: absolute; inset: 0 auto 0 0; display: flex; align-items: center; padding-left: calc(1.1rem + 2px); color: var(--text); font-variant-numeric: tabular-nums; pointer-events: none; }
 		.iso-face.empty { color: var(--text-muted); }
+		/* Typing a date with the keyboard: show the box's own text, so you see what you type */
+		.iso-date.typing > input[type="date"], .iso-date.typing > input[type="date"]:focus,
+		.iso-date.typing > input[type="date"]::-webkit-datetime-edit,
+		.iso-date.typing > input[type="date"]::-webkit-date-and-time-value { color: var(--text); }
+		.iso-date.typing > input[type="date"]::-webkit-datetime-edit-year-field:focus,
+		.iso-date.typing > input[type="date"]::-webkit-datetime-edit-month-field:focus,
+		.iso-date.typing > input[type="date"]::-webkit-datetime-edit-day-field:focus { background: Highlight; color: HighlightText; }
+		.iso-date.typing > .iso-face { display: none; }
 	`;
 	document.head.append(style);
 
@@ -40,6 +49,9 @@
 		// The page setting the date shows too, not just picking one
 		Object.defineProperty(input, 'value', { configurable: true, get() { return value.get.call(this); }, set(v) { value.set.call(this, v); show(); } });
 		input.addEventListener('input', show);
+		// Typing into it (on a computer): the overlay steps aside until you leave the box
+		input.addEventListener('keydown', e => { if (!['Tab', 'Escape', 'Shift', 'Enter'].includes(e.key)) wrap.classList.add('typing'); });
+		input.addEventListener('blur', () => { wrap.classList.remove('typing'); show(); });
 		input.addEventListener('change', show);
 		font();
 		addEventListener('load', font);  // once the page's fonts and styles are in
