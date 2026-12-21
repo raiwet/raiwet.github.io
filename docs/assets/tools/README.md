@@ -11,6 +11,7 @@ loads a few shared files from here, by dated release:
 | `scroll.css` | The scroll bars |
 | `popup.css`, `popup.js` | The Guide pop-up, for the simple tools (the trackers carry their own) |
 | `look.js` | The two looks: the site's, when a tool is opened from raiwet.ca, or the tool's own |
+| `dates.js` | Shows the trackers' date boxes as yyyy-mm-dd, whatever the device prefers |
 | `sheet-script.gs` | The Google Apps Script that each tracker's Sheet runs |
 
 ## Releases

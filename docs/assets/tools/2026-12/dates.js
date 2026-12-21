@@ -1,0 +1,57 @@
+// Dates as yyyy-mm-dd
+// -------------------
+// A date box shows its date the way the device likes, which on many is 12/21/2026.
+// This lays the date over it as 2026-12-21, so dates in numbers always read the
+// same way. The box underneath still opens the calendar, and the page reads and
+// sets its value as usual. Load it before the page's own code, so a date the page
+// sets when it starts shows too.
+(function () {
+	const value = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+
+	const style = document.createElement('style');
+	style.textContent = `
+		.iso-date { position: relative; display: block; }
+		.iso-date > input[type="date"], .iso-date > input[type="date"]:focus { color: transparent; }
+		.iso-date > input[type="date"]::-webkit-datetime-edit,
+		.iso-date > input[type="date"]::-webkit-date-and-time-value { color: transparent; }
+		.iso-date > input[type="date"]::-webkit-datetime-edit-year-field:focus,
+		.iso-date > input[type="date"]::-webkit-datetime-edit-month-field:focus,
+		.iso-date > input[type="date"]::-webkit-datetime-edit-day-field:focus { background: none; color: transparent; }
+		.iso-face { position: absolute; inset: 0 auto 0 0; display: flex; align-items: center; padding-left: calc(1.1rem + 2px); color: var(--text); font-variant-numeric: tabular-nums; pointer-events: none; }
+		.iso-face.empty { color: var(--text-muted); }
+	`;
+	document.head.append(style);
+
+	function enhance(input) {
+		if (input.dataset.iso) return;
+		input.dataset.iso = '1';
+		const wrap = document.createElement('span'), face = document.createElement('span');
+		wrap.className = 'iso-date';
+		face.className = 'iso-face';
+		face.setAttribute('aria-hidden', 'true');  // screen readers read the box itself
+		input.parentNode.insertBefore(wrap, input);
+		wrap.append(input, face);
+		const font = () => { const c = getComputedStyle(input); face.style.font = c.font; face.style.letterSpacing = c.letterSpacing; };  // the same size and weight as the box's own text
+		const show = () => {
+			const v = value.get.call(input);
+			face.textContent = v || 'yyyy-mm-dd';
+			face.classList.toggle('empty', !v);
+		};
+		// The page setting the date shows too, not just picking one
+		Object.defineProperty(input, 'value', { configurable: true, get() { return value.get.call(this); }, set(v) { value.set.call(this, v); show(); } });
+		input.addEventListener('input', show);
+		input.addEventListener('change', show);
+		font();
+		addEventListener('load', font);  // once the page's fonts and styles are in
+		show();
+	}
+
+	const within = root => root.querySelectorAll && root.querySelectorAll('input[type="date"]').forEach(enhance);
+	within(document);
+	// Date boxes the page adds later
+	new MutationObserver(changes => changes.forEach(c => c.addedNodes.forEach(n => {
+		if (n.nodeType !== 1) return;
+		if (n.matches('input[type="date"]')) enhance(n);
+		within(n);
+	}))).observe(document.documentElement, { childList: true, subtree: true });
+})();
