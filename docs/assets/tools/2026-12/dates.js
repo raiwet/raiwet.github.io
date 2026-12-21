@@ -64,7 +64,7 @@
 		.iso-cal-foot { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 0.6rem; padding-top: 0.6rem; border-top: 2px solid var(--pill-bg); }
 		.iso-cal-foot button { height: 34px; padding: 0 0.9rem; border-radius: 17px; background: var(--pill-bg); font-weight: 600; }
 		.iso-cal-foot button:hover { background: color-mix(in srgb, var(--brand) 18%, var(--pill-bg)); }
-		.iso-cal-foot .iso-cal-clear { background: transparent; color: var(--text-muted); font-weight: 400; text-decoration: underline; text-underline-offset: 0.2em; }
+		.iso-cal-foot .iso-cal-clear { background: transparent; color: var(--text-muted); font-weight: 600; }
 	`;
 	document.head.append(style);
 
