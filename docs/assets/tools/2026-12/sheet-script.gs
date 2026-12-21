@@ -10,6 +10,12 @@
 	  Weight Tracker: "Body weight" and "Weight settings"
 	  Journal: "Journal"
 	  CPD Tracker: "Activities", "Claims", "Plans", "Settings" and "Requirements"
+	  Reading Tracker: "Books"
+
+	Pictures you upload (like book covers) are saved as files in your Google Drive,
+	in a folder the tool names, such as reading-tracker/covers. That's why setup asks
+	for Drive too. The folder is remembered once it's made, so you can move or rename
+	it in Drive afterward.
 
 	How to set it up is in each tool's Guide.
 */
@@ -42,6 +48,8 @@ function doPost(e) {
 		const key = PropertiesService.getScriptProperties().getProperty('KEY');
 		if (!key || request.key !== key) {
 			answer = { ok: false, error: 'key' };
+		} else if (request.upload) {
+			answer = { ok: true, file: upload(request.upload) };
 		} else {
 			const lock = LockService.getScriptLock();
 			lock.waitLock(20000);  // one change at a time, if two devices sync at once
@@ -160,3 +168,41 @@ function read(book, name) {
 		});
 	return { headers: values[0].map(String), rows: rows };
 }
+
+// ── Pictures ─────────────────────────────────────
+// Saves a picture as a file in your Drive, in the folder the tool names (made if it
+// isn't there), shared so anyone with its link can see it: that's how the page shows
+// it. Links are long and random, so nobody finds them without being given one.
+
+function upload(up) {
+	const path = String(up.folder || 'raiwet-tools').split('/').map(function (s) { return s.trim(); }).filter(String);
+	if (!path.length || path.some(function (s) { return s.length > 60; })) throw new Error('Bad folder name');
+	const type = String(up.type || '');
+	if (!/^image\/(jpeg|png|webp)$/.test(type)) throw new Error('Not a picture');
+	const bytes = Utilities.base64Decode(String(up.data || ''));
+	if (!bytes.length || bytes.length > 8000000) throw new Error('Picture too big');
+	const file = folderFor(path).createFile(Utilities.newBlob(bytes, type, String(up.name || 'picture').slice(0, 100)));
+	file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+	return { id: file.getId() };
+}
+
+// The folder for a path like reading-tracker/covers. Once made, it's found by its ID,
+// so moving or renaming it in Drive doesn't matter.
+function folderFor(path) {
+	const props = PropertiesService.getScriptProperties(), key = 'FOLDER ' + path.join('/');
+	const known = props.getProperty(key);
+	if (known) {
+		try {
+			const f = DriveApp.getFolderById(known);
+			if (!f.isTrashed()) return f;
+		} catch (err) {}
+	}
+	let folder = DriveApp.getRootFolder();
+	path.forEach(function (name) {
+		const found = folder.getFoldersByName(name);
+		folder = found.hasNext() ? found.next() : folder.createFolder(name);
+	});
+	props.setProperty(key, folder.getId());
+	return folder;
+}
+
