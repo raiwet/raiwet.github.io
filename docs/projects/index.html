@@ -29,11 +29,8 @@
 		<meta property="og:image:height" content="630">
 		<meta property="og:image:alt" content="Michael Raiwet logo">
 
-		<!-- Personal is hidden until you tap the heart in the footer -->
-		<script>try { if (localStorage.getItem('tools-personal') === 'shown') document.documentElement.classList.add('show-personal'); } catch (e) {}</script>
 
 		<style>
-			html:not(.show-personal) .personal { display: none; }
 			.contact h2 a { display: inline-flex; align-items: center; gap: 0.6rem; color: inherit; text-decoration: none; transition: color 0.2s; }
 			.contact h2 a:hover { color: var(--brand); }
 		</style>
@@ -45,8 +42,8 @@
 			<h1>Projects</h1>
 			<p class="lede">Things I've made, for work and for everyone.</p>
 
-			<!-- One section per group. Personal is hidden until you tap the heart in the footer. -->
-			<section class="personal">
+			<!-- One section per group -->
+			<section>
 				<h2><a href="/projects/personal/"><svg class="fa fa-user" viewBox="0 0 448 512" aria-hidden="true"><path d="M224 256Q278 255 314 219Q351 182 352 128Q351 74 314 37Q278 1 224 0Q170 1 133 37Q97 74 96 128Q97 182 133 219Q170 255 224 256ZM178 304Q103 306 52 357Q2 407 0 482Q1 495 9 503Q17 512 30 512H418Q431 512 439 503Q448 495 448 482Q446 407 395 357Q345 306 270 304H178Z"/></svg>Personal</a></h2>
 				<p data-group="personal"></p>
 			</section>
@@ -61,14 +58,5 @@
 		</main>
 		<footer class="container" id="site-footer"></footer>
 		<script src="/projects/groups.js"></script>
-		<script>
-			// Tapping the heart shows or hides Personal, and remembers it on this device
-			document.getElementById('site-footer').addEventListener('click', e => {
-				const item = e.target.closest('.flex-item');
-				if (!item || !item.querySelector('.fa-heart')) return;
-				const shown = document.documentElement.classList.toggle('show-personal');
-				try { localStorage.setItem('tools-personal', shown ? 'shown' : 'hidden'); } catch (err) {}
-			});
-		</script>
 	</body>
 </html>
