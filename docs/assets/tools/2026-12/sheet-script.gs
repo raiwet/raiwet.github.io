@@ -2,7 +2,10 @@
 	Google Sheet script for raiwet.ca/projects
 
 	Lets a tool save to and read from this Sheet. Each tool gets a Sheet of its
-	own, with this same script, and keeps its data in these tabs:
+	own, with this same script (the Spending and Subscription Trackers share one),
+	and keeps its data in these tabs:
+	  Spending Tracker: "Spending" and "Categories"
+	  Subscription Tracker: "Subscriptions" and "Subscription charges"
 	  Workout Tracker: "Sets", "Exercises" and "Workout settings"
 	  Weight Tracker: "Body weight" and "Weight settings"
 	  Journal: "Journal"
