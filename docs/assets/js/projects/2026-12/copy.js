@@ -1,5 +1,6 @@
 // A copy button at the right end of a box: <input data-copy>. It shows when you point at the box
-// (always, on touch screens, which can't point), and only when there's something to copy.
+// (always, on touch screens, which can't point), and only when there's something to copy. Long text
+// still uses the box's full width; the button sits over its end in the box's own colour.
 // A tick shows once it's copied. Works on boxes that are saved and locked too.
 //   <script src="/assets/js/projects/2026-12/copy.js" defer></script>
 
@@ -10,10 +11,9 @@
 	const style = document.createElement('style');
 	style.textContent = `
 		.copy-wrap { position: relative; display: block; }
-		.tool .copy-wrap > input[data-copy][data-copy] { padding-right: 2.9rem; }  /* room for the button, so long text stops short of it */
-		.tool .copy-wrap button.copy-btn.copy-btn { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; min-height: 0; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--text-muted); opacity: 0; transition: opacity 0.12s, color 0.12s; cursor: pointer; }
+		.tool .copy-wrap button.copy-btn.copy-btn { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; min-height: 0; padding: 0; border: 0; border-radius: 10px; background-color: var(--copy-bg, var(--bg)); color: var(--text-muted); opacity: 0; transition: opacity 0.12s, color 0.12s; cursor: pointer; }
 		.tool .copy-wrap:hover button.copy-btn, .tool .copy-wrap button.copy-btn:focus-visible, .tool .copy-wrap button.copy-btn.done { opacity: 1; }
-		.tool .copy-wrap button.copy-btn.copy-btn:hover { color: var(--brand); background: color-mix(in srgb, var(--brand) 10%, transparent); }
+		.tool .copy-wrap button.copy-btn.copy-btn:hover { color: var(--brand); background-image: linear-gradient(color-mix(in srgb, var(--brand) 10%, transparent), color-mix(in srgb, var(--brand) 10%, transparent)); }  /* a tint over the field's colour */
 		.tool .copy-wrap button.copy-btn.done { color: var(--brand); }
 		@media (hover: none) { .tool .copy-wrap button.copy-btn.copy-btn { opacity: 1; } }
 		.copy-wrap.empty > button.copy-btn { display: none !important; }
@@ -49,7 +49,12 @@
 		button.title = 'Copy';
 		input.parentNode.insertBefore(wrap, input);
 		wrap.append(input, button);
-		const check = () => wrap.classList.toggle('empty', !value.get.call(input).trim());
+		// The button covers the end of long text, so it takes the field's own colour (saved and editable boxes differ)
+		const paint = () => button.style.setProperty('--copy-bg', getComputedStyle(input).backgroundColor);
+		const check = () => { wrap.classList.toggle('empty', !value.get.call(input).trim()); paint(); };
+		wrap.addEventListener('pointerenter', paint);
+		input.addEventListener('focus', paint);
+		new MutationObserver(paint).observe(input, { attributes: true, attributeFilter: ['class', 'readonly', 'disabled'] });
 		// Notice the page filling it in, not just typing
 		Object.defineProperty(input, 'value', { configurable: true, get() { return value.get.call(this); }, set(v) { value.set.call(this, v); check(); } });
 		input.addEventListener('input', check);
