@@ -44,7 +44,8 @@
    it adds up to the nav's (70px and a 3rem gap), so everything below sits in
    exactly the same place in both looks. */
 .nav:empty + .tool { padding-top: calc(70px + 3rem - 64px - 1rem); }
-html body { padding-bottom: 0; }  /* the site leaves room for its footer, which tools don't have */
+html body { padding-bottom: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }  /* iPhones otherwise enlarge some text in wide blocks, like tables that scroll sideways */  /* the site leaves room for its footer, which tools don't have */
 
 .tool .logo { display: none; width: 64px; height: 64px; margin: 0 0 1rem; }
 .nav:empty + .tool .logo { display: block; }
@@ -168,7 +169,8 @@ html body { padding-bottom: 0; }  /* the site leaves room for its footer, which 
    bar sits exactly where it would without the band. */
 .tool .pin { position: sticky; top: 0; z-index: 6; margin: -0.6rem -25px; padding: 0.6rem 25px; background: var(--bg); }
 .tool .pin.pin-2 { top: var(--pin-h, 0px); z-index: 5; }
+.tool .pin.pin-3 { top: var(--pin-h2, 0px); z-index: 4; }
 .tool .pin.stuck { box-shadow: 0 8px 14px -12px rgb(0 0 0 / 0.35); }
-.pin-2-stuck .tool .pin:not(.pin-2) { box-shadow: none; }  /* one shadow, under the lowest bar */
+.tool .pin.stuck.under { box-shadow: none; }  /* one shadow, under the lowest row */
 @media (max-width: 959px) { .tool .pin.stuck .pin-hide { display: none; } }
-html { scroll-padding-top: calc(var(--pin-h, 0px) + 0.75rem); }  /* scrolling to something leaves it clear of the bar */
+html { scroll-padding-top: calc(var(--pin-h2, 0px) + 0.75rem); }  /* scrolling to something leaves it clear of the bars */

@@ -24,7 +24,7 @@ The current release is **2026-12**.
 | `look.js` | The site's look when a tool is opened from raiwet.ca, or the tool's own | Every tool |
 | `remember.js` | After a refresh: the same tab, view and place on the page | Every tool |
 | `guide.js` | The Guide: contents on the left, topics on the right | Every tool |
-| `pin.js` | Tab bars that stay at the top while scrolling (`class="pin"`, a second row `pin pin-2`, `pin-hide` hidden while pinned on phones) | Trackers |
+| `pin.js` | Tab bars and headings that stay at the top while scrolling (`class="pin"`; a second row `pin pin-2`; a heading that holds until its section passes `pin pin-3`; `pin-hide` hidden while pinned on phones) | Trackers |
 | `install.js`, `sw-core.js` | Works offline, and can be installed as an app | Every tool |
 | `popup.js` | The Guide pop-up, for the simple tools | Simple tools |
 | `dates.js` | Dates as yyyy-mm-dd, with its own calendar on computers | Tools with dates |
