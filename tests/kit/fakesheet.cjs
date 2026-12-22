@@ -58,7 +58,7 @@ http.createServer((req, res) => {
 		if (req.url === '/drive') { res.end(JSON.stringify(drive.files ? { folders: Object.values(drive.folders).map(f => ({ id: f.id, name: f.name, parent: f.parent })), files: drive.files, props } : {})); return; }
 		if (req.url === '/dump') { res.end(JSON.stringify(Object.fromEntries(Object.entries(sheets).map(([k, v]) => [k, v.getDataRange().getValues()])))); return; }
 		if (req.url === '/reset') { for (const k of Object.keys(sheets)) delete sheets[k]; res.end('{}'); return; }
-		if (req.url === '/setup') { delete props.KEY; ctx.setup(); res.end(logs.join('\n')); return; }
+		if (req.url === '/setup') { delete props.KEY; logs.length = 0; ctx.setup(); res.end(logs.join('\n')); return; }  // this setup's log only, so it shows the new key
 		const out = req.method === 'GET' ? ctx.doGet() : ctx.doPost({ postData: { contents: body } });
 		res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*' });
 		res.end(out.text);
