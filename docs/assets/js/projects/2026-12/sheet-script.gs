@@ -10,7 +10,7 @@
 	  Weight Tracker: "Body weight" and "Weight settings"
 	  Journal: "Journal"
 	  CPD Tracker: "Activities", "Claims", "Plans", "Settings" and "Requirements"
-	  Reading Tracker: "Books"
+	  Reading Tracker: "Books" and "Reading settings"
 
 	Pictures you upload (like book covers) are saved as files in your Google Drive,
 	in a folder the tool names, such as reading-tracker/covers. That's why setup asks
