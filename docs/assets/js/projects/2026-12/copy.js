@@ -10,7 +10,7 @@
 	const style = document.createElement('style');
 	style.textContent = `
 		.copy-wrap { position: relative; display: block; }
-		.copy-wrap > input { padding-right: 2.9rem; }
+		.tool .copy-wrap > input[data-copy][data-copy] { padding-right: 2.9rem; }  /* room for the button, so long text stops short of it */
 		.tool .copy-wrap button.copy-btn.copy-btn { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; min-height: 0; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--text-muted); opacity: 0; transition: opacity 0.12s, color 0.12s; cursor: pointer; }
 		.tool .copy-wrap:hover button.copy-btn, .tool .copy-wrap button.copy-btn:focus-visible, .tool .copy-wrap button.copy-btn.done { opacity: 1; }
 		.tool .copy-wrap button.copy-btn.copy-btn:hover { color: var(--brand); background: color-mix(in srgb, var(--brand) 10%, transparent); }
