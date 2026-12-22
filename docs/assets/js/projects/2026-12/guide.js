@@ -18,7 +18,7 @@
 	const style = document.createElement('style');
 	style.textContent = `
 		dialog#guide.with-toc { height: min(calc(100% - 1.5rem), calc(var(--vh, 100dvh) - 1.5rem)); }  /* as tall as it can be, like Settings */
-		@media (min-width: 960px) { dialog#guide.with-toc { width: min(62rem, calc(100% - 3rem)); } }
+		@media (min-width: 960px) { dialog#guide.with-toc { width: min(62rem, calc(100% - 3rem)); height: min(calc(100% - 7rem), calc(var(--vh, 100dvh) - 7rem)); } }  /* on a computer: room above and below */
 		dialog#guide.with-toc .dialog-body { columns: auto; scroll-behavior: smooth; }
 		dialog#guide.with-toc .part { break-inside: auto; margin: 0 0 1.8rem; }
 		dialog#guide.with-toc .dialog-body h3 { scroll-margin-top: 1rem; }
