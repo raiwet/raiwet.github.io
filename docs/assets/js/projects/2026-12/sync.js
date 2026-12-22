@@ -291,8 +291,8 @@
 				if (st.syncing) return 'Saving…';
 				if (p === 'allow') return `To keep saving to ${name}, tap Allow.`;
 				if (p === 'locked') return `Couldn\u2019t save to ${name}. If it\u2019s open in another program, close it; it\u2019ll try again.`;
-				if (p === 'missing') return `${name} has been moved or deleted. Choose it again in Settings.`;
-				if (p === 'other') return `${name} isn\u2019t a file this tracker saved, so it was left alone. Choose another in Settings.`;
+				if (p === 'missing') return `${name} has been moved or deleted. Reconnect the ${formats[format()].ext} in the Settings.`;
+				if (p === 'other') return `${name} isn\u2019t a file this tracker saved, so it was left alone. Choose another in the Settings.`;
 				if (p) return `Couldn\u2019t save to ${name}: ${p}.`;
 				return q ? `${changes} waiting to save to ${name}.` : `Saved to ${name}.`;
 			}
@@ -310,7 +310,16 @@
 			// Warns at the top if changes are stuck. A file saves in one go, so nothing waits once it's chosen.
 			if (window.Safety) Safety.report({ connected: file ? !!st.handle && !st.problem : sheetOn(), waiting: file ? (st.problem && st.problem !== 'allow' ? D().queue.length : 0) : D().queue.length, problem: file ? (st.problem === 'allow' ? '' : st.problem) : st.problem, retry: run });
 			const line = $('sync');
-			if (line) line.textContent = text();
+			if (line) {
+				// A file that's gone or isn't ours: "Settings" opens Settings at the file choice
+				const words = text(), at = words.lastIndexOf('Settings.');
+				if (file && (st.problem === 'missing' || st.problem === 'other') && at > 0) {
+					const go = document.createElement('button');
+					Object.assign(go, { type: 'button', className: 'link', textContent: 'Settings' });
+					go.addEventListener('click', openSaving);
+					line.replaceChildren(words.slice(0, at), go, '.');
+				} else line.textContent = words;
+			}
 			if (allow) allow.hidden = !(file && st.problem === 'allow');
 			showChoice();
 			if (o.shown) o.shown();
@@ -355,7 +364,7 @@
 			box = document.createElement('div');
 			box.className = 'sync-file';
 			box.hidden = true;
-			box.innerHTML = `<p class="sheet-state">${CHECK}<span></span></p><p class="muted sync-file-about"></p><div class="row"><button type="button" class="main" data-file="new">Make a new file</button><button type="button" data-file="open">Use an existing one</button></div><p class="muted" role="status" data-file-status></p>`;
+			box.innerHTML = `<div class="sync-alert" role="alert" hidden><b></b> <span></span></div><p class="sheet-state">${CHECK}<span></span></p><p class="muted sync-file-about"></p><div class="row"><button type="button" class="main" data-file="new">Create a new file</button><button type="button" data-file="open">Use an existing file</button></div><p class="muted" role="status" data-file-status></p>`;
 			if (h3) h3.after(intro, choice, box, sheet); else section.prepend(intro, choice, box, sheet);
 			choice.addEventListener('change', e => { if (e.target.name === 'sync-store') choose(e.target.value); });
 			box.querySelector('[data-file=new]').addEventListener('click', () => pick(false));
@@ -373,7 +382,19 @@
 			box.querySelector('.sheet-state span').textContent = !canFile() ? 'Needs Chrome or Edge on a computer' : !st.handle ? 'No file chosen' : ok ? `Saving to ${st.handle.name}` : st.handle.name;
 			box.querySelector('.sync-file-about').textContent = fmt.about || `A ${fmt.what || 'file'} on this computer, saved after every change. Before each save the tracker reads it, so nothing in it is lost. Keep it in a Koofr, OneDrive or Google Drive folder and it reaches your other computers too. Works in Chrome or Edge on a computer.`;
 			box.querySelectorAll('[data-file]').forEach(b => { b.disabled = !canFile(); });
+			// The file's gone missing, or isn't this tracker's: say so at the top, and what to do
+			const alert = box.querySelector('.sync-alert'), gone = st.problem === 'missing', other = st.problem === 'other';
+			alert.hidden = !(st.handle && (gone || other));
+			if (!alert.hidden) {
+				alert.querySelector('b').textContent = gone ? `${st.handle.name} has been moved or deleted.` : `${st.handle.name} isn\u2019t a file this tracker saved, so it was left alone.`;
+				alert.querySelector('span').textContent = gone ? 'Everything is still saved on this device. Find the file again with Use an existing file, or start a fresh one with Create a new file.' : 'Choose one it made with Use an existing file, or start a fresh one with Create a new file.';
+			}
 			if (message !== undefined) box.querySelector('[data-file-status]').textContent = message;
+		}
+		function openSaving() {
+			const open = document.getElementById('open-settings');
+			if (open) open.click();
+			setTimeout(() => { if (box) box.closest('section').scrollIntoView({ block: 'start' }); }, 50);
 		}
 		// Switching brings everything on this device along to the new place
 		function bringAlong() {

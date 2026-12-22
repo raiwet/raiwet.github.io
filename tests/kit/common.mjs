@@ -219,6 +219,27 @@ export function trackerTests(T) {
 			expect(await T.labels(page)).toContain('Filed zeta');
 		});
 
+		test('a file that\u2019s moved or deleted says so, and can be reconnected', async ({ page }) => {
+			await page.context().addInitScript(PICKERS);
+			await page.goto('./');
+			await saveTo(page, 'file:json', 'new');
+			await T.add(page, 'Before moving');
+			await expect.poll(() => fileText(page)).toContain('Before moving');
+			const saved = await fileBytes(page);
+			// The file goes away (moved, or deleted)
+			await page.evaluate(async name => (await navigator.storage.getDirectory()).removeEntry(name), saved.name);
+			await page.reload();
+			await expect(page.locator('#sync')).toContainText('Reconnect the .json in the Settings');
+			await page.click('#sync button.link');
+			await expect(page.locator('#settings .sync-alert')).toBeVisible();
+			await expect(page.locator('#settings .sync-alert')).toContainText('moved or deleted');
+			// Put back where it can be found, and chosen again
+			await putFile(page, saved);
+			await page.click('#settings [data-file=open]');
+			await expect(page.locator('#settings .sync-alert')).toBeHidden();
+			await expect(page.locator('#sync')).toContainText(/Saved to .*\.json/);
+		});
+
 		test('a file it didn\u2019t save is left alone', async ({ page }) => {
 			await page.context().addInitScript(PICKERS);
 			await page.goto('./');
