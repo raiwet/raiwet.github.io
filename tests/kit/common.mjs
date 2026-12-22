@@ -139,6 +139,27 @@ export function trackerTests(T) {
 			await expect.poll(() => T.labels(other), { timeout: 15000 }).toContain('Synced beta');
 		});
 
+		test('asks before using another tracker\u2019s Sheet', async ({ page }) => {
+			await sheet.reset();
+			const key = await sheet.key();
+			// Another tracker's data already in the Sheet
+			const tab = T.store === 'journal' ? 'Body weight' : 'Journal', owner = T.store === 'journal' ? 'Weight Tracker' : 'Journal';
+			await fetch(SHEET + '/', { method: 'POST', body: JSON.stringify({ key, ops: [{ action: 'save', table: tab, headers: ['ID', 'Note'], formats: ['@', '@'], rows: [['x1', 'theirs']] }], pull: [] }) });
+			await page.goto('./');
+			await page.click('#open-settings');
+			await page.fill('#url', 'https://script.google.com/macros/s/test/exec');
+			await page.fill('#key', key);
+			await page.click('#connect');
+			await expect(page.locator('dialog.sync-check')).toContainText(owner);
+			await page.click('dialog.sync-check [data-no] >> nth=1');
+			await expect(page.locator('#connect-status')).toContainText('Not connected');
+			await expect(page.locator('#sync')).toContainText(/this device only/i);
+			await page.click('#connect');
+			await page.click('dialog.sync-check [data-yes]');
+			await expect(page.locator('#sync')).toContainText(/Synced/i, { timeout: 15000 });
+			expect(JSON.stringify((await sheet.dump())[tab])).toContain('theirs');  // left as it was
+		});
+
 		if (T.backup !== 'own') test('a backup file restores on another device', async ({ page, device }) => {
 			await page.goto('./');
 			await T.add(page, 'Backed gamma');

@@ -19,6 +19,7 @@
 //     formats: { xlsx: { label: 'Excel', … } } // other kinds of file (the CPD Tracker's Excel)
 //   });
 //   SY.queue(op, later)  SY.run()  SY.connected()  SY.kind()  SY.problem  SY.syncing
+//   await SY.checkSheet(url, key)  before connecting: false if it's another tracker's Sheet and you said no
 //
 // A file on this computer needs Chrome or Edge on a computer (the File System Access API). Kept
 // in a Koofr, OneDrive or Google Drive folder, the file reaches your other computers too, and
@@ -76,6 +77,18 @@
 
 	const problemError = code => Object.assign(new Error(code), { code });
 
+	// Which tracker keeps which tab, so connecting to another tracker's Sheet by mistake is caught.
+	// A new tracker adds its tabs here. (CPD's "Settings" is left out: too general a name to go by.)
+	const TABS = {
+		'Activities': 'CPD Tracker', 'Claims': 'CPD Tracker', 'Plans': 'CPD Tracker', 'Requirements': 'CPD Tracker',
+		'Spending': 'Spending Tracker', 'Categories': 'Spending Tracker',
+		'Subscriptions': 'Subscription Tracker', 'Subscription charges': 'Subscription Tracker',
+		'Journal': 'Journal',
+		'Books': 'Reading Tracker', 'Reading settings': 'Reading Tracker',
+		'Body weight': 'Weight Tracker', 'Weight settings': 'Weight Tracker',
+		'Sets': 'Workout Tracker', 'Exercises': 'Workout Tracker', 'Workout settings': 'Workout Tracker',
+	};
+
 	window.ToolSync = function (o) {
 		const D = () => o.data();
 		const STORE_KEY = 'sync-store:' + o.tool;  // where this device saves: sheet, file:json, file:xlsx
@@ -121,6 +134,41 @@
 			const answer = await reach(c.url, { method: 'POST', body: JSON.stringify({ key: c.key, ops, pull }) }).then(r => r.json());  // plain text, which Google accepts from any site
 			if (!answer.ok) throw problemError(answer.error === 'key' ? 'key' : 'sheet: ' + answer.error);
 			return answer.tables || {};
+		}
+
+		// ── Before connecting to a Sheet: is it another tracker's? ──
+		// Reads this tracker's tabs and every other tracker's (a tab that isn't there comes back
+		// empty; nothing is changed). If the Sheet has another tracker's data and none of this one's,
+		// asks first. Tabs this tracker reads anyway (Spending and Subscriptions share) count as its own.
+		// Answers true to go ahead. If the Sheet can't be reached, it goes ahead and connecting says why.
+		async function checkSheet(url, key) {
+			const mine = new Set(o.pull()), theirs = Object.keys(TABS).filter(tab => !mine.has(tab) && TABS[tab] !== o.name);
+			let tables;
+			try {
+				const answer = await fetch(url, { method: 'POST', body: JSON.stringify({ key, ops: [], pull: [...mine, ...theirs] }) }).then(r => r.json());
+				if (!answer.ok) return true;
+				tables = answer.tables || {};
+			} catch (e) { return true; }
+			const has = tab => !!(tables[tab] && tables[tab].rows && tables[tab].rows.length);
+			if ([...mine].some(has)) return true;
+			const others = [...new Set(theirs.filter(has).map(tab => TABS[tab]))];
+			if (!others.length) return true;
+			const names = others.map((n, i) => (i && i === others.length - 1 ? 'and ' : '') + 'the ' + n).join(others.length > 2 ? ', ' : ' ');
+			return confirmUse(`This Sheet already has ${names}\u2019s data, and nothing from the ${o.name} yet. Use it for the ${o.name} too? It would add tabs of its own, and nothing already there would change.`);
+		}
+		function confirmUse(text) {
+			return new Promise(done => {
+				const d = document.createElement('dialog');
+				d.className = 'small-dialog sync-check';
+				d.innerHTML = '<div class="dialog-head"><h2>Use this Sheet?</h2><button type="button" data-no>Cancel</button></div><div class="dialog-body"><p></p><div class="row"><button type="button" class="main" data-yes>Use this Sheet</button><button type="button" data-no>Don\u2019t connect</button></div></div>';
+				d.querySelector('p').textContent = text;
+				let yes = false;
+				d.querySelector('[data-yes]').addEventListener('click', () => { yes = true; d.close(); });
+				d.querySelectorAll('[data-no]').forEach(b => b.addEventListener('click', () => d.close()));
+				d.addEventListener('close', () => { d.remove(); done(yes); });
+				(document.querySelector('main') || document.body).append(d);
+				d.showModal();
+			});
 		}
 
 		// ── A file on this computer ──
@@ -376,7 +424,7 @@
 		handle().then(show);  // the file chosen before, if any
 
 		return {
-			queue, run, show, text, connected, sheetOn, kind, Tables,
+			queue, run, show, text, connected, sheetOn, kind, Tables, checkSheet,
 			get problem() { return st.problem; }, set problem(v) { st.problem = v; },
 			get syncing() { return st.syncing; },
 			fileName: () => st.handle ? st.handle.name : '',
