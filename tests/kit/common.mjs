@@ -62,6 +62,41 @@ const copyKeys = page => page.evaluate(() => new Promise(ok => {
 	r.onerror = () => ok([]);
 }));
 
+
+// ── A file on this computer ──
+// Browsers under test can't show a file picker, so these stand in: files live in the page's
+// private storage (each test device has its own), and tests copy them between devices.
+export const PICKERS = `
+window.showSaveFilePicker = async o => (await navigator.storage.getDirectory()).getFileHandle(o.suggestedName, { create: true });
+window.showOpenFilePicker = async () => { const d = await navigator.storage.getDirectory(); for await (const [name, h] of d.entries()) if (!name.startsWith('.') && !name.endsWith('.crswap')) return [h]; throw new Error('no file'); };
+`;
+export const fileBytes = page => page.evaluate(async () => {
+	const d = await navigator.storage.getDirectory();
+	for (let tries = 0; ; tries++) {
+		try {
+			for await (const [name, h] of d.entries()) if (!name.startsWith('.') && !name.endsWith('.crswap')) { const b = new Uint8Array(await (await h.getFile()).arrayBuffer()); return { name, data: Array.from(b) }; }
+			return null;
+		} catch (e) {  // caught mid-save: try again in a moment
+			if (tries > 20) throw e;
+			await new Promise(ok => setTimeout(ok, 100));
+		}
+	}
+});
+export const putFile = (page, f) => page.evaluate(async f => {
+	const w = await (await (await navigator.storage.getDirectory()).getFileHandle(f.name, { create: true })).createWritable();
+	await w.write(new Uint8Array(f.data));
+	await w.close();
+}, f);
+export const fileText = async page => { const f = await fileBytes(page); return f ? Buffer.from(f.data).toString('utf8') : ''; };
+// Chooses where it saves in Settings ('sheet', 'file:json', …); new: make a file, or use the one there
+export async function saveTo(page, value, how) {
+	await page.click('#open-settings');
+	await page.click(`label:has(input[name=sync-store][value="${value}"])`);
+	if (how) await page.click(`#settings [data-file=${how}]`);
+	await page.waitForTimeout(300);
+	await page.click('#settings [data-close]');
+}
+
 // T: { name, store (main storage key), backup ('safety' | 'own'),
 //      add(page, label): add one record named label, labels(page): the labels of what's kept }
 export function trackerTests(T) {
@@ -130,8 +165,48 @@ export function trackerTests(T) {
 			await page.locator('#settings .safety-copies button').last().click();
 			await page.click('dialog[open] [data-yes]');
 			// Putting it back reloads the page; a read caught mid-reload just tries again
-			await expect.poll(() => T.labels(page).catch(() => ['Mistake epsilon']), { timeout: 10000 }).not.toContain('Mistake epsilon');
-			expect(await T.labels(page)).toContain('Kept delta');
+			const back = async () => { const l = await T.labels(page); return l.includes('Kept delta') && !l.includes('Mistake epsilon'); };
+			await expect.poll(() => back().catch(() => false), { timeout: 10000 }).toBe(true);
+		});
+
+		test('saves to a file on this computer, which another computer can share', async ({ page, device }) => {
+			await page.context().addInitScript(PICKERS);
+			await page.goto('./');
+			await T.add(page, 'Before file');  // already here: comes along to the new file
+			await saveTo(page, 'file:json', 'new');
+			await expect(page.locator('#sync')).toContainText(/Saved to .*\.json/);
+			await T.add(page, 'Filed zeta');
+			await expect.poll(() => fileText(page)).toContain('Filed zeta');
+			expect(await fileText(page)).toContain('Before file');
+			const doc = JSON.parse(await fileText(page));
+			expect(doc.app).toBe('raiwet-tools');
+
+			// The other computer: the same file (as a synced folder would bring it) and its own record
+			const other = await device();
+			await other.context().addInitScript(PICKERS);
+			await other.goto('./');
+			await putFile(other, await fileBytes(page));
+			await saveTo(other, 'file:json', 'open');
+			await expect.poll(() => T.labels(other)).toContain('Filed zeta');
+			await T.add(other, 'From eta');
+			await expect.poll(() => fileText(other)).toContain('From eta');
+
+			// Back on the first: opening it again brings in the other computer's record
+			await putFile(page, await fileBytes(other));
+			await page.reload();
+			await expect.poll(() => T.labels(page)).toContain('From eta');
+			expect(await T.labels(page)).toContain('Filed zeta');
+		});
+
+		test('a file it didn\u2019t save is left alone', async ({ page }) => {
+			await page.context().addInitScript(PICKERS);
+			await page.goto('./');
+			await putFile(page, { name: 'notes.json', data: Array.from(Buffer.from('{"hello": "there"}')) });
+			await page.click('#open-settings');
+			await page.click('label:has(input[name=sync-store][value="file:json"])');
+			await page.click('#settings [data-file=open]');
+			await expect(page.locator('#settings [data-file-status]')).toContainText('isn\u2019t a file this tracker saved');
+			expect(await fileText(page)).toBe('{"hello": "there"}');
 		});
 
 		test('works offline after the first visit', async ({ page, context }) => {
