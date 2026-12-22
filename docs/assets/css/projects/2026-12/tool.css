@@ -156,6 +156,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }  /* iPhones oth
 .tool .sync-store input:checked + span { background: var(--brand); color: var(--brand-ink); font-weight: 600; }
 .tool .sync-store input:focus-visible + span { outline-offset: -3px; }
 @media (max-width: 480px) { .tool .sync-store span { padding: 0 0.5rem; font-size: 0.9rem; } }
+.tool .sync-sheet > * + *, .tool .sync-file > * + * { margin-top: 1rem; }  /* the same spacing as the rest of a Settings section */
 .tool .sync-file .row { margin-top: 0.4rem; }
 .bar .sync-allow { flex: none; }
 

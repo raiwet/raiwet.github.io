@@ -25,6 +25,7 @@
 		.iso-date > input[type="date"]::-webkit-datetime-edit-day-field:focus { background: none; color: transparent; }
 		.iso-face { position: absolute; inset: 0 auto 0 0; display: flex; align-items: center; padding-left: calc(1.1rem + 2px); color: var(--text); font-variant-numeric: tabular-nums; pointer-events: none; }
 		.iso-face.empty { color: var(--text-muted); }
+		.iso-date > input.locked ~ .iso-face, .iso-date > input:disabled ~ .iso-face { color: var(--text-muted); }  /* a saved, locked date: the same colour as the boxes beside it */
 		/* Typing a date with the keyboard: show the box's own text, so you see what you type */
 		.iso-date.typing > input[type="date"], .iso-date.typing > input[type="date"]:focus,
 		.iso-date.typing > input[type="date"]::-webkit-datetime-edit,
