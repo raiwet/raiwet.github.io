@@ -89,11 +89,11 @@
 			} catch (e) { /* no room to put it back: carry on, and keep the copy as it is */ waiting.clear(); return; }
 		}
 		try { sessionStorage.removeItem('store:restored'); } catch (e) {}
-		if (!intact) {
-			// First time here (or nothing to restore): copy everything that's in localStorage now
-			for (let i = 0; i < local.length; i++) { const k = local.key(i); if (k !== MARK && !waiting.has(k)) waiting.set(k, local.getItem(k)); }
-			try { set.call(local, MARK, new Date().toISOString()); } catch (e) {}
-		}
+		// Bring the copy up to date with what's here now: the first time, or after a save the
+		// page closed too soon to copy (anything that differs, or that the copy doesn't have)
+		const had = new Map(keys.map((k, i) => [k, values[i] && values[i].text]));
+		for (let i = 0; i < local.length; i++) { const k = local.key(i); if (k !== MARK && !waiting.has(k) && had.get(k) !== local.getItem(k)) waiting.set(k, local.getItem(k)); }
+		if (!intact) { try { set.call(local, MARK, new Date().toISOString()); } catch (e) {} }
 		ready = true;
 		flush();
 	}).catch(() => {});  // no IndexedDB (a private window, say): the tools work as before

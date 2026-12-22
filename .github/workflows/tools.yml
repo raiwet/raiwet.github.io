@@ -1,0 +1,31 @@
+# When the files every tool shares change (docs/assets/tools) or the test kit does, re-run each
+# tracker's own tests against this version of the site, so a change here can't quietly break one.
+name: Tool tests
+on:
+  push:
+    paths: ['docs/assets/tools/**', 'tests/kit/**', '.github/workflows/tools.yml']
+  pull_request:
+    paths: ['docs/assets/tools/**', 'tests/kit/**']
+  workflow_dispatch:
+jobs:
+  cpd-tracker:
+    uses: raiwet/cpd-tracker/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
+  spending-tracker:
+    uses: raiwet/spending-tracker/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
+  subscription-tracker:
+    uses: raiwet/subscription-tracker/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
+  journal:
+    uses: raiwet/journal/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
+  reading-tracker:
+    uses: raiwet/reading-tracker/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
+  weight-tracker:
+    uses: raiwet/weight-tracker/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
+  workout-tracker:
+    uses: raiwet/workout-tracker/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }

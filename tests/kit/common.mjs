@@ -1,0 +1,147 @@
+// Tests every tracker shares. A tool's own test file describes the tool and calls
+// trackerTests({...}); this runs the same checks against it:
+//   opens with no errors, and is installable    saves, and keeps a second copy
+//   syncs to the Sheet and to a second device    a backup file restores elsewhere
+//   an earlier copy can be put back              works offline after the first visit
+//   its data carries a version number
+import { test as base, expect } from '@playwright/test';
+export { expect };
+
+const SHEET = `http://localhost:${process.env.FAKESHEET_PORT || 8171}`;
+export const sheet = {
+	key: async () => (await (await fetch(SHEET + '/setup')).text()).match(/Your key: (\S+)/)[1],
+	dump: async () => (await fetch(SHEET + '/dump')).json(),
+	reset: () => fetch(SHEET + '/reset'),
+};
+
+// Requests to Google Apps Script go to the stand-in Sheet instead
+async function toFakeSheet(context) {
+	await context.route('https://script.google.com/**', async route => {
+		const req = route.request();
+		const r = await fetch(SHEET + '/', { method: req.method(), body: req.method() === 'POST' ? req.postData() : undefined });
+		await route.fulfill({ status: 200, body: await r.text(), headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' } });
+	});
+}
+// Errors on the page fail the test
+function watch(page, problems) {
+	page.on('pageerror', e => problems.push(String(e)));
+	page.on('console', m => { if (m.type() === 'error' && /Content Security|Refused to|Uncaught/.test(m.text())) problems.push(m.text()); });
+}
+
+export const test = base.extend({
+	context: async ({ context }, use) => { await toFakeSheet(context); await use(context); },
+	problems: async ({}, use) => { const list = []; await use(list); expect(list, 'errors on the page').toEqual([]); },
+	page: async ({ page, problems }, use) => { watch(page, problems); await use(page); },
+	// Another device: its own browser storage, same Sheet
+	device: async ({ browser, problems }, use) => {
+		const made = [];
+		await use(async () => {
+			const c = await browser.newContext({ baseURL: test.info().project.use.baseURL, acceptDownloads: true });
+			await toFakeSheet(c);
+			const p = await c.newPage();
+			watch(p, problems);
+			made.push(c);
+			return p;
+		});
+		for (const c of made) await c.close();
+	},
+});
+
+export async function connect(page, key) {
+	await page.click('#open-settings');
+	await page.fill('#url', 'https://script.google.com/macros/s/test/exec');
+	await page.fill('#key', key);
+	await page.click('#connect');
+	await expect(page.locator('#sync')).toContainText(/Synced|Sync is on/i, { timeout: 15000 });
+	await page.click('#settings [data-close]');
+}
+export const stored = (page, key) => page.evaluate(k => JSON.parse(localStorage.getItem(k) || 'null'), key);
+const copyKeys = page => page.evaluate(() => new Promise(ok => {
+	const r = indexedDB.open('raiwet-tools', 1);
+	r.onsuccess = () => { const q = r.result.transaction('copies', 'readonly').objectStore('copies').getAllKeys(); q.onsuccess = () => ok(q.result); };
+	r.onerror = () => ok([]);
+}));
+
+// T: { name, store (main storage key), backup ('safety' | 'own'),
+//      add(page, label): add one record named label, labels(page): the labels of what's kept }
+export function trackerTests(T) {
+	test.describe(`${T.name}: shared checks`, () => {
+		test('opens with no errors, and is installable', async ({ page, request }) => {
+			await page.goto('./');
+			await expect(page).toHaveTitle(new RegExp(T.name));
+			await expect(page.locator('#open-settings')).toBeVisible();
+			const man = await (await request.get('manifest.webmanifest')).json();
+			expect(man.name).toBe(T.name);
+			expect(man.display).toBe('standalone');
+			for (const icon of man.icons) expect((await request.get(icon.src)).ok(), icon.src).toBeTruthy();
+		});
+
+		test('saves on this device, and keeps a second copy', async ({ page }) => {
+			await page.goto('./');
+			await T.add(page, 'Saved alpha');
+			expect(await T.labels(page)).toContain('Saved alpha');
+			await page.reload();
+			expect(await T.labels(page)).toContain('Saved alpha');
+			await expect.poll(() => copyKeys(page), { timeout: 5000 }).toContain(T.store);
+		});
+
+		test('its data carries a version number', async ({ page }) => {
+			await page.goto('./');
+			await T.add(page, 'Versioned');
+			expect((await stored(page, T.store)).v).toBeGreaterThanOrEqual(1);
+		});
+
+		test('syncs to the Sheet, and to a second device', async ({ page, device }) => {
+			await sheet.reset();
+			const key = await sheet.key();
+			await page.goto('./');
+			await connect(page, key);
+			await T.add(page, 'Synced beta');
+			await expect.poll(async () => JSON.stringify(await sheet.dump()), { timeout: 15000 }).toContain('Synced beta');
+			const other = await device();
+			await other.goto('./');
+			await connect(other, key);
+			await expect.poll(() => T.labels(other), { timeout: 15000 }).toContain('Synced beta');
+		});
+
+		if (T.backup !== 'own') test('a backup file restores on another device', async ({ page, device }) => {
+			await page.goto('./');
+			await T.add(page, 'Backed gamma');
+			await page.click('#open-settings');
+			const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#settings [data-safety] button:has-text("Download backup")')]);
+			const file = await dl.path();
+			const other = await device();
+			await other.goto('./');
+			await other.click('#open-settings');
+			await other.setInputFiles('#settings [data-safety] input[type=file]', file);
+			await other.click('dialog[open] [data-yes]');
+			await expect.poll(() => T.labels(other), { timeout: 10000 }).toContain('Backed gamma');
+		});
+
+		test('an earlier copy can be put back', async ({ page }) => {
+			await page.goto('./');
+			await T.add(page, 'Kept delta');
+			await page.reload();  // the day's copy is kept a few seconds after opening
+			await page.click('#open-settings');
+			await expect(page.locator('#settings .safety-copies button').first()).toBeVisible({ timeout: 8000 });
+			await page.click('#settings [data-close]');
+			await T.add(page, 'Mistake epsilon');
+			await page.click('#open-settings');
+			await page.locator('#settings .safety-copies button').last().click();
+			await page.click('dialog[open] [data-yes]');
+			// Putting it back reloads the page; a read caught mid-reload just tries again
+			await expect.poll(() => T.labels(page).catch(() => ['Mistake epsilon']), { timeout: 10000 }).not.toContain('Mistake epsilon');
+			expect(await T.labels(page)).toContain('Kept delta');
+		});
+
+		test('works offline after the first visit', async ({ page, context }) => {
+			await page.goto('./');
+			await expect.poll(() => page.evaluate(() => navigator.serviceWorker.ready.then(r => !!r.active)), { timeout: 10000 }).toBe(true);
+			await page.reload();
+			await context.setOffline(true);
+			await page.reload();
+			await expect(page.locator('#open-settings')).toBeVisible();
+			await context.setOffline(false);
+		});
+	});
+}
