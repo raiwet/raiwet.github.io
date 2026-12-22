@@ -162,3 +162,13 @@ html body { padding-bottom: 0; }  /* the site leaves room for its footer, which 
    itself floats at the bottom of the screen, so the slot takes no room, and Settings lines up with
    everything above it. */
 .foot > #toast-home { display: contents; }
+
+/* ── Tab bars that stay at the top while scrolling (pin.js) ──
+   The band reaches the edges of the page. Its padding is taken back by negative margins, so the
+   bar sits exactly where it would without the band. */
+.tool .pin { position: sticky; top: 0; z-index: 6; margin: -0.6rem -25px; padding: 0.6rem 25px; background: var(--bg); }
+.tool .pin.pin-2 { top: var(--pin-h, 0px); z-index: 5; }
+.tool .pin.stuck { box-shadow: 0 8px 14px -12px rgb(0 0 0 / 0.35); }
+.pin-2-stuck .tool .pin:not(.pin-2) { box-shadow: none; }  /* one shadow, under the lowest bar */
+@media (max-width: 959px) { .tool .pin.stuck .pin-hide { display: none; } }
+html { scroll-padding-top: calc(var(--pin-h, 0px) + 0.75rem); }  /* scrolling to something leaves it clear of the bar */
