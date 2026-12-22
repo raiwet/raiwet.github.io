@@ -160,6 +160,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }  /* iPhones oth
 .tool .sync-file .row { margin-top: 0.4rem; }
 .tool .sync-alert { line-height: 1.5; }  /* the file's gone missing: plain text, its first sentence in red */
 .tool .sync-alert button.link { font: inherit; }
+.tool .sync-alert:not([hidden]) + .sheet-state { margin-top: 1rem !important; }  /* room between the notice and the file's name */
 .tool .sync-alert > b { color: var(--danger, #b42318); }  /* the first sentence only, not the links */
 .bar .sync-allow { flex: none; }
 
