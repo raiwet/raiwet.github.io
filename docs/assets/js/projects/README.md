@@ -1,0 +1,49 @@
+# Shared files for the tools
+
+Each tool (raiwet.ca/cpd-tracker, raiwet.ca/journal, …) lives in its own repo and loads
+files shared by all of them from the main site, by dated release: scripts from
+`/assets/js/projects/<release>/`, styles from `/assets/css/projects/<release>/`.
+
+    <link rel="stylesheet" href="/assets/css/projects/2026-12/tool.css">
+    <script src="/assets/js/projects/2026-12/store.js"></script>
+
+The current release is **2026-12**.
+
+## Styles (`/assets/css/projects/2026-12/`)
+
+| File | What it is |
+| --- | --- |
+| `tool.css` | The base look: colours, boxes, buttons, tabs, the saving choice, the desktop width |
+| `scroll.css` | The scroll bars |
+| `popup.css` | The Guide pop-up, for the simple tools |
+
+## Scripts (`/assets/js/projects/2026-12/`)
+
+| File | What it is | Used by |
+| --- | --- | --- |
+| `look.js` | The site's look when a tool is opened from raiwet.ca, or the tool's own | Every tool |
+| `remember.js` | After a refresh: the same tab, view and place on the page | Every tool |
+| `guide.js` | The Guide: contents on the left, topics on the right | Every tool |
+| `install.js`, `sw-core.js` | Works offline, and can be installed as an app | Every tool |
+| `popup.js` | The Guide pop-up, for the simple tools | Simple tools |
+| `dates.js` | Dates as yyyy-mm-dd, with its own calendar on computers | Tools with dates |
+| `choices.js` | Pill buttons that un-pick on a second tap | Where wanted |
+| `store.js` | A second copy of what's saved on the device | Trackers |
+| `safety.js` | Backups, earlier copies, and warnings when something isn't saved | Trackers |
+| `sync.js` | Saving and syncing: a Google Sheet, or a file on this computer | Trackers |
+| `sheet-script.gs` | The Google Apps Script each tracker's Sheet runs | Trackers |
+
+## Releases
+
+A tool only uses the release it names, so a change here can only reach the tools on
+that release. A release is named for the year and month it was made, and lives in two
+folders with the same name: one under `js/projects/`, one under `css/projects/`.
+
+- **Small fixes** (something clearly broken or off) go into the current release, and
+  every tool on it picks them up.
+- **Anything that could change how a tool looks or works** goes in a new release, like
+  `2027-06/`: copy both folders, make the change, move one tool to it and check it,
+  then the rest whenever it suits. Each tool's README says which release it uses.
+- **Old releases** can be deleted (both folders) once no tool uses them.
+- **The tests** re-run every tracker whenever a shared file changes
+  (`.github/workflows/tools.yml`), so a change that breaks one shows up as a failed run.
