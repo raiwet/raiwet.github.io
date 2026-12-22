@@ -46,12 +46,16 @@
 			}
 			const t = tables[op.table] || (tables[op.table] = { headers: [], rows: [] });
 			for (const h of op.headers) if (!t.headers.includes(h)) t.headers.push(h);
+			const was = {};  // a row being replaced keeps what's in columns this save doesn't mention
 			if (op.action === 'replace') t.rows = [];
 			else if (op.action === 'save') {
 				const col = t.headers.indexOf(op.headers[0]), ids = new Set(op.rows.map(r => String(r[0] ?? '')));
-				t.rows = t.rows.filter(r => !ids.has(String(r[col] ?? '')));
+				t.rows = t.rows.filter(r => { const id = String(r[col] ?? ''); if (!ids.has(id)) return true; was[id] = r; return false; });
 			} else return;
-			for (const row of op.rows) t.rows.push(t.headers.map(h => { const i = op.headers.indexOf(h); return i < 0 || row[i] === null || row[i] === undefined ? '' : row[i]; }));
+			for (const row of op.rows) {
+				const old = was[String(row[0] ?? '')] || [];
+				t.rows.push(t.headers.map((h, c) => { const i = op.headers.indexOf(h); return i < 0 ? old[c] ?? '' : row[i] === null || row[i] === undefined ? '' : row[i]; }));
+			}
 		},
 		read(tables, name) {
 			const t = tables[name];
