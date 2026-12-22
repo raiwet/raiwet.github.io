@@ -23,7 +23,7 @@ The current release is **2026-12**.
 | --- | --- | --- |
 | `look.js` | The site's look when a tool is opened from raiwet.ca, or the tool's own | Every tool |
 | `remember.js` | After a refresh: the same tab, view and place on the page | Every tool |
-| `guide.js` | The Guide: contents on the left, topics on the right | Every tool |
+| `guide.js` | The Guide and Settings pop-ups: contents on the left, sections on the right | Every tool |
 | `copy.js` | A copy button at the right end of a box marked `data-copy`, shown on hover (always on touch screens) | Trackers |
 | `pin.js` | Tab bars and headings that stay at the top while scrolling (`class="pin"`; a second row `pin pin-2`; a heading that holds until its section passes `pin pin-3`; `pin-hide` hidden while pinned on phones) | Trackers |
 | `install.js`, `sw-core.js` | Works offline, and can be installed as an app | Every tool |
