@@ -387,7 +387,9 @@
 			alert.hidden = !(st.handle && (gone || other));
 			if (!alert.hidden) {
 				alert.querySelector('b').textContent = gone ? `${st.handle.name} has been moved or deleted.` : `${st.handle.name} isn\u2019t a file this tracker saved, so it was left alone.`;
-				alert.querySelector('span').textContent = gone ? 'Everything is still saved on this device. Find the file again with Use an existing file, or start a fresh one with Create a new file.' : 'Choose one it made with Use an existing file, or start a fresh one with Create a new file.';
+				// The button names are links that do what the buttons below do
+				const act = (words, existing) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'link'; b.append(Object.assign(document.createElement('b'), { textContent: words })); b.addEventListener('click', () => pick(existing)); return b; };
+				alert.querySelector('span').replaceChildren(gone ? 'Everything is still saved on this device. Find the file again with ' : 'Choose one it made with ', act('Use an existing file', true), ', or start a fresh one with ', act('Create a new file', false), '.');
 			}
 			if (message !== undefined) box.querySelector('[data-file-status]').textContent = message;
 		}

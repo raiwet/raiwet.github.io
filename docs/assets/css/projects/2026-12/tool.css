@@ -158,8 +158,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }  /* iPhones oth
 @media (max-width: 480px) { .tool .sync-store span { padding: 0 0.5rem; font-size: 0.9rem; } }
 .tool .sync-sheet > * + *, .tool .sync-file > * + * { margin-top: 1rem; }  /* the same spacing as the rest of a Settings section */
 .tool .sync-file .row { margin-top: 0.4rem; }
-.tool .sync-alert { padding: 0.75rem 1rem; border: 1.5px solid var(--danger, #b42318); border-radius: 12px; background: color-mix(in srgb, var(--danger, #b42318) 8%, var(--bg)); line-height: 1.45; }  /* the file's gone missing */
-.tool .sync-alert b { color: var(--danger, #b42318); }
+.tool .sync-alert { line-height: 1.5; }  /* the file's gone missing: plain text, its first sentence in red */
+.tool .sync-alert button.link { font: inherit; }
+.tool .sync-alert > b { color: var(--danger, #b42318); }  /* the first sentence only, not the links */
 .bar .sync-allow { flex: none; }
 
 /* The slot that holds messages ("Added", Undo) sits in the row with Settings and Guide. The message
