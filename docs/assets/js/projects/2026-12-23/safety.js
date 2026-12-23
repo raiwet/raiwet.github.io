@@ -190,6 +190,7 @@
 		p.textContent = text;
 		row.className = 'safety-actions';
 		for (const [label, fn] of actions) { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.addEventListener('click', fn); row.append(b); }
+		row.firstChild?.classList.add('main');
 		banner.replaceChildren(p, row);
 	}
 
@@ -200,7 +201,6 @@
 		.safety-banner p { flex: 1 1 18rem; margin: 0; font-size: 0.95rem; line-height: 1.45; }
 		.safety-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 		.tool .safety-actions button { min-height: 38px; padding: 0.2rem 1rem; }
-		.safety-actions button:first-child { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
 		.safety-h { font-size: 1rem; }
 		.safety-copies { margin: 0.4rem 0; padding: 0; list-style: none; }
 		.safety-copies li { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 0.3rem 0; border-bottom: 1px solid var(--pill-bg); font-size: 0.95rem; }

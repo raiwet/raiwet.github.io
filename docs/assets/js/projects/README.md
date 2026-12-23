@@ -64,6 +64,8 @@ folders with the same name: one under `js/projects/`, one under `css/projects/`.
   class are gone. Tick boxes, the − and + stepper and the "+ New" button are in `tool.css`;
   reading a CSV and dropping a file are in `tracker.js`. A saved page opened on a slow
   connection no longer breaks if its release has been deleted (`sw-core.js`).
+  Every tracker's messages look the same, with an Undo that's easy to read; the date picker
+  looks the same in pop-ups as on the page.
 - **2026-12c**: the JavaScript each tracker carried a copy of is in `tracker.js` and `popup.js`
   once. Fixes a fault in four trackers: connecting a new, empty Sheet emptied the device
   (`moveIn` in `sync.js`). Every Export now opens properly in Excel, accents and emoji included.
