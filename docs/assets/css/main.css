@@ -144,34 +144,34 @@ a, a:visited {
 /* ── Contact page ───────────────────────────── */
 
 /* Room for the footer, plus a gap above it (the footer sits 40px lower on phones) */
-.contact-page {
+.narrow-page-body {
 	padding-bottom: 205px;
 }
 
-.contact {
+.narrow-page {
 	max-width: 30rem;
 	margin: 0 auto;
 	padding: 0 25px;
 	text-align: left;
 }
 
-.contact h1 {
+.narrow-page h1 {
 	margin: 0 0 0.3rem;
 	font-size: 2.6rem;
 	line-height: 1.1;
 }
 
-.contact .lede {
+.narrow-page .lede {
 	margin: 0 0 2.5rem;
 	color: var(--text-muted);
 	font-size: 0.95rem;
 }
 
-.contact section {
+.narrow-page section {
 	margin: 0 0 2.4rem;
 }
 
-.contact h2 {
+.narrow-page h2 {
 	display: flex;
 	align-items: center;
 	gap: 0.6rem;
@@ -179,18 +179,18 @@ a, a:visited {
 	font-size: 1.15rem;
 }
 
-.contact h2 .fa {
+.narrow-page h2 .fa {
 	height: 1.05rem;
 	fill: var(--brand);
 }
 
-.contact p {
+.narrow-page p {
 	margin: 0 0 0.9rem;
 	font-size: 1.05rem;
 	line-height: 1.6;
 }
 
-.contact .contact-address {
+.narrow-page .contact-address {
 	font-size: 1.2rem;
 	font-weight: 600;
 	user-select: all;
@@ -243,39 +243,39 @@ a, a:visited {
 /* ── Current page ───────────────────────────── */
 
 /* Room for the footer, plus a gap above it (the footer sits 40px lower on phones) */
-.current-page {
+.wide-page-body {
 	padding-bottom: 205px;
 }
 
-.now {
+.wide-page {
 	max-width: 40rem;
 	margin: 0 auto;
 	padding: 0 25px;
 	text-align: left;
 }
 
-.now h1 {
+.wide-page h1 {
 	margin: 0 0 0.3rem;
 	font-size: 2.6rem;
 	line-height: 1.1;
 }
 
-.now .updated {
+.wide-page .updated {
 	margin: 0 0 2.5rem;
 	color: var(--text-muted);
 	font-size: 0.95rem;
 }
 
-.now .updated b {
+.wide-page .updated b {
 	color: var(--brand);
 	font-weight: 600;
 }
 
-.now section {
+.wide-page section {
 	margin: 0 0 2.2rem;
 }
 
-.now h2 {
+.wide-page h2 {
 	display: flex;
 	align-items: center;
 	gap: 0.6rem;
@@ -283,38 +283,38 @@ a, a:visited {
 	font-size: 1.15rem;
 }
 
-.now h2 .fa {
+.wide-page h2 .fa {
 	height: 1.05rem;
 	fill: var(--brand);
 }
 
-.now p, .now li {
+.wide-page p, .wide-page li {
 	margin: 0 0 0.5rem;
 	font-size: 1.05rem;
 	line-height: 1.6;
 }
 
-.now li b {
+.wide-page li b {
 	font-weight: 600;
 }
 
-.now ul {
+.wide-page ul {
 	margin: 0;
 	padding-left: 1.2rem;
 }
 
-.now li::marker {
+.wide-page li::marker {
 	color: var(--brand);
 }
 
-.now a {
+.wide-page a {
 	color: inherit;
 	text-decoration: underline;
 	text-decoration-color: var(--brand);
 	text-underline-offset: 0.2em;
 }
 
-.now .footnote {
+.wide-page .footnote {
 	margin-top: 3rem;
 	padding-top: 1.2rem;
 	border-top: 1px solid color-mix(in srgb, var(--brand) 35%, transparent);
@@ -382,7 +382,7 @@ a, a:visited {
 		width: 100%;
 	}
 
-	.current-page {
+	.wide-page-body {
 		padding-bottom: 165px;
 	}
 }

@@ -162,7 +162,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }  /* iPhones oth
 .tool .sync-alert button.link { font: inherit; }
 .tool .sync-alert:not([hidden]) + .sheet-state { margin-top: 1rem !important; }  /* room between the notice and the file's name */
 .tool .sync-alert > b { color: var(--danger, #b42318); }  /* the first sentence only, not the links */
-.bar .sync-allow { flex: none; }
+:is(.sync-bar, .bar) .sync-allow { flex: none; }
 
 /* The slot that holds messages ("Added", Undo) sits in the row with Settings and Guide. The message
    itself floats at the bottom of the screen, so the slot takes no room, and Settings lines up with

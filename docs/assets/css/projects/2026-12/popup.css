@@ -2,7 +2,7 @@
    The trackers carry their own copy of these rules; keep the two in step. */
 
 .foot { position: relative; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2.4rem; }
-.tool .foot button, :is(.pw, .cc) .foot button { display: inline-flex; flex: none; align-items: center; gap: 0.5rem; min-height: 40px; padding: 0.2rem 1.1rem 0.2rem 0.9rem; }
+.tool .foot button, :is(.password-generator, .coordinate-converter, .pw, .cc) .foot button { display: inline-flex; flex: none; align-items: center; gap: 0.5rem; min-height: 40px; padding: 0.2rem 1.1rem 0.2rem 0.9rem; }
 .foot svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 dialog { box-sizing: border-box; width: min(36rem, calc(100% - 1.5rem)); max-height: min(calc(100% - 1.5rem), calc(var(--vh, 100dvh) - 1.5rem)); padding: 0; border: 0; border-radius: 20px; background: var(--bg); color: var(--text); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35); }
@@ -12,7 +12,7 @@ html:has(dialog[open]) { overflow: hidden; }
 dialog[open] { display: flex; flex-direction: column; overflow: hidden; overflow: clip; }  /* clip: Safari can't scroll it either, so Done stays put */
 .dialog-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 1.2rem; background: var(--bg); border-bottom: 2px solid var(--pill-bg); }
 .dialog-head h2 { margin: 0 !important; font-size: 1.15rem; }
-.tool .dialog-head button, :is(.pw, .cc) .dialog-head button { flex: none; min-height: 38px; }
+.tool .dialog-head button, :is(.password-generator, .coordinate-converter, .pw, .cc) .dialog-head button { flex: none; min-height: 38px; }
 .dialog-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1.2rem 1.2rem 1.6rem; }
 .dialog-body > * + *, .part > * + * { margin-top: 1rem; }
 .dialog-body h3 { margin: 1.6rem 0 0.4rem; font-size: 1.05rem; }

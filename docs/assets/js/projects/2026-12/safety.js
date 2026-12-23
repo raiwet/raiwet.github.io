@@ -183,7 +183,7 @@
 			banner = document.createElement('div');
 			banner.className = 'safety-banner';
 			banner.setAttribute('role', 'status');
-			const bar = main.querySelector('.bar');
+			const bar = main.querySelector('.sync-bar, .bar');
 			if (bar) bar.after(banner); else main.prepend(banner);
 		}
 		const p = document.createElement('p'), row = document.createElement('div');
