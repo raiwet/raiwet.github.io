@@ -5,6 +5,7 @@
 //   an earlier copy can be put back              works offline after the first visit
 //   its data carries a version number         moving to another Sheet loses nothing
 import fs from 'node:fs/promises';
+import { workarounds } from './styles.mjs';
 import { test as base, expect } from '@playwright/test';
 export { expect };
 
@@ -111,6 +112,11 @@ function toolChecks({ name, button = '#open-guide' }) {
 		expect(manifest.display).toBe('standalone');
 		for (const icon of manifest.icons) expect((await request.get(new URL(icon.src, address).href)).ok(), icon.src).toBeTruthy();
 		for (const icon of await page.locator('link[rel*=icon]').evaluateAll(all => all.map(e => e.href))) expect((await request.get(icon)).ok(), icon).toBeTruthy();
+	});
+
+	test('its styles have no unexplained workarounds', async () => {
+		const [, release] = (await fs.readFile('docs/index.html', 'utf8')).match(/\/assets\/css\/projects\/([^/]+)\//);
+		expect(['docs', `.site/docs/assets/css/projects/${release}`, `.site/docs/assets/js/projects/${release}`].flatMap(workarounds), 'use the layers in tool.css, or say why in a comment').toEqual([]);
 	});
 
 	test('the Guide opens and closes', async ({ page }) => {

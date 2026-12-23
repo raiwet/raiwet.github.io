@@ -87,6 +87,7 @@ export const screens = {
 
 // Every tool ends with these: its pop-ups, then everything that's usually hidden, all at once
 export const closing = [
+	['the calendar for a date', maybeClick('.iso-date.has-cal .iso-cal-btn')],
 	['settings', all(close, print(false), maybeClick('#open-settings'), wait(100))],
 	['connected look', all(close, inPage(() => document.querySelectorAll('.sheet-state').forEach(e => e.classList.add('on'))))],
 	['things to fix', inPage(() => {

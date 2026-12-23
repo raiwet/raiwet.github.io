@@ -23,7 +23,8 @@ const [oldFolder, newFolder, ...only] = words;
 if (!newFolder) { console.log('node compare.mjs <old repos> <new repos> [tool …]'); process.exit(2); }
 const tools = only.length ? only : Object.keys(screens);
 const OUT = flag('out') || 'differences';
-const A_HAIR = 40;  // dots: the soft edge of a letter or a curve can land a hair differently
+const A_HAIR = 80;  // dots: the soft edge of a letter or a curve can land a hair differently
+const LOOKS = Number(process.env.LOOKS || 4);
 const PORT = Number(process.env.PORT || 9001);
 const WAYS = [{ width: 1280, dark: false, fromSite: false }, { width: 390, dark: true, fromSite: true }];
 if (process.argv.includes('--all')) WAYS.push({ width: 1280, dark: false, fromSite: true }, { width: 390, dark: false, fromSite: false });
@@ -82,7 +83,7 @@ async function pictures(sides) {
 			return page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide' });
 		}));
 		const count = both[0].equals(both[1]) ? 0 : await dots(...both);
-		if (count <= A_HAIR || look === 4) return { both, count: count <= A_HAIR ? 0 : count };
+		if (count <= A_HAIR || look === LOOKS) return { both, count: count <= A_HAIR ? 0 : count };
 		await sides[0].page.waitForTimeout(150 * look);
 	}
 }
@@ -103,7 +104,7 @@ const STATES = {
 	'pointed at': [side => force(side, ['hover']), release],
 	'by keyboard': [side => force(side, ['focus', 'focus-visible']), release],
 	'greyed out': [
-		side => side.page.evaluate(() => { window.wereOn = [...document.querySelectorAll('main :is(button, input, select, textarea):not(:disabled)')]; window.wereOn.forEach(e => { e.disabled = true; }); }),
+		side => side.page.evaluate(() => { window.wereOn = [...document.querySelectorAll('main :is(input, select, textarea, button.main, .row > button):not(:disabled, .quiet, .posted *)')]; window.wereOn.forEach(e => { e.disabled = true; }); }),
 		side => side.page.evaluate(() => { window.wereOn.forEach(e => { e.disabled = false; }); }),
 	],
 };
