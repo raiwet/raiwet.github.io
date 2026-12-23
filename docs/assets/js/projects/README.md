@@ -18,9 +18,6 @@ The current release is **2026-12c**.
 | `scroll.css` | The scroll bars |
 
 A tool loads all three, then its own `style.css`, which holds only what's different there.
-The Password Generator and Coordinate Converter have their own base look, so they leave out
-`tool.css`. A tracker's page is `<main class="tool tracker">`.
-
 ## Scripts (`/assets/js/projects/2026-12c/`)
 
 | File | What it is | Used by |
