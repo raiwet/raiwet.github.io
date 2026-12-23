@@ -201,6 +201,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }  /* iPhones oth
 .tool .pin.stuck { box-shadow: 0 8px 14px -12px rgb(0 0 0 / 0.35); clip-path: inset(0 0 -24px 0); }  /* the shadow along the bottom only, not the sides */
 .tool .pin.stuck.under { box-shadow: none; }  /* one shadow, under the lowest row */
 html { scroll-padding-top: calc(var(--pin-h2, 0px) + 0.75rem); }  /* scrolling to something leaves it clear of the bars */
+html:has(.pin) { overscroll-behavior-y: none; }  /* no bounce past the ends: on an iPhone it drags the pinned bars off the top */
 
 /* ═════════════════════════════════════════════
    The trackers, and parts that more than one tool uses. A tool's own style.css comes after
