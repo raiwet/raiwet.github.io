@@ -102,27 +102,27 @@
 	// ── Our calendar, on a computer ─────────────
 	const fine = matchMedia('(hover: hover) and (pointer: fine)');
 	const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-	const DOW = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+	const WEEKDAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 	const pad = n => String(n).padStart(2, '0');
 	const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 	const parse = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '') ? new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) : null;
 	const todayIso = () => iso(new Date());
 	const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-	let cal = null, owner = null, shown = null, focusDay = null, mode = 'days';
+	let calendar = null, owner = null, shown = null, focusDay = null, mode = 'days';
 
 	function addCalendar(input, wrap) {
 		wrap.classList.add('has-cal');
-		const btn = document.createElement('button');
-		btn.type = 'button';
-		btn.className = 'iso-cal-btn';
-		btn.setAttribute('aria-label', 'Choose a date');
-		btn.setAttribute('aria-haspopup', 'dialog');
-		btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
-		btn.addEventListener('click', e => { e.preventDefault(); owner === input && cal && !cal.hidden ? close() : open(input); });
-		wrap.append(btn);
+		const button = document.createElement('button');
+		button.type = 'button';
+		button.className = 'iso-cal-btn';
+		button.setAttribute('aria-label', 'Choose a date');
+		button.setAttribute('aria-haspopup', 'dialog');
+		button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+		button.addEventListener('click', e => { e.preventDefault(); owner === input && calendar && !calendar.hidden ? close() : open(input); });
+		wrap.append(button);
 		input.addEventListener('keydown', e => {
 			if ((e.altKey && e.key === 'ArrowDown') || e.key === 'F4') { e.preventDefault(); open(input); }
-			if (e.key === 'Escape' && owner === input && cal && !cal.hidden) { e.preventDefault(); e.stopPropagation(); close(); }
+			if (e.key === 'Escape' && owner === input && calendar && !calendar.hidden) { e.preventDefault(); e.stopPropagation(); close(); }
 		});
 		// A locked box (read-only) has no calendar button
 		const lock = () => wrap.classList.toggle('locked-cal', input.readOnly || input.disabled);
@@ -131,21 +131,21 @@
 	}
 
 	function build() {
-		cal = document.createElement('div');
-		cal.className = 'iso-cal';
-		cal.setAttribute('role', 'dialog');
-		cal.setAttribute('aria-label', 'Choose a date');
-		cal.hidden = true;
-		cal.addEventListener('keydown', key);
-		cal.addEventListener('mousedown', e => e.preventDefault());  // keep focus where it is while clicking around
-		document.addEventListener('mousedown', e => { if (cal && !cal.hidden && !cal.contains(e.target) && !(owner && owner.parentNode.contains(e.target))) close(); }, true);
-		addEventListener('resize', () => { if (cal && !cal.hidden) place(); });
-		document.addEventListener('scroll', e => { if (cal && !cal.hidden && !cal.contains(e.target)) place(); }, true);
+		calendar = document.createElement('div');
+		calendar.className = 'iso-cal';
+		calendar.setAttribute('role', 'dialog');
+		calendar.setAttribute('aria-label', 'Choose a date');
+		calendar.hidden = true;
+		calendar.addEventListener('keydown', key);
+		calendar.addEventListener('mousedown', e => e.preventDefault());  // keep focus where it is while clicking around
+		document.addEventListener('mousedown', e => { if (calendar && !calendar.hidden && !calendar.contains(e.target) && !(owner && owner.parentNode.contains(e.target))) close(); }, true);
+		addEventListener('resize', () => { if (calendar && !calendar.hidden) place(); });
+		document.addEventListener('scroll', e => { if (calendar && !calendar.hidden && !calendar.contains(e.target)) place(); }, true);
 	}
 
 	function open(input) {
 		if (input.readOnly || input.disabled) return;
-		if (!cal) build();
+		if (!calendar) build();
 		owner = input;
 		const v = parse(input.value) || parse(todayIso());
 		shown = new Date(v.getFullYear(), v.getMonth(), 1);
@@ -153,40 +153,40 @@
 		mode = 'days';
 		// Inside a pop-up, it has to live in that pop-up to show above it
 		const host = input.closest('dialog[open]') || document.body;
-		if (cal.parentNode !== host) host.append(cal);
-		cal.hidden = false;
+		if (calendar.parentNode !== host) host.append(calendar);
+		calendar.hidden = false;
 		draw();
 		place();
-		const f = cal.querySelector('.iso-cal-day[tabindex="0"]');
+		const f = calendar.querySelector('.iso-cal-day[tabindex="0"]');
 		if (f) f.focus();
 	}
 	function close(refocus) {
-		if (!cal || cal.hidden) return;
-		cal.hidden = true;
+		if (!calendar || calendar.hidden) return;
+		calendar.hidden = true;
 		if (refocus !== false && owner) owner.focus();
 	}
 	function place() {
-		const r = owner.getBoundingClientRect(), w = cal.offsetWidth, h = cal.offsetHeight;
+		const r = owner.getBoundingClientRect(), w = calendar.offsetWidth, h = calendar.offsetHeight;
 		let left = Math.min(Math.max(8, r.left), innerWidth - w - 8);
 		let top = r.bottom + 6;
 		if (top + h > innerHeight - 8 && r.top - h - 6 > 8) top = r.top - h - 6;  // no room below: above it
-		cal.style.left = left + 'px';
-		cal.style.top = Math.max(8, top) + 'px';
+		calendar.style.left = left + 'px';
+		calendar.style.top = Math.max(8, top) + 'px';
 	}
 	const inRange = s => (!owner.min || s >= owner.min) && (!owner.max || s <= owner.max);
 
 	function draw() {
-		const y = shown.getFullYear(), m = shown.getMonth(), chosen = owner.value, now = todayIso();
+		const year = shown.getFullYear(), month = shown.getMonth(), chosen = owner.value, todayText = todayIso();
 		const head = document.createElement('div');
 		head.className = 'iso-cal-head';
-		const nav = (dir, label) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'iso-cal-nav'; b.setAttribute('aria-label', label); b.innerHTML = svg(dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'); b.addEventListener('click', () => step(dir)); return b; };
+		const buttons = (dir, label) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'iso-cal-nav'; b.setAttribute('aria-label', label); b.innerHTML = svg(dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'); b.addEventListener('click', () => step(dir)); return b; };
 		const title = document.createElement('button');
 		title.type = 'button';
 		title.className = 'iso-cal-title';
-		title.textContent = mode === 'days' ? `${MONTHS[m]} ${y}` : String(y);
-		title.setAttribute('aria-label', mode === 'days' ? `${MONTHS[m]} ${y}: pick a month` : `${y}: back to the days`);
-		title.addEventListener('click', () => { mode = mode === 'days' ? 'months' : 'days'; draw(); (cal.querySelector('.chosen, .today, [tabindex="0"]') || title).focus(); });
-		head.append(nav(-1, mode === 'days' ? 'Previous month' : 'Previous year'), title, nav(1, mode === 'days' ? 'Next month' : 'Next year'));
+		title.textContent = mode === 'days' ? `${MONTHS[month]} ${year}` : String(year);
+		title.setAttribute('aria-label', mode === 'days' ? `${MONTHS[month]} ${year}: pick a month` : `${year}: back to the days`);
+		title.addEventListener('click', () => { mode = mode === 'days' ? 'months' : 'days'; draw(); (calendar.querySelector('.chosen, .today, [tabindex="0"]') || title).focus(); });
+		head.append(buttons(-1, mode === 'days' ? 'Previous month' : 'Previous year'), title, buttons(1, mode === 'days' ? 'Next month' : 'Next year'));
 		const grid = document.createElement('div');
 		if (mode === 'months') {
 			grid.className = 'iso-cal-grid months';
@@ -194,29 +194,29 @@
 				const b = document.createElement('button');
 				b.type = 'button';
 				b.textContent = name.slice(0, 3);
-				b.setAttribute('aria-label', `${name} ${y}`);
-				const key = `${y}-${pad(i + 1)}`;
+				b.setAttribute('aria-label', `${name} ${year}`);
+				const key = `${year}-${pad(i + 1)}`;
 				if (chosen && chosen.slice(0, 7) === key) b.classList.add('chosen');
-				if (now.slice(0, 7) === key) b.classList.add('today');
-				b.addEventListener('click', () => { shown = new Date(y, i, 1); const d = parse(focusDay); focusDay = iso(new Date(y, i, Math.min(d ? d.getDate() : 1, new Date(y, i + 1, 0).getDate()))); mode = 'days'; draw(); const f = cal.querySelector('.iso-cal-day[tabindex="0"]'); if (f) f.focus(); });
+				if (todayText.slice(0, 7) === key) b.classList.add('today');
+				b.addEventListener('click', () => { shown = new Date(year, i, 1); const d = parse(focusDay); focusDay = iso(new Date(year, i, Math.min(d ? d.getDate() : 1, new Date(year, i + 1, 0).getDate()))); mode = 'days'; draw(); const f = calendar.querySelector('.iso-cal-day[tabindex="0"]'); if (f) f.focus(); });
 				grid.append(b);
 			});
 		} else {
 			grid.className = 'iso-cal-grid';
 			grid.setAttribute('role', 'grid');
-			DOW.forEach(d => { const s = document.createElement('span'); s.className = 'iso-cal-dow'; s.textContent = d; s.setAttribute('aria-hidden', 'true'); grid.append(s); });
-			const first = new Date(y, m, 1), start = new Date(y, m, 1 - first.getDay());
-			if (!parse(focusDay) || focusDay.slice(0, 7) !== `${y}-${pad(m + 1)}`) focusDay = iso(first);
+			WEEKDAYS.forEach(d => { const s = document.createElement('span'); s.className = 'iso-cal-dow'; s.textContent = d; s.setAttribute('aria-hidden', 'true'); grid.append(s); });
+			const first = new Date(year, month, 1), start = new Date(year, month, 1 - first.getDay());
+			if (!parse(focusDay) || focusDay.slice(0, 7) !== `${year}-${pad(month + 1)}`) focusDay = iso(first);
 			for (let i = 0; i < 42; i++) {
 				const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i), s = iso(d);
-				if (i === 35 && d.getMonth() !== m) break;  // five weeks is enough this month
+				if (i === 35 && d.getMonth() !== month) break;  // five weeks is enough this month
 				const b = document.createElement('button');
 				b.type = 'button';
-				b.className = 'iso-cal-day' + (d.getMonth() !== m ? ' other' : '') + (s === now ? ' today' : '') + (s === chosen ? ' chosen' : '');
+				b.className = 'iso-cal-day' + (d.getMonth() !== month ? ' other' : '') + (s === todayText ? ' today' : '') + (s === chosen ? ' chosen' : '');
 				b.textContent = d.getDate();
 				b.dataset.date = s;
 				b.tabIndex = s === focusDay ? 0 : -1;
-				b.setAttribute('aria-label', `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}${s === now ? ', today' : ''}`);
+				b.setAttribute('aria-label', `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}${s === todayText ? ', today' : ''}`);
 				if (s === chosen) b.setAttribute('aria-pressed', 'true');
 				b.disabled = !inRange(s);
 				b.addEventListener('click', () => pick(s));
@@ -228,8 +228,8 @@
 		const today = document.createElement('button');
 		today.type = 'button';
 		today.textContent = 'Today';
-		today.disabled = !inRange(now);
-		today.addEventListener('click', () => pick(now));
+		today.disabled = !inRange(todayText);
+		today.addEventListener('click', () => pick(todayText));
 		foot.append(today);
 		if (!owner.required) {
 			const clear = document.createElement('button');
@@ -239,14 +239,14 @@
 			clear.addEventListener('click', () => pick(''));
 			foot.append(clear);
 		}
-		cal.replaceChildren(head, grid, foot);
+		calendar.replaceChildren(head, grid, foot);
 	}
 	function step(dir) {
 		shown = mode === 'days' ? new Date(shown.getFullYear(), shown.getMonth() + dir, 1) : new Date(shown.getFullYear() + dir, shown.getMonth(), 1);
 		if (mode === 'days') { const d = parse(focusDay); focusDay = iso(new Date(shown.getFullYear(), shown.getMonth(), Math.min(d ? d.getDate() : 1, new Date(shown.getFullYear(), shown.getMonth() + 1, 0).getDate()))); }
-		const had = cal.contains(document.activeElement) && document.activeElement.className;
+		const had = calendar.contains(document.activeElement) && document.activeElement.className;
 		draw();
-		const again = had && cal.querySelector('.' + had.split(' ')[0]);
+		const again = had && calendar.querySelector('.' + had.split(' ')[0]);
 		if (again) again.focus();
 	}
 	function pick(s) {
@@ -272,8 +272,8 @@
 		e.preventDefault();
 		focusDay = iso(next);
 		if (next.getMonth() !== shown.getMonth() || next.getFullYear() !== shown.getFullYear()) { shown = new Date(next.getFullYear(), next.getMonth(), 1); draw(); }
-		else cal.querySelectorAll('.iso-cal-day').forEach(b => { b.tabIndex = b.dataset.date === focusDay ? 0 : -1; });
-		const f = cal.querySelector(`.iso-cal-day[data-date="${focusDay}"]`);
+		else calendar.querySelectorAll('.iso-cal-day').forEach(b => { b.tabIndex = b.dataset.date === focusDay ? 0 : -1; });
+		const f = calendar.querySelector(`.iso-cal-day[data-date="${focusDay}"]`);
 		if (f) f.focus();
 	}
 

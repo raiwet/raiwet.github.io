@@ -7,18 +7,18 @@
 // (once the tool's own code has run), so the first tab never flashes up first.
 //   <script src="/assets/js/projects/2026-12b/remember.js" data-remember="view hist"></script>
 (function () {
-	const me = document.currentScript;
-	const names = ((me && me.dataset.remember) || 'view').split(/\s+/).filter(Boolean);
-	const key = 'where:' + location.pathname;
+	const thisScript = document.currentScript;
+	const tabNames = ((thisScript && thisScript.dataset.remember) || 'view').split(/\s+/).filter(Boolean);
+	const storageKey = 'where:' + location.pathname;
 	let saved = {};
-	try { saved = JSON.parse(sessionStorage.getItem(key)) || {}; } catch (e) {}
-	const save = () => { try { sessionStorage.setItem(key, JSON.stringify(saved)); } catch (e) {} };
+	try { saved = JSON.parse(sessionStorage.getItem(storageKey)) || {}; } catch (e) {}
+	const save = () => { try { sessionStorage.setItem(storageKey, JSON.stringify(saved)); } catch (e) {} };
 
 	// The tool puts the page back itself, after its tab is switched back
 	if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
 	// Not when the address asks for something (a Shortcut adding a purchase, say): that decides where it opens
-	const restoring = !location.search && names.some(n => saved[n] !== undefined);
+	const restoring = !location.search && tabNames.some(n => saved[n] !== undefined);
 	const root = document.documentElement;
 	if (restoring && document.readyState === 'loading') {
 		const hide = document.createElement('style');
@@ -31,7 +31,7 @@
 
 	function start() {
 	// Switch each remembered tab back, the same way tapping it would
-	if (restoring) for (const name of names) {
+	if (restoring) for (const name of tabNames) {
 		const value = saved[name];
 		if (value === undefined) continue;
 		const r = [...document.querySelectorAll(`input[type="radio"][name="${name}"]`)].find(x => x.value === value);
@@ -46,10 +46,10 @@
 	// Remember a tab when it's switched, by tapping or by the tool itself
 	document.addEventListener('change', e => {
 		const t = e.target;
-		if (t.type === 'radio' && t.checked && names.includes(t.name)) { saved[t.name] = t.value; save(); }
+		if (t.type === 'radio' && t.checked && tabNames.includes(t.name)) { saved[t.name] = t.value; save(); }
 	}, true);
 	const remember = () => {
-		for (const name of names) { const r = document.querySelector(`input[type="radio"][name="${name}"]:checked`); if (r) saved[name] = r.value; }
+		for (const name of tabNames) { const r = document.querySelector(`input[type="radio"][name="${name}"]:checked`); if (r) saved[name] = r.value; }
 		saved.y = Math.round(scrollY);
 		save();
 	};

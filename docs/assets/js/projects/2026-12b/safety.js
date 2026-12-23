@@ -14,24 +14,24 @@
 // (data-safety="copies" shows only the earlier copies, for a tool with its own backup).
 //   <script src="/assets/js/projects/2026-12b/safety.js" data-keys="journal journal-sheet" data-name="Journal" defer></script>
 (function () {
-	const me = document.currentScript;
-	const KEYS = ((me && me.dataset.keys) || '').split(/\s+/).filter(Boolean);
-	const NAME = (me && me.dataset.name) || document.title;
-	const TOOL = KEYS[0];
+	const thisScript = document.currentScript;
+	const STORAGE_KEYS = ((thisScript && thisScript.dataset.keys) || '').split(/\s+/).filter(Boolean);
+	const NAME = (thisScript && thisScript.dataset.name) || document.title;
+	const TOOL = STORAGE_KEYS[0];
 	if (!TOOL) return;
-	const KEEP = 10, DAY = 864e5;
+	const COPIES_KEPT = 10, DAY = 864e5;
 	const local = window.localStorage;
-	const own = k => 'safety:' + TOOL + ':' + k;
-	const get = k => { try { return local.getItem(own(k)); } catch (e) { return null; } };
-	const put = (k, v) => { try { if (v === null) local.removeItem(own(k)); else local.setItem(own(k), v); } catch (e) {} };
+	const ownKey = k => 'safety:' + TOOL + ':' + k;
+	const get = k => { try { return local.getItem(ownKey(k)); } catch (e) { return null; } };
+	const put = (k, v) => { try { if (v === null) local.removeItem(ownKey(k)); else local.setItem(ownKey(k), v); } catch (e) {} };
 	const today = () => new Date().toLocaleDateString('en-CA');
 	const when = iso => { const d = new Date(iso); return `${d.toLocaleDateString('en-CA')} ${d.toLocaleTimeString('en-CA', { hour: 'numeric', minute: '2-digit' })}`; };
 
 	// Everything the tool keeps, as text, key by key
-	const take = () => { const out = {}; for (const k of KEYS) { const v = local.getItem(k); if (v !== null) out[k] = v; } return out; };
+	const take = () => { const out = {}; for (const k of STORAGE_KEYS) { const v = local.getItem(k); if (v !== null) out[k] = v; } return out; };
 	const size = data => Object.values(data).reduce((n, v) => n + v.length, 0);
 	function putBack(data) {
-		for (const k of KEYS) { if (k in data) local.setItem(k, data[k]); else local.removeItem(k); }
+		for (const k of STORAGE_KEYS) { if (k in data) local.setItem(k, data[k]); else local.removeItem(k); }
 		location.reload();
 	}
 
@@ -43,99 +43,99 @@
 		r.onsuccess = () => ok(r.result);
 		r.onerror = () => no(r.error);
 	}));
-	const tx = (mode, work) => db().then(d => new Promise((ok, no) => {
+	const transaction = (mode, work) => db().then(d => new Promise((ok, no) => {
 		const t = d.transaction('copies', mode), s = t.objectStore('copies'), out = work(s);
 		t.oncomplete = () => ok(out && out.result);
 		t.onerror = () => no(t.error);
 	}));
-	const copies = () => tx('readonly', s => s.index('tool').getAll(TOOL)).then(list => (list || []).sort((a, b) => b.saved.localeCompare(a.saved)));
+	const copies = () => transaction('readonly', s => s.index('tool').getAll(TOOL)).then(list => (list || []).sort((a, b) => b.saved.localeCompare(a.saved)));
 	function keepCopy(why) {
 		const data = take();
 		if (!size(data)) return Promise.resolve();
 		const saved = new Date().toISOString();
-		return tx('readwrite', s => s.put({ id: TOOL + '@' + saved, tool: TOOL, saved, why, data }))
-			.then(copies).then(list => tx('readwrite', s => list.slice(KEEP).forEach(c => s.delete(c.id))));
+		return transaction('readwrite', s => s.put({ id: TOOL + '@' + saved, tool: TOOL, saved, why, data }))
+			.then(copies).then(list => transaction('readwrite', s => list.slice(COPIES_KEPT).forEach(c => s.delete(c.id))));
 	}
 	// Once a day, a little after the tool has loaded
 	setTimeout(() => copies().then(list => { if (!list.length || Date.now() - new Date(list[0].saved) > DAY * 0.9) return keepCopy('Daily copy'); }).then(drawCopies).catch(() => {}), 3000);
 
 	// ── A pop-up to confirm, in the tools' own style ──
-	function ask(title, text, yes, then) {
-		const d = document.createElement('dialog');
-		d.className = 'small-dialog';
-		d.innerHTML = '<div class="dialog-head"><h2></h2><button type="button" data-no>Cancel</button></div><div class="dialog-body"><p></p><div class="row"><button type="button" class="main" data-yes></button><button type="button" data-no>Keep what\u2019s here</button></div></div>';
-		d.querySelector('h2').textContent = title;
-		d.querySelector('p').textContent = text;
-		d.querySelector('[data-yes]').textContent = yes;
-		d.querySelectorAll('[data-no]').forEach(b => b.addEventListener('click', () => d.close()));
-		d.querySelector('[data-yes]').addEventListener('click', () => { d.close(); then(); });
-		d.addEventListener('close', () => d.remove());
-		(document.querySelector('main') || document.body).append(d);
-		d.showModal();
+	function ask(title, text, confirmLabel, onConfirm) {
+		const dialog = document.createElement('dialog');
+		dialog.className = 'small-dialog';
+		dialog.innerHTML = '<div class="dialog-head"><h2></h2><button type="button" data-no>Cancel</button></div><div class="dialog-body"><p></p><div class="row"><button type="button" class="main" data-yes></button><button type="button" data-no>Keep what\u2019s here</button></div></div>';
+		dialog.querySelector('h2').textContent = title;
+		dialog.querySelector('p').textContent = text;
+		dialog.querySelector('[data-yes]').textContent = confirmLabel;
+		dialog.querySelectorAll('[data-no]').forEach(b => b.addEventListener('click', () => dialog.close()));
+		dialog.querySelector('[data-yes]').addEventListener('click', () => { dialog.close(); onConfirm(); });
+		dialog.addEventListener('close', () => dialog.remove());
+		(document.querySelector('main') || document.body).append(dialog);
+		dialog.showModal();
 	}
 
 	// ── Backup file ──────────────────────────────
 	function download() {
-		const file = { app: 'raiwet-tools', tool: TOOL, name: NAME, saved: new Date().toISOString(), data: take() };
-		const a = document.createElement('a');
-		a.href = URL.createObjectURL(new Blob([JSON.stringify(file, null, 1)], { type: 'application/json' }));
-		a.download = `${TOOL}-backup-${today()}.json`;
-		document.body.append(a);
-		a.click();
-		a.remove();
-		setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+		const backup = { app: 'raiwet-tools', tool: TOOL, name: NAME, saved: new Date().toISOString(), data: take() };
+		const link = document.createElement('a');
+		link.href = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 1)], { type: 'application/json' }));
+		link.download = `${TOOL}-backup-${today()}.json`;
+		document.body.append(link);
+		link.click();
+		link.remove();
+		setTimeout(() => URL.revokeObjectURL(link.href), 60000);
 		put('backup', new Date().toISOString());
 		put('remind', null);
-		draw();
+		drawBanner();
 	}
-	function restoreFile(f, status) {
-		f.text().then(text => {
-			let b = null;
-			try { b = JSON.parse(text); } catch (e) {}
-			if (!b || b.app !== 'raiwet-tools' || typeof b.data !== 'object' || !b.data) return status(`${f.name} isn\u2019t a backup from these tools.`);
-			if (b.tool !== TOOL) return status(`${f.name} is a backup of ${b.name || b.tool}, not ${NAME}.`);
-			for (const [k, v] of Object.entries(b.data)) { if (!KEYS.includes(k) || typeof v !== 'string') return status(`${f.name} has something this tool doesn\u2019t keep, so it wasn\u2019t used.`); if (k === TOOL) { try { JSON.parse(v); } catch (e) { return status(`${f.name} is damaged, so it wasn\u2019t used.`); } } }
-			ask('Restore this backup?', `Everything ${NAME} keeps on this device will be replaced with the backup from ${when(b.saved)}. A copy of what\u2019s here now is kept first, under Earlier copies, so you can go back.`, 'Restore', () => keepCopy('Before restoring a backup').then(() => putBack(b.data)));
+	function restoreFile(file, status) {
+		file.text().then(text => {
+			let backup = null;
+			try { backup = JSON.parse(text); } catch (e) {}
+			if (!backup || backup.app !== 'raiwet-tools' || typeof backup.data !== 'object' || !backup.data) return status(`${file.name} isn\u2019t a backup from these tools.`);
+			if (backup.tool !== TOOL) return status(`${file.name} is a backup of ${backup.name || backup.tool}, not ${NAME}.`);
+			for (const [k, v] of Object.entries(backup.data)) { if (!STORAGE_KEYS.includes(k) || typeof v !== 'string') return status(`${file.name} has something this tool doesn\u2019t keep, so it wasn\u2019t used.`); if (k === TOOL) { try { JSON.parse(v); } catch (e) { return status(`${file.name} is damaged, so it wasn\u2019t used.`); } } }
+			ask('Restore this backup?', `Everything ${NAME} keeps on this device will be replaced with the backup from ${when(backup.saved)}. A copy of what\u2019s here now is kept first, under Earlier copies, so you can go back.`, 'Restore', () => keepCopy('Before restoring a backup').then(() => putBack(backup.data)));
 		});
 	}
 
 	// ── Settings: the backup part ────────────────
 	const parts = () => [...document.querySelectorAll('[data-safety]')];
 	function drawSettings() {
-		for (const box of parts()) {
-			if (box.dataset.drawn) continue;
-			box.dataset.drawn = '1';
-			const copiesOnly = box.dataset.safety === 'copies';
+		for (const section of parts()) {
+			if (section.dataset.drawn) continue;
+			section.dataset.drawn = '1';
+			const copiesOnly = section.dataset.safety === 'copies';
 			const status = document.createElement('p');
 			status.className = 'muted';
 			status.setAttribute('role', 'status');
 			if (!copiesOnly) {
-				const h = document.createElement('h3'), p = document.createElement('p'), row = document.createElement('div'), dl = document.createElement('button'), up = document.createElement('button'), file = document.createElement('input');
-				h.textContent = 'Backup';
-				p.className = 'muted';
-				p.textContent = `Download backup saves everything ${NAME} keeps on this device, as one file: your records, settings and Sheet connection. Restore it here or on another device.`;
-				row.className = 'row';
-				dl.type = up.type = 'button';
-				dl.className = 'main';
-				dl.textContent = 'Download backup';
-				up.textContent = 'Restore from a file';
-				file.type = 'file';
-				file.accept = '.json,application/json';
-				file.hidden = true;
-				dl.addEventListener('click', download);
-				up.addEventListener('click', () => file.click());
-				file.addEventListener('change', () => { if (file.files[0]) restoreFile(file.files[0], t => { status.textContent = t; }); file.value = ''; });
-				row.append(dl, up, file);
-				box.append(h, p, row, status);
+				const heading = document.createElement('h3'), about = document.createElement('p'), buttons = document.createElement('div'), downloadButton = document.createElement('button'), restoreButton = document.createElement('button'), fileInput = document.createElement('input');
+				heading.textContent = 'Backup';
+				about.className = 'muted';
+				about.textContent = `Download backup saves everything ${NAME} keeps on this device, as one file: your records, settings and Sheet connection. Restore it here or on another device.`;
+				buttons.className = 'row';
+				downloadButton.type = restoreButton.type = 'button';
+				downloadButton.className = 'main';
+				downloadButton.textContent = 'Download backup';
+				restoreButton.textContent = 'Restore from a file';
+				fileInput.type = 'file';
+				fileInput.accept = '.json,application/json';
+				fileInput.hidden = true;
+				downloadButton.addEventListener('click', download);
+				restoreButton.addEventListener('click', () => fileInput.click());
+				fileInput.addEventListener('change', () => { if (fileInput.files[0]) restoreFile(fileInput.files[0], t => { status.textContent = t; }); fileInput.value = ''; });
+				buttons.append(downloadButton, restoreButton, fileInput);
+				section.append(heading, about, buttons, status);
 			}
-			const h2 = document.createElement('h4'), p2 = document.createElement('p'), list = document.createElement('ul');
-			h2.className = 'safety-h';
-			h2.textContent = 'Earlier copies on this device';
-			p2.className = 'muted small';
-			p2.textContent = 'A copy is kept automatically once a day (the last 10). If something here goes wrong, put one back. With a Google Sheet, the Sheet\u2019s copy still comes back in when it syncs.';
-			list.className = 'safety-copies';
-			box.append(h2, p2, list);
-			if (copiesOnly) box.append(status);
+			const copiesHeading = document.createElement('h4'), copiesAbout = document.createElement('p'), copiesList = document.createElement('ul');
+			copiesHeading.className = 'safety-h';
+			copiesHeading.textContent = 'Earlier copies on this device';
+			copiesAbout.className = 'muted small';
+			copiesAbout.textContent = 'A copy is kept automatically once a day (the last 10). If something here goes wrong, put one back. With a Google Sheet, the Sheet\u2019s copy still comes back in when it syncs.';
+			copiesList.className = 'safety-copies';
+			section.append(copiesHeading, copiesAbout, copiesList);
+			if (copiesOnly) section.append(status);
 		}
 		drawCopies();
 	}
@@ -157,26 +157,26 @@
 
 	// ── Warnings at the top ──────────────────────
 	let state = { connected: false, waiting: 0, problem: '', retry: null };
-	function report(s) {
-		state = Object.assign(state, s);
+	function report(update) {
+		state = Object.assign(state, update);
 		if (state.waiting > 0) { if (!get('waiting')) put('waiting', new Date().toISOString()); } else put('waiting', null);
 		if (state.problem && state.problem !== 'offline') { if (!get('problem')) put('problem', new Date().toISOString()); } else put('problem', null);
-		draw();
+		drawBanner();
 	}
 	let banner = null;
-	function draw() {
+	function drawBanner() {
 		const main = document.querySelector('main.tool') || document.querySelector('main');
 		if (!main) return;
-		const now = Date.now(), waitSince = get('waiting'), probSince = get('problem'), backup = get('backup'), remind = get('remind');
+		const now = Date.now(), waitSince = get('waiting'), problemSince = get('problem'), backup = get('backup'), remind = get('remind');
 		let text = '', actions = [];
-		if (state.connected && state.waiting > 0 && waitSince && (now - new Date(waitSince) > DAY || (probSince && now - new Date(probSince) > 36e5))) {
+		if (state.connected && state.waiting > 0 && waitSince && (now - new Date(waitSince) > DAY || (problemSince && now - new Date(problemSince) > 36e5))) {
 			const n = state.waiting === 1 ? '1 change hasn\u2019t' : `${state.waiting} changes haven\u2019t`;
 			const why = state.problem === 'key' ? ' The key isn\u2019t accepted: check it in Settings.' : state.problem && state.problem !== 'offline' ? ' Your Sheet isn\u2019t answering.' : '';
 			text = `${n} reached your Google Sheet since ${new Date(waitSince).toLocaleDateString('en-CA')}.${why} ${state.waiting === 1 ? 'It\u2019s' : 'They\u2019re'} safe on this device.`;
 			if (state.retry) actions.push(['Try again', () => { put('problem', null); state.retry(); }]);
 		} else if (!state.connected && size(take()) > 400 && (!backup || now - new Date(backup) > 30 * DAY) && (!remind || now > Number(remind))) {
 			text = backup ? `Your last backup was on ${new Date(backup).toLocaleDateString('en-CA')}. Everything is only on this device.` : 'Everything is only on this device. A backup, or a Google Sheet in Settings, keeps it safe if this device is lost or cleared.';
-			actions.push(['Download backup', download], ['Remind me in a week', () => { put('remind', String(now + 7 * DAY)); draw(); }]);
+			actions.push(['Download backup', download], ['Remind me in a week', () => { put('remind', String(now + 7 * DAY)); drawBanner(); }]);
 		}
 		if (!text) { if (banner) { banner.remove(); banner = null; } return; }
 		if (!banner) {
@@ -209,5 +209,5 @@
 	document.head.append(style);
 
 	window.Safety = { report, download, keepCopy };
-	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { drawSettings(); draw(); }); else { drawSettings(); draw(); }
+	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { drawSettings(); drawBanner(); }); else { drawSettings(); drawBanner(); }
 })();

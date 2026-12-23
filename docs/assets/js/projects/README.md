@@ -4,20 +4,24 @@ Each tool (raiwet.ca/cpd-tracker, raiwet.ca/journal, …) lives in its own repo 
 files shared by all of them from the main site, by dated release: scripts from
 `/assets/js/projects/<release>/`, styles from `/assets/css/projects/<release>/`.
 
-    <link rel="stylesheet" href="/assets/css/projects/2026-12/tool.css">
-    <script src="/assets/js/projects/2026-12/store.js"></script>
+    <link rel="stylesheet" href="/assets/css/projects/2026-12b/tool.css">
+    <script src="/assets/js/projects/2026-12b/store.js"></script>
 
-The current release is **2026-12**.
+The current release is **2026-12b**.
 
-## Styles (`/assets/css/projects/2026-12/`)
+## Styles (`/assets/css/projects/2026-12b/`)
 
 | File | What it is |
 | --- | --- |
-| `tool.css` | The base look: colours, boxes, buttons, tabs, the saving choice, the desktop width |
+| `tool.css` | The base look: colours, boxes, buttons, tabs, the saving choice, the desktop width. Its second half is what the trackers share: lists, numbers, charts, calendars, messages, the Sheet connection |
+| `popup.css` | Pop-ups (Guide, Settings and the rest) and the buttons under each tool that open them |
 | `scroll.css` | The scroll bars |
-| `popup.css` | The Guide pop-up, for the simple tools |
 
-## Scripts (`/assets/js/projects/2026-12/`)
+A tool loads all three, then its own `style.css`, which holds only what's different there.
+The Password Generator and Coordinate Converter have their own base look, so they leave out
+`tool.css`. A tracker's page is `<main class="tool tracker">`.
+
+## Scripts (`/assets/js/projects/2026-12b/`)
 
 | File | What it is | Used by |
 | --- | --- | --- |
@@ -38,8 +42,8 @@ The current release is **2026-12**.
 ## Releases
 
 A tool only uses the release it names, so a change here can only reach the tools on
-that release. A release is named for the year and month it was made, and lives in two
-folders with the same name: one under `js/projects/`, one under `css/projects/`.
+that release. A release is named for the year and month it was made (a second one in the
+same month adds a letter: `2026-12b`), and lives in two folders with the same name: one under `js/projects/`, one under `css/projects/`.
 
 - **Small fixes** (something clearly broken or off) go into the current release, and
   every tool on it picks them up.
@@ -49,3 +53,11 @@ folders with the same name: one under `js/projects/`, one under `css/projects/`.
 - **Old releases** can be deleted (both folders) once no tool uses them.
 - **The tests** re-run every tracker whenever a shared file changes
   (`.github/workflows/tools.yml`), so a change that breaks one shows up as a failed run.
+
+## What changed in each release
+
+- **2026-12b**: the CSS the trackers each carried a copy of is in `tool.css` and `popup.css`
+  once, and unused rules are gone. Trackers are `class="tool tracker"`, load `popup.css`, and
+  their status line is `#sync-status` (it was `#sync`). `.two-col` is gone: `guide.js` lays
+  out the Guide and Settings. Clearer variable names in the shared scripts.
+- **2026-12**: the first release.
