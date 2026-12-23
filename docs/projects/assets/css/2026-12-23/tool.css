@@ -4,14 +4,15 @@
    replaces those colours when you come from raiwet.ca (see look.js).
 
    The styles are in layers. A later layer always wins over an earlier one, however long or
-   short the selectors are, so nothing here needs or a doubled class to win:
+   short the selectors are, so nothing here needs an important flag or a doubled class to win:
      defaults  the colours, until the site's or the tool's own replace them
      site      raiwet.ca's own styles, when a tool is opened from there (look.js)
      base      plain things: the page, text, boxes to type in, buttons, the space between them
      parts     things with a name: rows, choices, lists, charts, messages, pop-ups, calendars
-   A tool's own style.css isn't in a layer, so it wins over all of them.
+     tool      the tool's own style.css, which starts with @layer tool {
+     states    things that must win over everything, like hidden: hidden means hidden
    ───────────────────────────────────────────── */
-@layer defaults, site, base, parts;
+@layer defaults, site, base, parts, tool, states;
 
 @layer defaults {
 
@@ -54,8 +55,6 @@
 	color: var(--text);
 	font: 0.9rem/1.6rem -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif;
 }
-
-[hidden] { display: none !important; }  /* !important: hidden means hidden, whatever else a style says */
 
 .tool { max-width: 40rem; margin: 0 auto; padding: 0 25px 3rem; }
 /* The tool's own look has its logo where the site has its nav. The space for
@@ -201,7 +200,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }  /* iPhones oth
 .tool .pin.pin-3 { top: var(--pin-h2, 0px); z-index: 4; }
 .tool .pin.stuck { box-shadow: 0 8px 14px -12px rgb(0 0 0 / 0.35); clip-path: inset(0 0 -24px 0); }  /* the shadow along the bottom only, not the sides */
 .tool .pin.stuck.under { box-shadow: none; }  /* one shadow, under the lowest row */
-@media (max-width: 959px) { .tool .pin.stuck .pin-hide { display: none !important; } }  /* !important: like [hidden], it must win over a tool's own display */
 html { scroll-padding-top: calc(var(--pin-h2, 0px) + 0.75rem); }  /* scrolling to something leaves it clear of the bars */
 
 /* ═════════════════════════════════════════════
@@ -412,4 +410,12 @@ html { scroll-padding-top: calc(var(--pin-h2, 0px) + 0.75rem); }  /* scrolling t
 	.side-split > .side:empty { display: none; }
 }
 
+}
+
+/* ═════════════════════════════════════════════
+   States: the last layer, so they win over the tool's own styles with no important flag
+   ═════════════════════════════════════════════ */
+@layer states {
+	[hidden] { display: none; }  /* hidden means hidden, whatever display a style gives it */
+	@media (max-width: 959px) { .tool .pin.stuck .pin-hide { display: none; } }  /* on a phone, hidden while its bar is held at the top (pin.js) */
 }

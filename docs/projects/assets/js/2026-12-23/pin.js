@@ -32,8 +32,11 @@
 		let lowest = 0;
 		for (const el of pins) {
 			const top = el.getBoundingClientRect().top;
-			// Held at its place: not where it would sit anyway, and not sliding away with its section
-			const stuck = shown(el) && window.scrollY > 0 && Math.abs(top - at[level(el)]) < 1;
+			// Held at its place. The tab rows count as held when they're above it too: on an iPhone the
+			// page bounces past its end and carries them up a little, and that isn't letting go. A
+			// heading only counts at its place, since it slides away with its section when that ends.
+			const place = at[level(el)];
+			const stuck = shown(el) && window.scrollY > 0 && (level(el) < 3 ? top < place + 1 : Math.abs(top - place) < 1);
 			if (stuck !== el.classList.contains('stuck')) {
 				if (stuck) {
 					// Keep the space whatever is hidden took, so nothing below moves

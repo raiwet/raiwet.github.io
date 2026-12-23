@@ -1,6 +1,6 @@
 /* Pop-ups (the Guide, Settings and the rest), and the buttons under each tool that open them.
    Every tool loads this, after tool.css. guide.js makes the Guide and Settings wider on a computer. */
-@layer defaults, site, base, parts;  /* see tool.css */
+@layer defaults, site, base, parts, tool, states;  /* see tool.css */
 
 @layer parts {
 

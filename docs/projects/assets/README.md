@@ -21,9 +21,14 @@ The current release is **2026-12-23**.
 A tool loads all three, then its own `style.css`, which holds only what's different there. A tracker's page is `<main class="tool tracker">`.
 
 **The styles are in layers**, set out at the top of `tool.css`: `defaults`, `site`, `base`,
-`parts`. A later layer always wins, however short its selectors, and a tool's own `style.css`
-(in no layer) wins over them all. So a rule never needs `!important` or a doubled class
-(`.card.card`) to win. The tests fail if one appears without a comment saying why.
+`parts`, `tool`, `states`. A later layer always wins, however short its selectors. A tool's
+own `style.css` is wrapped in `@layer tool { … }`, so it wins over the shared parts. `states`
+comes last and holds the few rules that must beat even the tool's own styles, like `[hidden]`
+(hidden means hidden). So a rule never needs `!important` or a doubled class (`.card.card`) to
+win. The tests fail if one appears without a comment saying why.
+
+A new tool's `style.css` starts with `@layer tool {` and ends with `}`. Styles outside any layer
+would beat `states`, and something marked hidden could show.
 
 ## Scripts (`/projects/assets/js/2026-12-23/`)
 

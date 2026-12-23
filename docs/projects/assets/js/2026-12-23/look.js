@@ -19,7 +19,7 @@
 		'<link rel="stylesheet" href="/assets/css/schemes.css">' +
 		'<script src="/assets/js/scheme.js"><\/script>' +
 		// In a layer below the tool's own styles, so nothing here restyles the tool (see tool.css)
-		'<style>@layer defaults, site, base, parts; @import url("/assets/css/main.css") layer(site); @import url("/assets/css/nav.css") layer(site);</style>' +
+		'<style>@layer defaults, site, base, parts, tool, states; @import url("/assets/css/main.css") layer(site); @import url("/assets/css/nav.css") layer(site);</style>' +
 		'<script src="/assets/js/nav.js" defer><\/script>' +
 		'<link rel="icon" type="image/x-icon" href="/assets/ico/favicon.ico">' +
 		'<link rel="apple-touch-icon" sizes="180x180" href="/assets/png/apple-touch-icon.png">'
