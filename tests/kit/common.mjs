@@ -52,7 +52,7 @@ export async function connect(page, key) {
 	await page.fill('#url', 'https://script.google.com/macros/s/test/exec');
 	await page.fill('#key', key);
 	await page.click('#connect');
-	await expect(page.locator('#sync')).toContainText(/Synced|Sync is on/i, { timeout: 15000 });
+	await expect(page.locator('#sync-status, #sync')).toContainText(/Synced|Sync is on/i, { timeout: 15000 });
 	await page.click('#settings [data-close]');
 }
 export const stored = (page, key) => page.evaluate(k => JSON.parse(localStorage.getItem(k) || 'null'), key);
@@ -153,10 +153,10 @@ export function trackerTests(T) {
 			await expect(page.locator('dialog.sync-check')).toContainText(owner);
 			await page.click('dialog.sync-check [data-no] >> nth=1');
 			await expect(page.locator('#connect-status')).toContainText('Not connected');
-			await expect(page.locator('#sync')).toContainText(/this device only/i);
+			await expect(page.locator('#sync-status, #sync')).toContainText(/this device only/i);
 			await page.click('#connect');
 			await page.click('dialog.sync-check [data-yes]');
-			await expect(page.locator('#sync')).toContainText(/Synced/i, { timeout: 15000 });
+			await expect(page.locator('#sync-status, #sync')).toContainText(/Synced/i, { timeout: 15000 });
 			expect(JSON.stringify((await sheet.dump())[tab])).toContain('theirs');  // left as it was
 		});
 
@@ -195,7 +195,7 @@ export function trackerTests(T) {
 			await page.goto('./');
 			await T.add(page, 'Before file');  // already here: comes along to the new file
 			await saveTo(page, 'file:json', 'new');
-			await expect(page.locator('#sync')).toContainText(/Saved to .*\.json/);
+			await expect(page.locator('#sync-status, #sync')).toContainText(/Saved to .*\.json/);
 			await T.add(page, 'Filed zeta');
 			await expect.poll(() => fileText(page)).toContain('Filed zeta');
 			expect(await fileText(page)).toContain('Before file');
@@ -229,15 +229,15 @@ export function trackerTests(T) {
 			// The file goes away (moved, or deleted)
 			await page.evaluate(async name => (await navigator.storage.getDirectory()).removeEntry(name), saved.name);
 			await page.reload();
-			await expect(page.locator('#sync')).toContainText('Reconnect the .json in the Settings');
-			await page.click('#sync button.link');
+			await expect(page.locator('#sync-status, #sync')).toContainText('Reconnect the .json in the Settings');
+			await page.click(':is(#sync-status, #sync) button.link');
 			await expect(page.locator('#settings .sync-alert')).toBeVisible();
 			await expect(page.locator('#settings .sync-alert')).toContainText('moved or deleted');
 			// Put back where it can be found, and chosen again
 			await putFile(page, saved);
 			await page.click('#settings [data-file=open]');
 			await expect(page.locator('#settings .sync-alert')).toBeHidden();
-			await expect(page.locator('#sync')).toContainText(/Saved to .*\.json/);
+			await expect(page.locator('#sync-status, #sync')).toContainText(/Saved to .*\.json/);
 		});
 
 		test('a file it didn\u2019t save is left alone', async ({ page }) => {
