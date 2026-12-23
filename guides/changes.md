@@ -1,5 +1,11 @@
 # Cleanup notes: raiwet.ca
 
+## December 23, 2026: the tools' shared files move into projects/
+- What was in `assets/js/projects/` and `assets/css/projects/` is now in
+  `projects/assets/js/` and `projects/assets/css/`, so Projects has its own assets
+  folder like each tool does. The Projects page's list (`projects.js`) and its three
+  pictures moved in with them.
+
 ## December 23, 2026: easier to read
 - `--brand` in light mode is a little darker in prairie, coral and aurora, so white
   words on it are easy to read. The logos keep their own colours.

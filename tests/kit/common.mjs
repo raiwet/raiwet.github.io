@@ -130,8 +130,10 @@ function toolChecks({ name, button = '#open-guide' }) {
 	});
 
 	test('its styles have no unexplained workarounds', async () => {
-		const [, release] = (await fs.readFile(`${DOCS}/index.html`, 'utf8')).match(/\/assets\/css\/projects\/([^/]+)\//);
-		expect([DOCS, `.site/docs/assets/css/projects/${release}`, `.site/docs/assets/js/projects/${release}`].flatMap(workarounds), 'use the layers in tool.css, or say why in a comment').toEqual([]);
+		// The shared files this tool loads. (Tools were moved from assets/…/projects/ to projects/assets/… one at a time.)
+		const shared = [...(await fs.readFile(`${DOCS}/index.html`, 'utf8')).matchAll(/"\/((?:projects\/assets\/(?:css|js)|assets\/(?:css|js)\/projects)\/[^/]+)\//g)].map(found => `.site/docs/${found[1]}`);
+		expect(shared.length).toBeGreaterThan(0);
+		expect([DOCS, ...new Set(shared)].flatMap(workarounds), 'use the layers in tool.css, or say why in a comment').toEqual([]);
 	});
 
 	test('the Guide opens and closes', async ({ page }) => {
