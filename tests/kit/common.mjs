@@ -101,6 +101,19 @@ export async function saveTo(page, value, how) {
 	await page.click('#settings [data-close]');
 }
 
+// How far the words stand out from what's behind them, from 1 to 21 (4.5 or more is best, 3 the least for bold words)
+export const contrast = (page, id) => page.evaluate(id => {
+	const style = getComputedStyle(document.getElementById(id)), draw = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+	const light = colour => {
+		draw.fillStyle = colour;
+		draw.fillRect(0, 0, 1, 1);
+		const [r, g, b] = [...draw.getImageData(0, 0, 1, 1).data].map(v => v / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+		return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+	};
+	const [low, high] = [light(style.color), light(style.backgroundColor)].sort((a, b) => a - b);
+	return (high + 0.05) / (low + 0.05);
+}, id);
+
 // Tests every tool shares, trackers included.
 // T: { name, button: the button at the bottom that every page has }
 function toolChecks({ name, button = '#open-guide' }) {
@@ -157,6 +170,20 @@ export function trackerTests(T) {
 			await page.reload();
 			expect(await T.labels(page)).toContain('Saved alpha');
 			await expect.poll(() => copyKeys(page), { timeout: 5000 }).toContain(T.store);
+		});
+
+		// One message for every tracker (say, in tracker.js), so none has a style of its own
+		test('its messages are the shared ones, and easy to read', async ({ page }) => {
+			expect(await fs.readFile(`${DOCS}/assets/css/style.css`, 'utf8'), 'messages are styled in tool.css, for every tracker').not.toContain('toast');
+			for (const colorScheme of ['light', 'dark']) {
+				await page.emulateMedia({ colorScheme });
+				await page.goto('./');
+				await page.evaluate(() => window.Tracker.say('Deleted it.', () => {}));
+				await expect(page.locator('#toast')).toHaveClass(/show/);
+				const message = await contrast(page, 'toast'), undo = await contrast(page, 'toast-undo');
+				expect(message, `the message, ${colorScheme}`).toBeGreaterThanOrEqual(3);
+				expect(undo, `Undo, ${colorScheme}: as easy to read as the message`).toBeGreaterThanOrEqual(message - 0.1);
+			}
 		});
 
 		test('its data carries a version number', async ({ page }) => {
