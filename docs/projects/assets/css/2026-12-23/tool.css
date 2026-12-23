@@ -201,7 +201,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }  /* iPhones oth
 .tool .pin.pin-3 { top: var(--pin-h2, 0px); z-index: 4; }
 .tool .pin.stuck { box-shadow: 0 8px 14px -12px rgb(0 0 0 / 0.35); clip-path: inset(0 0 -24px 0); }  /* the shadow along the bottom only, not the sides */
 .tool .pin.stuck.under { box-shadow: none; }  /* one shadow, under the lowest row */
-@media (max-width: 959px) { .tool .pin.stuck .pin-hide { display: none; } }
+@media (max-width: 959px) { .tool .pin.stuck .pin-hide { display: none !important; } }  /* !important: like [hidden], it must win over a tool's own display */
 html { scroll-padding-top: calc(var(--pin-h2, 0px) + 0.75rem); }  /* scrolling to something leaves it clear of the bars */
 
 /* ═════════════════════════════════════════════
