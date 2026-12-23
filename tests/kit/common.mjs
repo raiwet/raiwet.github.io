@@ -3,7 +3,8 @@
 //   opens with no errors, and is installable    saves, and keeps a second copy
 //   syncs to the Sheet and to a second device    a backup file restores elsewhere
 //   an earlier copy can be put back              works offline after the first visit
-//   its data carries a version number
+//   its data carries a version number         moving to another Sheet loses nothing
+import fs from 'node:fs/promises';
 import { test as base, expect } from '@playwright/test';
 export { expect };
 
@@ -47,9 +48,9 @@ export const test = base.extend({
 	},
 });
 
-export async function connect(page, key) {
+export async function connect(page, key, which = 'test') {
 	await page.click('#open-settings');
-	await page.fill('#sheet-url, #url', 'https://script.google.com/macros/s/test/exec');
+	await page.fill('#sheet-url, #url', `https://script.google.com/macros/s/${which}/exec`);
 	await page.fill('#sheet-key, #key', key);
 	await page.click('#connect');
 	await expect(page.locator('#sync-status, #sync')).toContainText(/Synced|Sync is on/i, { timeout: 15000 });
@@ -124,6 +125,50 @@ export function trackerTests(T) {
 			await page.goto('./');
 			await T.add(page, 'Versioned');
 			expect((await stored(page, T.store)).v).toBeGreaterThanOrEqual(1);
+		});
+
+		// The records here were already in the first Sheet, so nothing is waiting to be sent: the new
+		// Sheet has to be given them, or what comes back from it (nothing) would replace them
+		test('moving to another Sheet brings everything along', async ({ page }) => {
+			await sheet.reset();
+			await page.goto('./');
+			await connect(page, await sheet.key());
+			await T.add(page, 'Moved gamma');
+			await expect.poll(async () => JSON.stringify(await sheet.dump()), { timeout: 15000 }).toContain('Moved gamma');
+			await expect.poll(async () => (await stored(page, T.store)).queue.length).toBe(0);
+			await page.click('#open-settings');
+			await page.click('#edit-sheet');
+			await page.click('#disconnect');
+			await page.click('#settings [data-close]');
+			await sheet.reset();  // a new Sheet, with nothing in it
+			await connect(page, await sheet.key(), 'another');
+			expect(await T.labels(page)).toContain('Moved gamma');
+			await expect.poll(async () => JSON.stringify(await sheet.dump()), { timeout: 15000 }).toContain('Moved gamma');
+		});
+
+		test('connecting a device that has its own records keeps both', async ({ page, device }) => {
+			await sheet.reset();
+			const key = await sheet.key();
+			await page.goto('./');
+			await connect(page, key);
+			await T.add(page, 'From the Sheet');
+			await expect.poll(async () => JSON.stringify(await sheet.dump()), { timeout: 15000 }).toContain('From the Sheet');
+			const other = await device();
+			await other.goto('./');
+			await T.add(other, 'From this device');
+			await connect(other, key);
+			await expect.poll(() => T.labels(other), { timeout: 15000 }).toEqual(expect.arrayContaining(['From the Sheet', 'From this device']));
+			await expect.poll(async () => JSON.stringify(await sheet.dump()), { timeout: 15000 }).toContain('From this device');
+		});
+
+		test('Export makes a file Excel reads properly', async ({ page }) => {
+			await page.goto('./');
+			await T.add(page, 'Café, "quoted"');
+			await page.click('#open-settings');
+			const [file] = await Promise.all([page.waitForEvent('download'), page.click('#export')]);
+			const text = (await fs.readFile(await file.path())).toString();
+			expect(text.startsWith('\ufeff'), 'marked as Unicode').toBeTruthy();
+			expect(text).toContain('"Café, ""quoted"""');
 		});
 
 		test('syncs to the Sheet, and to a second device', async ({ page, device }) => {
