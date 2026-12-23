@@ -1,0 +1,8 @@
+{
+	"name": "compare",
+	"private": true,
+	"description": "Compares an old and a new version of the tools, picture by picture",
+	"dependencies": {
+		"playwright": "^1.66.1"
+	}
+}

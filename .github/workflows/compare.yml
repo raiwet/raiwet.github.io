@@ -1,0 +1,40 @@
+# Compares how every tool looks now with how it looked on an earlier date (tests/compare).
+# Run it by hand: Actions → Compare tools → Run workflow.
+name: Compare tools
+on:
+  workflow_dispatch:
+    inputs:
+      since:
+        description: Compare with how things were (a date like 2026-12-22, or "yesterday")
+        default: yesterday
+      tools:
+        description: Only these tools, by repo name (blank for all)
+        default: ''
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SINCE: ${{ inputs.since }}
+      TOOLS: ${{ inputs.tools }}
+      TZ: America/Regina
+    steps:
+      - name: Get every tool, then and now
+        run: |
+          for repo in raiwet.github.io cpd-tracker journal reading-tracker spending-tracker subscription-tracker weight-tracker workout-tracker coordinate-converter link-cleaner password-generator qr-code-maker text-cleaner; do
+            git clone -q "https://github.com/raiwet/$repo" "new/$repo"
+            mkdir -p "old/$repo"
+            git -C "new/$repo" archive "$(git -C "new/$repo" rev-list -1 --before="$SINCE" HEAD)" | tar x -C "old/$repo"
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install && npx playwright install --with-deps chromium
+        working-directory: new/raiwet.github.io/tests/compare
+      - run: node new/raiwet.github.io/tests/compare/compare.mjs old new $TOOLS
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: differences
+          path: differences/
+          retention-days: 14

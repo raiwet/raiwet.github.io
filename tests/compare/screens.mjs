@@ -1,0 +1,101 @@
+// The screens compare.mjs looks at in each tool: a name, and what to do to get there.
+// Each step carries on from the one before. A new tool (or a new screen) gets a line here.
+
+// ── What a step can do ──
+const inPage = (run, ...args) => page => page.evaluate(run, args.length > 1 ? args : args[0]);
+const all = (...steps) => async page => { for (const step of steps) await step(page); };
+const click = selector => inPage(s => { const e = document.querySelector(s); if (!e) throw new Error(`nothing matches ${s}`); e.click(); }, selector);
+const clickAt = (selector, i) => inPage(([s, i]) => { const e = document.querySelectorAll(s)[i]; if (!e) throw new Error(`no ${s} number ${i}`); e.click(); }, selector, i);
+const maybeClick = selector => inPage(s => { document.querySelector(s)?.click(); }, selector);
+const fill = (id, value) => inPage(([id, value]) => {
+	const e = document.getElementById(id);
+	if (!e) throw new Error(`no #${id}`);
+	if (e.type === 'checkbox') e.checked = value; else e.value = value;
+	for (const type of ['input', 'change']) e.dispatchEvent(new Event(type, { bubbles: true }));
+}, id, value);
+const pick = (name, i) => inPage(([name, i]) => { const e = document.querySelectorAll(`[name="${name}"]`)[i]; if (!e) throw new Error(`no ${name} number ${i}`); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); }, name, i);
+const view = name => inPage(v => { const e = document.querySelector(`[name=view][value=${v}]`); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); }, name);
+const close = inPage(() => document.querySelectorAll('dialog[open]').forEach(d => d.close()));
+const show = id => inPage(id => { document.getElementById(id).hidden = false; }, id);
+const wait = ms => page => page.waitForTimeout(ms);
+const print = on => page => page.emulateMedia({ media: on ? 'print' : 'screen' });
+const choose = (id, i) => inPage(([id, i]) => { const e = document.getElementById(id), o = [...e.options].filter(o => o.value); e.value = o[Math.floor(i * (o.length - 1))].value; e.dispatchEvent(new Event('change', { bubbles: true })); }, id, i);
+
+const activity = ([date, title, category, hours, ethics], i) => [`activity ${i + 1}`, all(view('log'), fill('date', date), fill('title', title), fill('organizer', 'APEGS'), fill('location', 'Regina'), fill('notes', 'One\nTwo'), pick('category', category), fill('hours', hours), fill('ethics', ethics), ...(i === 0 ? [fill('end-date', '2026-03-04')] : []), ...(i === 1 ? [fill('evidence', 'Certificate')] : []), click('#save'))];
+const year = y => [`year ${y}`, inPage(y => { const s = [...document.querySelectorAll('select')].find(s => [...s.options].some(o => o.value === y)); s.value = y; s.dispatchEvent(new Event('change', { bubbles: true })); }, y)];
+
+export const screens = {
+	'cpd-tracker': [
+		['details', all(click('#open-user'), fill('member-joined', '2021-09-14'), click('#add-designation'))],
+		['details saved', all(click('#save-details'), close)],
+		...[['2026-03-02', 'Ethics course', 0, '3', true], ['2026-05-02', 'A talk', 2, '2', false], ['2025-05-02', 'Older', 1, '20', false], ['2022-05-02', 'Oldest', 1, '9', false]].map(activity),
+		['nothing filled in', click('#save')],
+		['list', all(view('history'), pick('layout', 0))], ['table', pick('layout', 1)],
+		['filtered', all(pick('layout', 0), click('article button.tag'))], ['filter cleared', maybeClick('.clear-filter')],
+		['years', view('years')], ...['2025', '2022', '2024', '2026'].map(year),
+		['requirement', click('button.adjust')], ['requirement closed', close],
+		['printed', all(inPage(() => { window.print = () => {}; }), click('#print'), print(true))], ['evidence printed', all(print(false), click('#year-evidence'), print(true))], ['back on screen', print(false)],
+		['editing', all(view('history'), click('article .icon-btn'))], ['deleting', all(view('history'), pick('layout', 1), click('[aria-label^="Delete"]'))],
+		['dropping a file', all(close, show('drop-zone'))],
+	],
+	'workout-tracker': [
+		['a set', all(view('log'), fill('exercise', 'Bench press'), inPage(() => { const boxes = document.querySelectorAll('#sets input'); boxes[0].value = '40'; boxes[1].value = '8'; boxes.forEach(b => b.dispatchEvent(new Event('input', { bubbles: true }))); }), fill('notes', 'Felt good'))],
+		['saved', click('#save')], ...[0, 0.25, 0.5, 0.75, 1].map(i => [`exercise ${i}`, choose('exercise', i)]),
+		['bodyweight', inPage(() => { const e = document.getElementById('exercise'), o = [...e.options].find(o => /push|plank|sit/i.test(o.text)); if (o) { e.value = o.value; e.dispatchEvent(new Event('change', { bubbles: true })); } })],
+		['history', view('history')], ['progress', view('progress')],
+		['new exercise', all(click('#open-settings'), click('#add-exercise'))], ['new exercise, not filled in', inPage(() => document.getElementById('new-form').requestSubmit())],
+		['editing', all(close, view('history'), click('.entry .icon-btn, .entry button'))],
+	],
+	'weight-tracker': [
+		...['2026-10-01', '2026-11-05', '2026-12-10'].map((date, i) => [`weight ${i + 1}`, all(view('log'), fill('date', date), fill('weight', String(82 - i)), fill('notes', 'Before breakfast'), fill('waist', '90'), click('#save'))]),
+		['more details', inPage(() => { document.getElementById('more-details').open = true; })], ['history', view('history')], ['progress', view('progress')], ['a shorter time', pick('range', 0)],
+		['height', all(click('#open-settings'), fill('height-cm', '180'), maybeClick('#save-height'))], ['goal', all(fill('goal', '75'), maybeClick('#save-goal, #set-goal'))], ['feet and inches', pick('height-unit', 1)],
+		['log with a goal', all(close, view('log'))], ['progress with a goal', view('progress')], ['dropping a file', show('drop-zone')],
+	],
+	'journal': [
+		...['2025-12-22', '2026-11-05', '2026-12-10', '2026-12-22'].map((date, i) => [`entry ${i + 1}`, all(view('log'), fill('date', date), fill('title', `Day ${i + 1}`), fill('text', 'Some words\nand more. '.repeat(20)), fill('location', 'Regina'), clickAt('#emojis input', i), clickAt('#stars button', i), click('#save'))]),
+		['new', fill('date', '2026-12-20')], ['draft', fill('text', 'Half a thought')], ['draft picked up', all(fill('date', '2026-12-21'), fill('date', '2026-12-20'))],
+		['history', view('history')], ['progress', view('progress')], ['reading one', all(view('log'), fill('date', '2026-12-22'), maybeClick('.memory'))],
+		['not an emoji', all(close, fill('date', '2026-12-19'), inPage(() => { const e = document.querySelector('[aria-describedby=emoji-error]'); e.value = 'abc'; for (const type of ['input', 'change']) e.dispatchEvent(new Event(type, { bubbles: true })); }))],
+		['dropping a file', show('drop-zone')],
+	],
+	'reading-tracker': [
+		...[0, 1, 2].map(i => [`book ${i + 1}`, all(view('next'), click('#add-book'), click('#add-by-hand'), fill('title', `Book ${i}`), fill('authors', 'A. Writer, B. Other'), fill('pages', '300'), pick('status', i), clickAt('.star', 3), click('#book-save'))]),
+		['up next', view('next')], ['read', view('read')], ['authors', view('authors')], ['an author', click('button.author-row')],
+		['editing', all(close, view('next'), click('.book .icon-btn'))], ['covers', all(click('#change-cover'), wait(500))],
+		['search', all(close, click('#add-book'), fill('find-text', 'dune'), click('#find-search'), wait(500))], ['a result', all(clickAt('#search-results button', 1), wait(700))], ['its covers', all(click('#change-cover'), wait(500))],
+	],
+	'subscription-tracker': [
+		...[['Netflix', '2026-12-22'], ['Spotify', '2026-11-05'], ['Zed', '2026-01-10']].map(([service, date], i) => [`subscription ${i + 1}`, all(view('list'), click('#add-subscription'), fill('service', service), fill('amount', '9.99'), fill('next-renewal', date), ...(i === 1 ? [fill('currency', 'USD')] : []), click('#subscription-save'))]),
+		['list', view('list')], ['calendar', view('calendar')], ['a day', click('#calendar button.day.hot, #calendar button.day.today')],
+		['a payment', click('#calendar-day .icon-btn')], ['a payment, wrong amount', all(fill('payment-amount', 'x'), click('#payment-save'))], ['a payment changed', all(fill('payment-amount', '5'), click('#payment-save'))],
+		['editing', all(close, view('list'), click('#active-list .icon-btn'))], ['custom cycle', pick('cycle', 3)], ['new category', click('#new-category')], ['archived one', all(close, click('#active-list .icon-btn'), click('#archive'))], ['archive', all(close, view('archived'))],
+	],
+	'spending-tracker': [
+		...['2026-12-22', '2026-12-10', '2026-12-10', '2026-10-01'].map((date, i) => [`purchase ${i + 1}`, all(view('log'), fill('date', date), fill('amount', String(5 + i * 20)), fill('item', `Thing ${i}`), fill('about', 'What it was for'), fill('location', 'Regina'), clickAt('[name=category]', i), click('#save'))]),
+		['nothing filled in', click('#save')], ['every category', maybeClick('.all-categories')], ['list', all(view('history'), pick('history-view', 0))], ['calendar', pick('history-view', 1)], ['a day', click('#calendar button.day.hot')],
+		['totals', view('totals')], ['the year', pick('period', 1)], ['a category', all(click('#open-settings'), maybeClick('#settings .list-item .icon-btn'))], ['editing', all(close, view('log'), click('#day-summary .icon-btn'))],
+	],
+	'coordinate-converter': [
+		['converted', all(fill('location', '50.4452, -104.6189'), inPage(() => document.getElementById('form').requestSubmit()), wait(300))], ['land location', all(fill('location', '04-12-017-20W2'), inPage(() => document.getElementById('form').requestSubmit()), wait(300))], ['not a place', all(fill('location', 'zzz'), inPage(() => document.getElementById('form').requestSubmit()), wait(300))],
+	],
+	'password-generator': [['own separator', click('.own-separator input')], ['three words', click('[name=words][value="3"]')]],
+	'text-cleaner': [['cleaned', all(fill('text', '  a  b\n\nc'), click('#quick-clean'))], ['found', all(fill('find-text', 'a'), fill('replace-with', 'z'))]],
+	'qr-code-maker': [['a code', inPage(() => { const e = document.querySelector('[data-kind=text] textarea, [data-kind=text] input'); e.value = 'hello'; e.dispatchEvent(new Event('input', { bubbles: true })); })], ...[1, 2, 3].map(i => [`kind ${i + 1}`, pick('kind', i)]), ['options', inPage(() => document.querySelectorAll('[type=checkbox]').forEach(c => c.click()))]],
+	'link-cleaner': [['cleaned', all(fill('original', 'https://example.com/page?utm_source=a&id=2'), wait(200))]],
+};
+
+// Every tool ends with these: its pop-ups, then everything that's usually hidden, all at once
+export const closing = [
+	['settings', all(close, print(false), maybeClick('#open-settings'), wait(100))],
+	['connected look', all(close, inPage(() => document.querySelectorAll('.sheet-state').forEach(e => e.classList.add('on'))))],
+	['things to fix', inPage(() => {
+		document.querySelectorAll('form :is(input:not([type=radio], [type=checkbox]), select, textarea)').forEach(e => e.classList.add('bad'));
+		document.querySelectorAll('form .status').forEach(e => { e.classList.add('error'); e.textContent = 'Something to fix'; });
+	})],
+	['every pop-up', inPage(() => document.querySelectorAll('dialog').forEach(d => d.show()))],
+	['everything hidden', inPage(() => { document.querySelectorAll('main [hidden]').forEach(e => { e.hidden = false; }); document.getElementById('toast')?.classList.add('show'); })],
+	['after a refresh', all(page => page.reload(), wait(900))],
+	['guide', all(close, click('#open-guide'), wait(1200))],
+	['guide on its own topic', all(maybeClick('.guide-menu'), wait(400))],
+];

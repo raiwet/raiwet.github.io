@@ -98,19 +98,49 @@ export async function saveTo(page, value, how) {
 	await page.click('#settings [data-close]');
 }
 
+// Tests every tool shares, trackers included.
+// T: { name, button: the button at the bottom that every page has }
+function toolChecks({ name, button = '#open-guide' }) {
+	test('opens with no errors, and is installable', async ({ page, request }) => {
+		await page.goto('./');
+		await expect(page).toHaveTitle(new RegExp(name));
+		await expect(page.locator(button)).toBeVisible();
+		const address = await page.locator('link[rel=manifest]').evaluate(e => e.href);
+		const manifest = await (await request.get(address)).json();
+		expect(manifest.name).toBe(name);
+		expect(manifest.display).toBe('standalone');
+		for (const icon of manifest.icons) expect((await request.get(new URL(icon.src, address).href)).ok(), icon.src).toBeTruthy();
+		for (const icon of await page.locator('link[rel*=icon]').evaluateAll(all => all.map(e => e.href))) expect((await request.get(icon)).ok(), icon).toBeTruthy();
+	});
+
+	test('the Guide opens and closes', async ({ page }) => {
+		await page.goto('./');
+		await page.click('#open-guide');
+		await expect(page.locator('#guide')).toBeVisible();
+		await page.click('#guide [data-close]');
+		await expect(page.locator('#guide')).toBeHidden();
+	});
+
+	test('works offline after the first visit', async ({ page, context }) => {
+		await page.goto('./');
+		await expect.poll(() => page.evaluate(() => navigator.serviceWorker.ready.then(r => !!r.active)), { timeout: 10000 }).toBe(true);
+		await page.reload();
+		await context.setOffline(true);
+		await page.reload();
+		await expect(page.locator(button)).toBeVisible();
+		await context.setOffline(false);
+	});
+}
+// The simple tools: toolTests({ name: 'Link Cleaner' }), then the tool's own checks
+export function toolTests(T) {
+	test.describe(`${T.name}: shared checks`, () => toolChecks(T));
+}
+
 // T: { name, store (main storage key), backup ('safety' | 'own'),
 //      add(page, label): add one record named label, labels(page): the labels of what's kept }
 export function trackerTests(T) {
 	test.describe(`${T.name}: shared checks`, () => {
-		test('opens with no errors, and is installable', async ({ page, request }) => {
-			await page.goto('./');
-			await expect(page).toHaveTitle(new RegExp(T.name));
-			await expect(page.locator('#open-settings')).toBeVisible();
-			const man = await (await request.get('manifest.webmanifest')).json();
-			expect(man.name).toBe(T.name);
-			expect(man.display).toBe('standalone');
-			for (const icon of man.icons) expect((await request.get(icon.src)).ok(), icon.src).toBeTruthy();
-		});
+		toolChecks({ name: T.name, button: '#open-settings' });
 
 		test('saves on this device, and keeps a second copy', async ({ page }) => {
 			await page.goto('./');
@@ -294,16 +324,6 @@ export function trackerTests(T) {
 			await page.click('#settings [data-file=open]');
 			await expect(page.locator('#settings [data-file-status]')).toContainText('isn\u2019t a file this tracker saved');
 			expect(await fileText(page)).toBe('{"hello": "there"}');
-		});
-
-		test('works offline after the first visit', async ({ page, context }) => {
-			await page.goto('./');
-			await expect.poll(() => page.evaluate(() => navigator.serviceWorker.ready.then(r => !!r.active)), { timeout: 10000 }).toBe(true);
-			await page.reload();
-			await context.setOffline(true);
-			await page.reload();
-			await expect(page.locator('#open-settings')).toBeVisible();
-			await context.setOffline(false);
 		});
 	});
 }

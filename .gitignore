@@ -53,3 +53,8 @@ Temporary Items
 .nova/*
 
 # End of https://www.toptal.com/developers/gitignore/api/macos,nova,hugo
+
+### Tests ###
+node_modules/
+package-lock.json
+differences/
