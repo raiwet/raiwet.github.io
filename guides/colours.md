@@ -1,7 +1,7 @@
 # Daily colour schemes for raiwet.ca and raiwet.ca/resume
 
 Twelve colour schemes rotate daily: violet, prairie, ocean, ember, forest, dusk,
-coral, graphite, lagoon, midnight, clay, aurora. Everyone sees the same scheme on
+coral, graphite, aurora, midnight, clay, lagoon. Everyone sees the same scheme on
 a given day, switching at their local midnight. The resume always matches the
 main site because both load the same two shared files.
 
