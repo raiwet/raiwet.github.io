@@ -144,6 +144,20 @@ function toolChecks({ name, button = '#open-guide' }) {
 		await expect(page.locator('#guide')).toBeHidden();
 	});
 
+	test('on a phone, every pop-up fits the screen and only scrolls up and down', async ({ page }) => {
+		await page.setViewportSize({ width: 360, height: 740 });
+		await page.goto('./');
+		const wide = await page.evaluate(() => [...document.querySelectorAll('dialog')].flatMap(dialog => {
+			dialog.showModal();
+			const body = dialog.querySelector('.dialog-body') || dialog;
+			// Its content fits; only something wide inside it (a table, a code box) scrolls sideways, on its own
+			const problem = body.scrollWidth > body.clientWidth + 1 || getComputedStyle(body).overflowX !== 'hidden' ? [`#${dialog.id}: ${body.scrollWidth} wide in ${body.clientWidth}, overflow-x ${getComputedStyle(body).overflowX}`] : [];
+			dialog.close();
+			return problem;
+		}));
+		expect(wide).toEqual([]);
+	});
+
 	test('works offline after the first visit', async ({ page, context }) => {
 		await page.goto('./');
 		await expect.poll(() => page.evaluate(() => navigator.serviceWorker.ready.then(r => !!r.active)), { timeout: 10000 }).toBe(true);
