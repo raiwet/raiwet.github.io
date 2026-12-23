@@ -26,6 +26,9 @@ Add ?scheme=NAME to either address:
 ## Changing schemes
 - Edit colours: assets/css/schemes.css. Each scheme has a light block near the top
   and a dark block in the dark-mode section below.
+  The blocks are A to Z, to make one easy to find.
+- Change the order the days cycle in: reorder the list in scheme.js. The order of
+  the blocks in schemes.css makes no difference.
 - Add or remove a scheme: add/remove both of its blocks in schemes.css AND its
   name in the list in scheme.js.
 - Turn rotation off: delete the scheme.js line from the pages. Everything falls
