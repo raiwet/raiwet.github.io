@@ -1,11 +1,11 @@
-# When the files every tool shares change (docs/assets/js/projects and docs/assets/css/projects) or the test kit does, re-run each
+# When the files every tool shares change (docs/assets/js/projects and docs/assets/css/projects), the colours of the day (docs/assets/css/schemes.css) or the test kit does, re-run each
 # tool's own tests against this version of the site, so a change here can't quietly break one.
 name: Tool tests
 on:
   push:
-    paths: ['docs/assets/js/projects/**', 'docs/assets/css/projects/**', 'tests/kit/**', '.github/workflows/tools.yml']
+    paths: ['docs/assets/js/projects/**', 'docs/assets/css/projects/**', 'docs/assets/css/schemes.css', 'tests/kit/**', '.github/workflows/tools.yml']
   pull_request:
-    paths: ['docs/assets/js/projects/**', 'docs/assets/css/projects/**', 'tests/kit/**']
+    paths: ['docs/assets/js/projects/**', 'docs/assets/css/projects/**', 'docs/assets/css/schemes.css', 'tests/kit/**']
   workflow_dispatch:
 jobs:
   cpd-tracker:

@@ -158,7 +158,8 @@ export function toolTests(T) {
 }
 
 // T: { name, store (main storage key), backup ('safety' | 'own'),
-//      add(page, label): add one record named label, labels(page): the labels of what's kept }
+//      add(page, label): add one record named label, labels(page): the labels of what's kept,
+//      open(page): opens the record just added, if that isn't the first Edit button on the page }
 export function trackerTests(T) {
 	test.describe(`${T.name}: shared checks`, () => {
 		toolChecks({ name: T.name, button: '#open-settings' });
@@ -181,9 +182,45 @@ export function trackerTests(T) {
 				await page.evaluate(() => window.Tracker.say('Deleted it.', () => {}));
 				await expect(page.locator('#toast')).toHaveClass(/show/);
 				const message = await contrast(page, 'toast'), undo = await contrast(page, 'toast-undo');
-				expect(message, `the message, ${colorScheme}`).toBeGreaterThanOrEqual(3);
-				expect(undo, `Undo, ${colorScheme}: as easy to read as the message`).toBeGreaterThanOrEqual(message - 0.1);
+				expect(message, `the message, ${colorScheme}`).toBeGreaterThanOrEqual(4.5);
+				expect(undo, `Undo, ${colorScheme}`).toBeGreaterThanOrEqual(4.5);
 			}
+		});
+
+		// The main button and messages use the same two colours, so checking a message checks both
+		test('words are easy to read in every colour of the day', async ({ page }) => {
+			const address = test.info().project.use.baseURL;
+			await page.goto('./', { referer: new URL('/projects/', address).href });  // from the site, so it has the site's look
+			await expect(page.locator('html')).toHaveAttribute('data-scheme', /./);
+			const schemes = [...new Set([...(await fs.readFile('.site/docs/assets/css/schemes.css', 'utf8')).matchAll(/data-scheme="([\w-]+)"/g)].map(match => match[1]))];
+			await page.evaluate(() => window.Tracker.say('Deleted it.', () => {}));
+			for (const colorScheme of ['light', 'dark']) {
+				await page.emulateMedia({ colorScheme });
+				for (const scheme of schemes) {
+					await page.evaluate(scheme => { document.documentElement.dataset.scheme = scheme; }, scheme);
+					expect(await contrast(page, 'toast'), `${scheme}, ${colorScheme}`).toBeGreaterThanOrEqual(4.5);
+				}
+			}
+		});
+
+		// One pop-up for every tracker (askDelete, in tracker.js)
+		test('deleting asks first, and can be undone', async ({ page }) => {
+			const scripts = (await fs.readdir(`${DOCS}/assets/js`)).filter(name => name.endsWith('.js'));
+			for (const name of scripts) expect(await fs.readFile(`${DOCS}/assets/js/${name}`, 'utf8'), `${name}: use ask, not the browser\u2019s own box`).not.toMatch(/[^.\w](confirm|alert|prompt)\(/);
+			await page.goto('./');
+			await T.add(page, 'Delete me');
+			const openIt = T.open || (page => page.locator('main button[aria-label^="Edit "]:visible').first().click());
+			await openIt(page);
+			await page.click('#delete');
+			await expect(page.locator('#ask-no')).toBeFocused();
+			await page.keyboard.press('Enter');  // the button that changes nothing
+			await expect(page.locator('#ask')).toBeHidden();
+			expect(await T.labels(page)).toContain('Delete me');
+			await page.click('#delete');
+			await page.click('#ask-yes');
+			await expect.poll(() => T.labels(page)).not.toContain('Delete me');
+			await page.click('#toast-undo');
+			await expect.poll(() => T.labels(page)).toContain('Delete me');
 		});
 
 		test('its data carries a version number', async ({ page }) => {
