@@ -23,6 +23,9 @@
 	const height = n => { const el = pins.find(p => level(p) === n && shown(p)); return el ? el.offsetHeight : 0; };
 
 	function check() {
+		// Scrolled down, the page doesn't bounce past its end (tool.css): on an iPhone the bounce drags
+		// the pinned bars off the top. At the top it can, so pulling down to refresh still works.
+		document.documentElement.classList.toggle('scrolled-down', window.scrollY > 0);
 		ticking = false;
 		// The rows' heights first, so each knows where it holds
 		const h1 = height(1), h2 = h1 + height(2);
