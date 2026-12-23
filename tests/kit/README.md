@@ -7,6 +7,6 @@ Shared by every tool's tests, so there's one copy to keep up to date.
 - `common.mjs` holds the checks every tool shares (opens cleanly and installs, opens its Guide, works offline, no unexplained workarounds in its styles) and the ones every tracker shares (opens cleanly and installs, saves with a second copy, carries a data version, syncs to a Sheet and a second device, saves to a file another computer can share, refuses a file it didn’t make, backup and earlier copies, works offline), plus the helpers.
 - `styles.mjs` looks for `!important` and doubled classes with no comment saying why.
 
-A simple tool's `tests/` folder calls `toolTests({ name })`. Each tracker's `tests/` folder calls `trackerTests({...})` with how to add a record there, then adds its own checks. The workflow in `.github/workflows/tools.yml` re-runs them all when anything in `docs/assets/js/projects`, `docs/assets/css/projects` or here changes.
+A simple tool's `tests/` folder calls `toolTests({ name })`. Each tracker's `tests/` folder calls `trackerTests({...})` with how to add a record there, then adds its own checks. The workflow in `.github/workflows/tools.yml` re-runs them all when anything in `docs/projects/assets/js`, `docs/projects/assets/css` or here changes.
 
 A tool keeps everything for testing in its `tests/` folder: its checks (`<repo-name>.spec.mjs`), `playwright.config.mjs` and `package.json`. The commands run from there.
