@@ -16,8 +16,8 @@
 
 	var pick = new URLSearchParams(location.search).get('scheme');
 	if (schemes.indexOf(pick) === -1) {
-		var d = new Date();
-		var day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+		var today = new Date();
+		var day = Math.floor(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86400000);
 		pick = schemes[day % schemes.length];
 	}
 	document.documentElement.setAttribute('data-scheme', pick);
@@ -30,9 +30,9 @@
 	document.addEventListener('DOMContentLoaded', function () {
 		var link = document.querySelector('link[rel="icon"]');
 		var css = getComputedStyle(document.documentElement);
-		var c1 = css.getPropertyValue('--logo-1').trim();
-		var c2 = css.getPropertyValue('--logo-2').trim();
-		if (!link || !c1 || !c2) return;
+		var darkColour = css.getPropertyValue('--logo-1').trim();
+		var lightColour = css.getPropertyValue('--logo-2').trim();
+		if (!link || !darkColour || !lightColour) return;
 		var img = new Image();
 		img.onload = function () {
 			var canvas = document.createElement('canvas');
@@ -41,6 +41,6 @@
 			link.type = 'image/png';
 			link.href = canvas.toDataURL('image/png');
 		};
-		img.src = 'data:image/svg+xml,' + encodeURIComponent(mark.replace(/@1/g, c1).replace(/@2/g, c2));
+		img.src = 'data:image/svg+xml,' + encodeURIComponent(mark.replace(/@1/g, darkColour).replace(/@2/g, lightColour));
 	});
 })();

@@ -49,8 +49,8 @@ export const test = base.extend({
 
 export async function connect(page, key) {
 	await page.click('#open-settings');
-	await page.fill('#url', 'https://script.google.com/macros/s/test/exec');
-	await page.fill('#key', key);
+	await page.fill('#sheet-url, #url', 'https://script.google.com/macros/s/test/exec');
+	await page.fill('#sheet-key, #key', key);
 	await page.click('#connect');
 	await expect(page.locator('#sync-status, #sync')).toContainText(/Synced|Sync is on/i, { timeout: 15000 });
 	await page.click('#settings [data-close]');
@@ -147,8 +147,8 @@ export function trackerTests(T) {
 			await fetch(SHEET + '/', { method: 'POST', body: JSON.stringify({ key, ops: [{ action: 'save', table: tab, headers: ['ID', 'Note'], formats: ['@', '@'], rows: [['x1', 'theirs']] }], pull: [] }) });
 			await page.goto('./');
 			await page.click('#open-settings');
-			await page.fill('#url', 'https://script.google.com/macros/s/test/exec');
-			await page.fill('#key', key);
+			await page.fill('#sheet-url, #url', 'https://script.google.com/macros/s/test/exec');
+			await page.fill('#sheet-key, #key', key);
 			await page.click('#connect');
 			await expect(page.locator('dialog.sync-check')).toContainText(owner);
 			await page.click('dialog.sync-check [data-no] >> nth=1');
