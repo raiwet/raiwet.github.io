@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const SITE = path.resolve(process.env.SITE || '.site/docs');
-const TOOL = path.resolve(process.env.TOOL || 'docs');
+const TOOL = path.resolve(process.env.TOOL || '../docs');
 const SLUG = process.env.SLUG || path.basename(process.cwd());
 const MOUNTS = [[SLUG, TOOL]].concat((process.env.ALSO || '').split(/\s+/).filter(Boolean).map(m => { const [s, d] = m.split('='); return [s, path.resolve(d)]; }));
 const PORT = Number(process.env.PORT || 8174);

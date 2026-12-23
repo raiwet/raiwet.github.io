@@ -5,10 +5,13 @@
 //   an earlier copy can be put back              works offline after the first visit
 //   its data carries a version number         moving to another Sheet loses nothing
 import fs from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { workarounds } from './styles.mjs';
 import { test as base, expect } from '@playwright/test';
 export { expect };
 
+// Tests run from the tool's tests/ folder, beside its docs/
+const DOCS = existsSync('docs') ? 'docs' : '../docs';
 const SHEET = `http://localhost:${process.env.FAKESHEET_PORT || 8171}`;
 export const sheet = {
 	key: async () => (await (await fetch(SHEET + '/setup')).text()).match(/Your key: (\S+)/)[1],
@@ -115,8 +118,8 @@ function toolChecks({ name, button = '#open-guide' }) {
 	});
 
 	test('its styles have no unexplained workarounds', async () => {
-		const [, release] = (await fs.readFile('docs/index.html', 'utf8')).match(/\/assets\/css\/projects\/([^/]+)\//);
-		expect(['docs', `.site/docs/assets/css/projects/${release}`, `.site/docs/assets/js/projects/${release}`].flatMap(workarounds), 'use the layers in tool.css, or say why in a comment').toEqual([]);
+		const [, release] = (await fs.readFile(`${DOCS}/index.html`, 'utf8')).match(/\/assets\/css\/projects\/([^/]+)\//);
+		expect([DOCS, `.site/docs/assets/css/projects/${release}`, `.site/docs/assets/js/projects/${release}`].flatMap(workarounds), 'use the layers in tool.css, or say why in a comment').toEqual([]);
 	});
 
 	test('the Guide opens and closes', async ({ page }) => {
