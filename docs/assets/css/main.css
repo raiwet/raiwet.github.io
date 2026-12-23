@@ -141,7 +141,7 @@ a, a:visited {
 	color: var(--brand);
 }
 
-/* ── Contact page ───────────────────────────── */
+/* ── Contact page (and the Projects groups) ───────────────────────────── */
 
 /* Room for the footer, plus a gap above it (the footer sits 40px lower on phones) */
 .narrow-page-body {
@@ -161,7 +161,7 @@ a, a:visited {
 	line-height: 1.1;
 }
 
-.narrow-page .lede {
+.narrow-page .lede, .wide-page .lede {
 	margin: 0 0 2.5rem;
 	color: var(--text-muted);
 	font-size: 0.95rem;
@@ -240,7 +240,7 @@ a, a:visited {
 	box-shadow: 0 8px 22px color-mix(in srgb, var(--accent-color) 25%, transparent);
 }
 
-/* ── Current page ───────────────────────────── */
+/* ── Current page (and a group's projects) ───────────────────────────── */
 
 /* Room for the footer, plus a gap above it (the footer sits 40px lower on phones) */
 .wide-page-body {
@@ -322,6 +322,75 @@ a, a:visited {
 	font-size: 0.9rem;
 }
 
+/* ── Projects page ──────────────────────────── */
+/* The groups use .narrow-page (above); one group's projects use .wide-page */
+
+.narrow-page h2 a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	transition: color 0.2s;
+}
+
+.narrow-page h2 a:hover {
+	color: var(--brand);
+}
+
+.project {
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+	gap: 1.1rem;
+}
+
+.project img {
+	flex: none;
+}
+
+.wide-page .project h2 {
+	margin-bottom: 0.3rem;
+}
+
+.wide-page .project h2 a {
+	text-decoration: none;
+	transition: color 0.2s;
+}
+
+.wide-page .project:hover h2 a {
+	color: var(--brand);
+}
+
+/* The whole row opens the project */
+.project h2 a::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+}
+
+/* The way back, matching All playlists on a playlist */
+.wide-page .back-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	margin-bottom: 1.5rem;
+	padding: 0.35rem 0.95rem;
+	border: 2px solid var(--pill-bg);
+	border-radius: 20px;
+	background: var(--pill-bg);
+	color: color-mix(in srgb, var(--brand) 85%, #000000);
+	font-size: 0.9rem;
+	line-height: 1.4;
+	white-space: nowrap;
+	text-decoration: none;
+	transition: all 0.3s;
+}
+
+.wide-page .back-link:hover {
+	border-color: var(--brand);
+	background: var(--brand);
+	color: var(--brand-ink);
+}
+
 /* ── Phones and narrow windows ──────────────── */
 
 @media only screen and (max-width: 725px) {
@@ -400,6 +469,17 @@ a, a:visited {
 
 	.contact-button.primary,
 	.contact-button:hover {
+		background: var(--logo-1);
+		color: #ffffff;
+	}
+
+	/* The lighter logo colour, brightened, like All playlists */
+	.wide-page .back-link {
+		color: color-mix(in srgb, var(--logo-2) 65%, #ffffff);
+	}
+
+	.wide-page .back-link:hover {
+		border-color: var(--logo-1);
 		background: var(--logo-1);
 		color: #ffffff;
 	}

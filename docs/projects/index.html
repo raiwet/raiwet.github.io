@@ -13,6 +13,7 @@
 		<link rel="stylesheet" href="/assets/css/nav.css">
 		<link rel="stylesheet" href="/assets/css/footer.css">
 		<script src="/assets/js/nav.js" defer></script>
+		<script src="/assets/js/projects.js" defer></script>  <!-- the groups and projects: edit them there -->
 		<script src="/assets/js/footer.js" defer></script>
 		<link rel="icon" type="image/x-icon" href="/assets/ico/favicon.ico">
 		<link rel="apple-touch-icon" sizes="180x180" href="/assets/png/apple-touch-icon.png">
@@ -30,34 +31,13 @@
 		<meta property="og:image:alt" content="Michael Raiwet logo">
 		<meta name="twitter:card" content="summary_large_image">
 
-
-		<style>
-			.narrow-page h2 a { display: inline-flex; align-items: center; gap: 0.6rem; color: inherit; text-decoration: none; transition: color 0.2s; }
-			.narrow-page h2 a:hover { color: var(--brand); }
-		</style>
 	</head>
 	<body class="narrow-page-body">
 		<nav class="nav" id="site-nav" data-logo></nav>
 
-		<main class="narrow-page">
-			<h1>Projects</h1>
-			<p class="lede">Things I've made, for work and for everyone.</p>
-
-			<!-- One section per group -->
-			<section>
-				<h2><a href="/projects/personal/"><svg class="fa fa-user" viewBox="0 0 448 512" aria-hidden="true"><path d="M224 256Q278 255 314 219Q351 182 352 128Q351 74 314 37Q278 1 224 0Q170 1 133 37Q97 74 96 128Q97 182 133 219Q170 255 224 256ZM178 304Q103 306 52 357Q2 407 0 482Q1 495 9 503Q17 512 30 512H418Q431 512 439 503Q448 495 448 482Q446 407 395 357Q345 306 270 304H178Z"/></svg>Personal</a></h2>
-				<p data-group="personal"></p>
-			</section>
-			<section>
-				<h2><a href="/projects/work/"><svg class="fa fa-briefcase" viewBox="0 0 512 512" aria-hidden="true"><path d="M184 48H328Q335 49 336 56V96H176V56Q177 49 184 48ZM128 56V96H64Q37 97 19 115Q1 133 0 160V256H512V160Q511 133 493 115Q475 97 448 96H384V56Q383 33 367 17Q351 1 328 0H184Q161 1 145 17Q129 33 128 56ZM512 288H320V320Q319 335 304 336H208Q193 335 192 320V288H0V416Q1 443 19 461Q37 479 64 480H448Q475 479 493 461Q511 443 512 416V288Z"/></svg>Work</a></h2>
-				<p data-group="work"></p>
-			</section>
-			<section>
-				<h2><a href="/projects/tools/"><svg class="fa fa-wrench" viewBox="0 0 512 512" aria-hidden="true"><path d="M352 320Q420 318 465 273Q510 228 512 160Q512 137 506 116Q503 108 495 106Q488 105 482 111L405 187Q400 192 393 192H336Q321 191 320 176V119Q320 112 325 107L402 30Q407 24 406 17Q404 9 396 6Q375 0 352 0Q284 2 239 47Q194 92 192 160Q192 189 202 215L20 396Q0 416 0 444Q1 473 20 492Q39 511 68 512Q96 512 116 492L298 311Q323 320 352 320ZM80 408Q102 410 104 432Q102 454 80 456Q58 454 56 432Q58 410 80 408Z"/></svg>Tools</a></h2>
-				<p data-group="tools"></p>
-			</section>
+		<main class="narrow-page" id="projects">
+			<noscript>This page needs JavaScript to show the projects.</noscript>
 		</main>
 		<footer class="container" id="site-footer"></footer>
-		<script src="/projects/groups.js"></script>
 	</body>
 </html>

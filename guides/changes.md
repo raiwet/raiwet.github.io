@@ -184,3 +184,14 @@ All commented-out sections (Dischorus link, extra social icons) are kept.
 - The `tools` repo was renamed `projects`. Its pages are grouped into Personal,
   Work and Tools, at raiwet.ca/projects/personal/, /work/ and /tools/. Old
   raiwet.ca/tools addresses no longer work.
+
+## Projects: one page, one list (December 22, 2026)
+
+- raiwet.ca/projects is one page now. A group is raiwet.ca/projects/?p=work
+  (or `personal`, `tools`), the way playlists work. The separate pages for
+  each group are gone, and so are their addresses.
+- Every group and project is in one list, `assets/js/projects.js`. Projects
+  show A to Z by themselves. An Archive group is there, commented out.
+- The styles moved from each page into `assets/css/main.css`.
+- Deleted: `projects/groups.js`, the `qr/` page that forwarded to Contact, and
+  the shared tool files' releases 2026-12 and 2026-12b, which no tool uses.
