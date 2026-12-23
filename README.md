@@ -11,6 +11,7 @@ stays in the repo but isn't on the website.
 | `docs/` | **The website.** `index.html` (homepage), `current/`, `contact/`, `projects/`, `CNAME` |
 | `docs/assets/js/projects.js` | The groups and projects on raiwet.ca/projects. Add, move or reword one here |
 | `docs/assets/` | Shared colours, nav, footer, icons and images (also used by the resume and playlists) |
+| `tests/` | What the tools' tests share (`kit/`), and a before-and-after comparison of how they look (`compare/`) |
 | `guides/` | How-to guides and change notes |
 
 ## Guides

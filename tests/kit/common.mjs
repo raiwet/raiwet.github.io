@@ -5,13 +5,12 @@
 //   an earlier copy can be put back              works offline after the first visit
 //   its data carries a version number         moving to another Sheet loses nothing
 import fs from 'node:fs/promises';
-import { existsSync } from 'node:fs';
 import { workarounds } from './styles.mjs';
 import { test as base, expect } from '@playwright/test';
 export { expect };
 
 // Tests run from the tool's tests/ folder, beside its docs/
-const DOCS = existsSync('docs') ? 'docs' : '../docs';
+const DOCS = '../docs';
 const SHEET = `http://localhost:${process.env.FAKESHEET_PORT || 8171}`;
 export const sheet = {
 	key: async () => (await (await fetch(SHEET + '/setup')).text()).match(/Your key: (\S+)/)[1],
