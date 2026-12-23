@@ -4,12 +4,12 @@ Each tool (raiwet.ca/cpd-tracker, raiwet.ca/journal, …) lives in its own repo 
 files shared by all of them from the main site, by dated release: scripts from
 `/assets/js/projects/<release>/`, styles from `/assets/css/projects/<release>/`.
 
-    <link rel="stylesheet" href="/assets/css/projects/2026-12b/tool.css">
-    <script src="/assets/js/projects/2026-12b/store.js"></script>
+    <link rel="stylesheet" href="/assets/css/projects/2026-12c/tool.css">
+    <script src="/assets/js/projects/2026-12c/store.js"></script>
 
-The current release is **2026-12b**.
+The current release is **2026-12c**.
 
-## Styles (`/assets/css/projects/2026-12b/`)
+## Styles (`/assets/css/projects/2026-12c/`)
 
 | File | What it is |
 | --- | --- |
@@ -21,7 +21,7 @@ A tool loads all three, then its own `style.css`, which holds only what's differ
 The Password Generator and Coordinate Converter have their own base look, so they leave out
 `tool.css`. A tracker's page is `<main class="tool tracker">`.
 
-## Scripts (`/assets/js/projects/2026-12b/`)
+## Scripts (`/assets/js/projects/2026-12c/`)
 
 | File | What it is | Used by |
 | --- | --- | --- |
@@ -31,19 +31,20 @@ The Password Generator and Coordinate Converter have their own base look, so the
 | `copy.js` | A copy button at the right end of a box marked `data-copy`, shown on hover (always on touch screens) | Trackers |
 | `pin.js` | Tab bars and headings that stay at the top while scrolling (`class="pin"`; a second row `pin pin-2`; a heading that holds until its section passes `pin pin-3`; `pin-hide` hidden while pinned on phones) | Trackers |
 | `install.js`, `sw-core.js` | Works offline, and can be installed as an app | Every tool |
-| `popup.js` | The Guide pop-up, for the simple tools | Simple tools |
+| `popup.js` | Opens and closes the pop-ups, opens the Guide (at a topic, with `data-open-guide`), and keeps pop-ups above a phone's keyboard | Every tool |
 | `dates.js` | Dates as yyyy-mm-dd, with its own calendar on computers | Tools with dates |
 | `choices.js` | Pill buttons that un-pick on a second tap | Where wanted |
 | `store.js` | A second copy of what's saved on the device | Trackers |
 | `safety.js` | Backups, earlier copies, and warnings when something isn't saved | Trackers |
 | `sync.js` | Saving and syncing: a Google Sheet, or a file on this computer | Trackers |
+| `tracker.js` | What every tracker's page does the same way: messages with Undo, the Sheet connection in Settings, Export, location, edit and remove buttons, dates. Its top comment lists it all | Trackers |
 | `sheet-script.gs` | The Google Apps Script each tracker's Sheet runs | Trackers |
 
 ## Releases
 
 A tool only uses the release it names, so a change here can only reach the tools on
-that release. A release is named for the year and month it was made (a second one in the
-same month adds a letter: `2026-12b`), and lives in two folders with the same name: one under `js/projects/`, one under `css/projects/`.
+that release. A release is named for the year and month it was made (another in the
+same month adds a letter: `2026-12c`), and lives in two folders with the same name: one under `js/projects/`, one under `css/projects/`.
 
 - **Small fixes** (something clearly broken or off) go into the current release, and
   every tool on it picks them up.
@@ -56,6 +57,9 @@ same month adds a letter: `2026-12b`), and lives in two folders with the same na
 
 ## What changed in each release
 
+- **2026-12c**: the JavaScript each tracker carried a copy of is in `tracker.js` and `popup.js`
+  once. Fixes a fault in four trackers: connecting a new, empty Sheet emptied the device
+  (`moveIn` in `sync.js`). Every Export now opens properly in Excel, accents and emoji included.
 - **2026-12b**: the CSS the trackers each carried a copy of is in `tool.css` and `popup.css`
   once, and unused rules are gone. Trackers are `class="tool tracker"`, load `popup.css`, and
   their status line is `#sync-status` (it was `#sync`). `.two-col` is gone: `guide.js` lays
