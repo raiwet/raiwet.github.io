@@ -4,12 +4,12 @@ Each tool (raiwet.ca/cpd-tracker, raiwet.ca/journal, …) lives in its own repo 
 files shared by all of them from the main site, by dated release: scripts from
 `/assets/js/projects/<release>/`, styles from `/assets/css/projects/<release>/`.
 
-    <link rel="stylesheet" href="/assets/css/projects/2026-12c/tool.css">
-    <script src="/assets/js/projects/2026-12c/store.js"></script>
+    <link rel="stylesheet" href="/assets/css/projects/2026-12-23/tool.css">
+    <script src="/assets/js/projects/2026-12-23/store.js"></script>
 
-The current release is **2026-12c**.
+The current release is **2026-12-23**.
 
-## Styles (`/assets/css/projects/2026-12c/`)
+## Styles (`/assets/css/projects/2026-12-23/`)
 
 | File | What it is |
 | --- | --- |
@@ -17,8 +17,14 @@ The current release is **2026-12c**.
 | `popup.css` | Pop-ups (Guide, Settings and the rest) and the buttons under each tool that open them |
 | `scroll.css` | The scroll bars |
 
-A tool loads all three, then its own `style.css`, which holds only what's different there.
-## Scripts (`/assets/js/projects/2026-12c/`)
+A tool loads all three, then its own `style.css`, which holds only what's different there. A tracker's page is `<main class="tool tracker">`.
+
+**The styles are in layers**, set out at the top of `tool.css`: `defaults`, `site`, `base`,
+`parts`. A later layer always wins, however short its selectors, and a tool's own `style.css`
+(in no layer) wins over them all. So a rule never needs `!important` or a doubled class
+(`.card.card`) to win. The tests fail if one appears without a comment saying why.
+
+## Scripts (`/assets/js/projects/2026-12-23/`)
 
 | File | What it is | Used by |
 | --- | --- | --- |
@@ -34,26 +40,30 @@ A tool loads all three, then its own `style.css`, which holds only what's differ
 | `store.js` | A second copy of what's saved on the device | Trackers |
 | `safety.js` | Backups, earlier copies, and warnings when something isn't saved | Trackers |
 | `sync.js` | Saving and syncing: a Google Sheet, or a file on this computer | Trackers |
-| `tracker.js` | What every tracker's page does the same way: messages with Undo, the Sheet connection in Settings, Export, location, edit and remove buttons, dates. Its top comment lists it all | Trackers |
+| `tracker.js` | What every tracker's page does the same way: messages with Undo, the Sheet connection in Settings, Export, reading a CSV, dropping a file on the page, location, edit and remove buttons, dates. Its top comment lists it all | Trackers |
 | `sheet-script.gs` | The Google Apps Script each tracker's Sheet runs | Trackers |
 
 ## Releases
 
 A tool only uses the release it names, so a change here can only reach the tools on
-that release. A release is named for the year and month it was made (another in the
-same month adds a letter: `2026-12c`), and lives in two folders with the same name: one under `js/projects/`, one under `css/projects/`.
+that release. A release is named for the date it was made (yyyy-mm-dd), and lives in two
+folders with the same name: one under `js/projects/`, one under `css/projects/`.
 
 - **Small fixes** (something clearly broken or off) go into the current release, and
   every tool on it picks them up.
 - **Anything that could change how a tool looks or works** goes in a new release, like
-  `2027-06/`: copy both folders, make the change, move one tool to it and check it,
-  then the rest whenever it suits. Each tool's README says which release it uses.
+  `2027-06-15/`: copy both folders, make the change, move one tool to it and check it,
+  then the rest whenever it suits. `tests/compare` shows whether anything looks different. Each tool's README says which release it uses.
 - **Old releases** can be deleted (both folders) once no tool uses them.
-- **The tests** re-run every tracker whenever a shared file changes
+- **The tests** re-run every tool's checks whenever a shared file changes
   (`.github/workflows/tools.yml`), so a change that breaks one shows up as a failed run.
 
 ## What changed in each release
 
+- **2026-12-23**: the styles are in cascade layers, so about 110 `!important` and every doubled
+  class are gone. Tick boxes, the − and + stepper and the "+ New" button are in `tool.css`;
+  reading a CSV and dropping a file are in `tracker.js`. A saved page opened on a slow
+  connection no longer breaks if its release has been deleted (`sw-core.js`).
 - **2026-12c**: the JavaScript each tracker carried a copy of is in `tracker.js` and `popup.js`
   once. Fixes a fault in four trackers: connecting a new, empty Sheet emptied the device
   (`moveIn` in `sync.js`). Every Export now opens properly in Excel, accents and emoji included.
