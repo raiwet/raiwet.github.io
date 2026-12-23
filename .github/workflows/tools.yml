@@ -1,5 +1,5 @@
 # When the files every tool shares change (docs/assets/js/projects and docs/assets/css/projects) or the test kit does, re-run each
-# tracker's own tests against this version of the site, so a change here can't quietly break one.
+# tool's own tests against this version of the site, so a change here can't quietly break one.
 name: Tool tests
 on:
   push:
@@ -28,4 +28,19 @@ jobs:
     with: { site-ref: '${{ github.sha }}' }
   workout-tracker:
     uses: raiwet/workout-tracker/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
+  coordinate-converter:
+    uses: raiwet/coordinate-converter/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
+  link-cleaner:
+    uses: raiwet/link-cleaner/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
+  password-generator:
+    uses: raiwet/password-generator/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
+  qr-code-maker:
+    uses: raiwet/qr-code-maker/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
+  text-cleaner:
+    uses: raiwet/text-cleaner/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
