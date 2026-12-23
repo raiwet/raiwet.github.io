@@ -1,9 +1,14 @@
 # Cleanup notes: raiwet.ca
 
+## December 23, 2026: easier to read
+- `--brand` in light mode is a little darker in prairie, coral and aurora, so white
+  words on it are easy to read. The logos keep their own colours.
+
 ## December 23, 2026: folders
 - `assets/vcard` is now `assets/vcf`, named for the file type like the folders beside it.
 - Every tool's repo is laid out like this one: `docs/assets/css`, `js`, `png` and `svg`,
   and everything for testing in `tests/`. A tool's picture is `assets/svg/icon.svg`.
+
 ## December 17, 2026: hidden wrench link
 - The footer's wrench can quietly link somewhere: add `data-wrench-link`
   to a page's `<footer>`. Playlists uses it to reach the import tool. It

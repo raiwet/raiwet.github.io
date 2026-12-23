@@ -19,6 +19,8 @@
 	--bg: #ffffff;
 	--text: rgba(0, 0, 0, 0.8);
 	--brand-ink: #ffffff;
+	--danger: #b42318;  /* deleting, and what needs attention */
+	--danger-ink: #ffffff;
 	--brand-soft: var(--brand);
 	--pill-bg: color-mix(in srgb, var(--brand-soft) 20%, var(--bg));
 	/* Quieter text: grey with a tint of the tool's colour, like the site's */
@@ -35,6 +37,7 @@
 		--bg: #1b1b1d;
 		--text: rgba(255, 255, 255, 0.88);
 		--brand-ink: #1b1b1d;
+		--danger: #d92d20;
 		--text-muted: color-mix(in srgb, var(--brand) 40%, #a6a6a6);
 		--box-bg: color-mix(in srgb, var(--brand) 18%, var(--bg));  /* a light tint, so boxes stand out in the dark */
 		--btn-bg: color-mix(in srgb, var(--brand) 26%, var(--bg));  /* a bit stronger than the boxes */
@@ -182,7 +185,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }  /* iPhones oth
 .tool .sync-alert { line-height: 1.5; }  /* the file's gone missing: plain text, its first sentence in red */
 .tool .sync-alert button.link { font: inherit; }
 .tool .sync-alert:not([hidden]) + .sheet-state { margin-top: 1rem; }  /* room between the notice and the file's name */
-.tool .sync-alert > b { color: var(--danger, #b42318); }  /* the first sentence only, not the links */
+.tool .sync-alert > b { color: var(--danger); }  /* the first sentence only, not the links */
 .sync-bar .sync-allow { flex: none; }
 
 /* The slot that holds messages ("Added", Undo) sits in the row with Settings and Guide. The message
@@ -334,6 +337,10 @@ html { scroll-padding-top: calc(var(--pin-h2, 0px) + 0.75rem); }  /* scrolling t
 
 /* Categories in Settings, or in a form */
 .category-fields { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; }
+
+/* Delete, when it asks if you're sure: red, so it can't be mistaken for anything else */
+.tool button.danger { border-color: var(--danger); background: var(--danger); color: var(--danger-ink); }
+@media (hover: hover) { .tool button.danger:hover { background: color-mix(in srgb, var(--danger) 88%, #000); } }
 
 /* + New, beside the categories: a dashed outline */
 .new-category { padding: 0 1rem; border: 2px dashed var(--brand); background: none; font-weight: 500; }

@@ -12,6 +12,11 @@
 //   pencilButton(label, action)  binButton(label, action)     round Edit and Remove buttons
 // Messages
 //   say('Saved.')   say('Deleted.', undo)                     with an Undo button
+// Asking first, in a pop-up
+//   ask('Clear the form?', action, { text, yes: 'Clear', no: 'Keep typing' })
+//   askDelete('book', { name, details, remove, restore })
+//                                        asks, deletes, says so, and offers Undo. Add text or done only
+//                                        where the usual words don't fit
 //   formProblem('book', otherwise)       gives showProblem(text, box): what's wrong, in #book-status, and
 //                                        marks the box in #book-form
 // Settings
@@ -74,6 +79,33 @@
 		if (toast.parentElement !== host) { hide(); host.append(toast); }
 		requestAnimationFrame(() => requestAnimationFrame(() => toast.classList.add('show')));
 		toastTimer = setTimeout(hide, Math.min(8000, (undo ? 6000 : 3000) + text.length * 30));
+	}
+
+	// ── Asking first ─────────────────────────────
+	// One pop-up for every "are you sure?". The tool gives the question and what to do; the rest
+	// has words that suit most. The button that changes nothing is ready to press, so Enter is safe.
+	const askTitle = el('h2', { id: 'ask-title' }), askBody = el('div', { className: 'dialog-body' }), askCancel = el('button', { type: 'button', textContent: 'Cancel' });
+	const askPopup = el('dialog', { id: 'ask', className: 'small-dialog' }, el('div', { className: 'dialog-head' }, askTitle, askCancel), askBody);
+	askPopup.setAttribute('aria-labelledby', 'ask-title');
+	askCancel.dataset.close = '';  // popup.js closes it, here and with a tap outside
+	document.querySelector('main').append(askPopup);
+	function ask(question, action, { name, details, text, yes = 'Delete', no = 'Keep it' } = {}) {
+		const keep = el('button', { type: 'button', id: 'ask-no', textContent: no, onclick: () => askPopup.close() });
+		askTitle.textContent = question;
+		askBody.replaceChildren(...[
+			name && el('p', {}, el('b', { textContent: name }), ...(details ? [el('br'), details] : [])),
+			text && el('p', { className: 'muted', textContent: text }),
+			el('div', { className: 'row' }, el('button', { type: 'button', id: 'ask-yes', className: 'danger', textContent: yes, onclick: () => { askPopup.close(); action(); } }), keep),
+		].filter(Boolean));
+		askPopup.showModal();
+		keep.focus();
+	}
+	// Deleting works the same way everywhere. remove() takes it away; restore() puts it back.
+	function askDelete(thing, { name, details, text = 'It\u2019s removed from this device, and from your Google Sheet or file if you use one.', remove, restore, done = `Deleted ${name}.` }) {
+		ask(`Delete this ${thing}?`, () => {
+			remove();
+			say(done, () => { restore(); say('It\u2019s back.'); });
+		}, { name, details, text: `${text} You can undo it for a few seconds afterwards.` });
 	}
 
 	// A problem in a pop-up's form is said there, beside the box it's about. With no text, it's
@@ -300,5 +332,5 @@
 		});
 	}
 
-	window.Tracker = { $, el, newId, today, niceDate, monthName, growToFit, pencilButton, binButton, say, formProblem, connectionSettings, download, downloadCsv, parseCSV, dropFiles, keepSyncing, locationBox, mapLink };
+	window.Tracker = { $, el, newId, today, niceDate, monthName, growToFit, pencilButton, binButton, say, ask, askDelete, formProblem, connectionSettings, download, downloadCsv, parseCSV, dropFiles, keepSyncing, locationBox, mapLink };
 })();

@@ -55,6 +55,7 @@ the bottom of `assets/css/schemes.css`:
 
 Where a logo colour is too pale to read on the page (a yellow, for
 example), `--brand` is nudged a little darker (lighter in dark mode) just
-enough to stay readable. When you add a scheme, add a block there too:
+enough to stay readable, with white words on it too: a contrast of at least
+4.5. The tools' tests check every scheme. When you add a scheme, add a block there too:
 copy one and set the colours from the new scheme's logo.
 

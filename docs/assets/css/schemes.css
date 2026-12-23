@@ -286,7 +286,7 @@ html, html[data-scheme="violet"] {
 }
 
 html[data-scheme="prairie"] {
-	--brand: #c48706;
+	--brand: #9d6b02;
 	--brand-ink: #ffffff;
 	--brand-soft: #e0a526;
 	--brand-soft-ink: #1f1f1f;
@@ -326,7 +326,7 @@ html[data-scheme="dusk"] {
 }
 
 html[data-scheme="coral"] {
-	--brand: #ee6b53;
+	--brand: #ca4a34;
 	--brand-ink: #ffffff;
 	--brand-soft: #ff8559;
 	--brand-soft-ink: #1f1f1f;
@@ -366,7 +366,7 @@ html[data-scheme="clay"] {
 }
 
 html[data-scheme="aurora"] {
-	--brand: #10a578;
+	--brand: #028560;
 	--brand-ink: #ffffff;
 	--brand-soft: #20c997;
 	--brand-soft-ink: #1f1f1f;
