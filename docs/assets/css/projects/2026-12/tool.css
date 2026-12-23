@@ -110,13 +110,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }  /* iPhones oth
 .tool .button[aria-disabled="true"] { pointer-events: none; }
 /* Other buttons and unpicked choices: a light tint of the tool's colour, no border.
    Greyed out: no tint, just a faint dashed outline. Picked and main buttons are filled. */
-.tool :is(button, .button):not(.main, .link, .quiet, .nudge-close, .stepper *, .weigh *, .stars *),
+.tool :is(button, .button):not(.main, .link, .quiet, .nudge-close, .stepper *, .stars *),
 .tool .choices:not(.views) input:not(:checked) + span { background: var(--btn-bg); border-color: transparent; }
 @media (hover: hover) {  /* a little darker under the pointer, like the tabs */
-	.tool :is(button, .button):not(:disabled, [aria-disabled="true"], .main, .link, .quiet, .nudge-close, .stepper *, .weigh *, .stars *):hover,
+	.tool :is(button, .button):not(:disabled, [aria-disabled="true"], .main, .link, .quiet, .nudge-close, .stepper *, .stars *):hover,
 	.tool .choices:not(.views) label:hover input:not(:checked) + span { background: color-mix(in srgb, var(--brand) 12%, var(--btn-bg)); }
 }
-.tool :is(button:disabled, .button[aria-disabled="true"]):not(.main, .link, .quiet, .stepper *, .weigh *, .stars *) { background: none; border: 2px dashed color-mix(in srgb, var(--brand) 30%, var(--bg)); }
+.tool :is(button:disabled, .button[aria-disabled="true"]):not(.main, .link, .quiet, .stepper *, .stars *) { background: none; border: 2px dashed color-mix(in srgb, var(--brand) 30%, var(--bg)); }
 .tool :is(button:disabled, .button[aria-disabled="true"]) { border-color: color-mix(in srgb, var(--brand) 35%, var(--bg)); color: color-mix(in srgb, var(--text) 45%, var(--bg)); cursor: default; }
 .tool button.main:disabled { background: color-mix(in srgb, var(--brand) 35%, var(--bg)); border-color: transparent; color: color-mix(in srgb, var(--brand) 75%, var(--text)); }
 /* Boxes you can't change right now, like a connected Sheet's address until you tap Edit */
@@ -162,7 +162,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }  /* iPhones oth
 .tool .sync-alert button.link { font: inherit; }
 .tool .sync-alert:not([hidden]) + .sheet-state { margin-top: 1rem !important; }  /* room between the notice and the file's name */
 .tool .sync-alert > b { color: var(--danger, #b42318); }  /* the first sentence only, not the links */
-:is(.sync-bar, .bar) .sync-allow { flex: none; }
+.sync-bar .sync-allow { flex: none; }
 
 /* The slot that holds messages ("Added", Undo) sits in the row with Settings and Guide. The message
    itself floats at the bottom of the screen, so the slot takes no room, and Settings lines up with
