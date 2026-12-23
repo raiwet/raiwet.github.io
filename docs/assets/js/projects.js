@@ -11,7 +11,7 @@
 // PROJECTS: one line per project, in any order: they show A to Z.
 //   group   the id of the group it's in. To move a project, change this.
 //   href    where it goes. Start with / for pages on this site.
-//   icon    its picture. Leave it out for a tool: its own icon.svg is used.
+//   icon    its picture. Leave it out for a tool: its own assets/svg/icon.svg is used.
 //   newTab  true = open in a new tab
 //
 // To hide a line without deleting it, put // at the start.
@@ -81,7 +81,7 @@ const projects = [
 				.sort((a, b) => a.name.localeCompare(b.name, 'en'))
 				.map(project => `
 					<section class="project">
-						<img src="${esc(project.icon || project.href + 'icon.svg')}" alt="" width="52" height="52">
+						<img src="${esc(project.icon || project.href + 'assets/svg/icon.svg')}" alt="" width="52" height="52">
 						<div>
 							<h2><a href="${esc(project.href)}"${project.newTab ? ' target="_blank" rel="noopener"' : ''}>${esc(project.name)}</a></h2>
 							<p>${esc(project.text)}</p>
