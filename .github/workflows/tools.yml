@@ -68,6 +68,18 @@ jobs:
   text-cleaner:
     uses: raiwet/text-cleaner/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
+  biology-guide:
+    uses: raiwet/biology-guide/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
+  chemistry-guide:
+    uses: raiwet/chemistry-guide/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
+  math-guide:
+    uses: raiwet/math-guide/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
+  physics-guide:
+    uses: raiwet/physics-guide/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
   deposit-guide:
     uses: raiwet/deposit-guide/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }

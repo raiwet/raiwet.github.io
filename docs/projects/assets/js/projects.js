@@ -17,7 +17,7 @@
 // To hide a line without deleting it, put // at the start.
 
 const groups = [
-	{ id: "education", title: "Education", icon: "graduation-cap", text: "A library of books and poems, and guides for learning glacial geology, structure, minerals, geochemistry, geophysics and ore deposits." },
+	{ id: "education", title: "Education", icon: "graduation-cap", text: "A library of books and poems, and guides for learning math, physics, chemistry, biology, and most branches of geology." },
 	{ id: "personal", title: "Personal", icon: "user", text: "My blog and playlists, a contacts organizer, a journal, and trackers for reading, spending, subscriptions, weight and workouts." },
 	{ id: "tools", title: "Tools", icon: "wrench", text: "Small tools for everyday things, like dates, links, passwords, QR codes, text and units." },
 	{ id: "work", title: "Work", icon: "briefcase", text: "Certificate and CPD trackers, a coordinate converter, rock classifier and mineral identifier for the field, and my resume." },
@@ -26,12 +26,16 @@ const groups = [
 
 const projects = [
 	// Education
+	{ name: "Biology Guide", group: "education", href: "/biology-guide/", text: "Learn biology from scratch, practise it, and use it: cells, energy, genes, evolution, bodies and ecology." },
+	{ name: "Chemistry Guide", group: "education", href: "/chemistry-guide/", text: "Learn chemistry from scratch, practise it, and use it: weighing a formula, balancing a reaction, pH, solutions and gases." },
 	{ name: "Deposit Guide", group: "education", href: "/deposit-guide/", text: "How ore deposits form, what each kind looks like, and where each metal comes from. Lessons, practice, and pages to look things up." },
 	{ name: "Geochemistry Guide", group: "education", href: "/geochemistry-guide/", text: "Learn geochemistry from scratch, practise it, and use it: drill intercepts, spider plots, alteration, lab checks and more." },
 	{ name: "Geophysics Guide", group: "education", href: "/geophysics-guide/", text: "Learn geophysics from scratch, practise it, and use it: picking a survey, magnetics, gravity, seismic, well logs and lag." },
 	{ name: "Glacial Guide", group: "education", href: "/glacial-guide/", text: "Teaches you to read glacial deposits: till, outwash, lake beds and more. What to look at, what each clue means, how to write it up, and cases to practise on." },
 	{ name: "Library", group: "education", href: "/library/", text: "Books and poems worth keeping, easy to read, with notes and a random passage." },
+	{ name: "Math Guide", group: "education", href: "/math-guide/", text: "Learn math from scratch, practise it, and use it: percents, equations, triangles, growth, graphs, and lists of numbers." },
 	{ name: "Mineralogy Guide", group: "education", href: "/mineralogy-guide/", text: "Learn mineralogy from scratch, practise it, and use it: crystals, thin sections, formulas, and which minerals go together." },
+	{ name: "Physics Guide", group: "education", href: "/physics-guide/", text: "Learn physics from scratch, practise it, and use it: motion, slopes, pressure, waves, light, circuits and half-lives." },
 	{ name: "Structure Guide", group: "education", href: "/structure-guide/", text: "Learn structural geology from scratch, practise it, and use it: stereonets, core angles, true thickness and more." },
 
 	// Personal
