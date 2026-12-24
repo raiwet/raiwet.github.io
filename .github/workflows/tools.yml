@@ -74,6 +74,9 @@ jobs:
   geochemistry-guide:
     uses: raiwet/geochemistry-guide/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
+  geophysics-guide:
+    uses: raiwet/geophysics-guide/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
   glacial-guide:
     uses: raiwet/glacial-guide/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
