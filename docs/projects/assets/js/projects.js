@@ -18,7 +18,7 @@
 // To hide a line without deleting it, put // at the start.
 
 const groups = [
-	{ id: "guides", title: "Guides", icon: "graduation-cap", href: "/guides/", text: "For learning math, the sciences, most branches of geology, computers, logic, philosophy, history, politics and Canada, all from scratch." },
+	{ id: "guides", title: "Guides", icon: "graduation-cap", href: "/guides/", text: "For learning math, statistics, the sciences, most branches of geology, fossils and dinosaurs, computers, logic, philosophy, literature, history, politics and Canada, all from scratch." },
 	{ id: "personal", title: "Personal", icon: "user", text: "My blog, library and playlists, a contacts organizer, a journal, and trackers for reading, spending, subscriptions, weight and workouts." },
 	{ id: "tools", title: "Tools", icon: "wrench", text: "Small tools for everyday things, like dates, links, passwords, QR codes, text and units." },
 	{ id: "work", title: "Work", icon: "briefcase", text: "Certificate and CPD trackers, a coordinate converter, rock classifier and mineral identifier for the field, and my resume." },
