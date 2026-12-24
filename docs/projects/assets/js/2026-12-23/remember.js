@@ -49,7 +49,7 @@
 		if (t.type === 'radio' && t.checked && tabNames.includes(t.name)) { saved[t.name] = t.value; save(); }
 	}, true);
 	const remember = () => {
-		for (const name of tabNames) { const r = document.querySelector(`input[type="radio"][name="${name}"]:checked`); if (r) saved[name] = r.value; }
+		for (const name of tabNames) { const r = document.querySelector(`input[type="radio"][name="${name}"]:checked`); if (r) saved[name] = r.value; else delete saved[name]; }  // none picked: a choice that can be unpicked
 		saved.y = Math.round(scrollY);
 		save();
 	};

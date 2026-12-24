@@ -3,7 +3,7 @@
 //   raiwet.ca/projects/          the groups
 //   raiwet.ca/projects/?p=work   the projects in one group
 //
-// GROUPS: one line per group, in the order shown.
+// GROUPS: one line per group, in the order shown: A to Z, with Archive last once it's used.
 //   id      what goes after ?p= in the address, and in each project's `group`
 //   icon    an icon name from the list at the bottom (see guides/icons.md)
 //   A group with no projects is hidden until it has one.
@@ -17,14 +17,15 @@
 // To hide a line without deleting it, put // at the start.
 
 const groups = [
-	{ id: "personal", title: "Personal", icon: "user", text: "My playlists and blog, a journal, and trackers for reading, spending, subscriptions, weight and workouts." },
-	{ id: "work", title: "Work", icon: "briefcase", text: "Tools for geology in the field, CPD and certificate trackers, and my resume." },
-	{ id: "tools", title: "Tools", icon: "wrench", text: "Small tools for everyday things, like passwords, links, QR codes and text." },
+	{ id: "personal", title: "Personal", icon: "user", text: "My blog and playlists, a contacts organizer, a journal, and trackers for reading, spending, subscriptions, weight and workouts." },
+	{ id: "tools", title: "Tools", icon: "wrench", text: "Small tools for everyday things, like links, passwords, QR codes and text." },
+	{ id: "work", title: "Work", icon: "briefcase", text: "Certificate and CPD trackers, a coordinate converter for the field, and my resume." },
 	// { id: "archive", title: "Archive", icon: "box-archive", text: "Things I've retired." },
 ];
 
 const projects = [
 	// Personal
+	{ name: "Contacts Organizer", group: "personal", href: "/contacts-organizer/", text: "Keeps your contacts in groups you choose, with vCard files in and out." },
 	{ name: "Dischorus", group: "personal", href: "https://dischorus.com", icon: "/projects/assets/svg/dischorus.svg", newTab: true, text: "My blog." },
 	{ name: "Journal", group: "personal", href: "/journal/", text: "A line or two a day." },
 	{ name: "Playlists", group: "personal", href: "/playlists/", icon: "/projects/assets/svg/playlists.svg", text: "My playlists, with links to listen on Apple Music, Spotify and YouTube." },
@@ -34,17 +35,17 @@ const projects = [
 	{ name: "Weight Tracker", group: "personal", href: "/weight-tracker/", text: "Tracks your weight, BMI and goal." },
 	{ name: "Workout Tracker", group: "personal", href: "/workout-tracker/", text: "Logs workouts and charts your progress." },
 
-	// Work
-	{ name: "Certificate Tracker", group: "work", href: "/certificate-tracker/", text: "Keeps certificates and tickets in one place, and shows what expires next." },
-	{ name: "Coordinate Converter", group: "work", href: "/coordinate-converter/", text: "Converts between LSD, latitude/longitude and UTM, with map links." },
-	{ name: "CPD Tracker", group: "work", href: "/cpd-tracker/", text: "Logs APEGS continuing professional development, tracks banked credits, and prints a year's record." },
-	{ name: "Resume", group: "work", href: "/resume/", icon: "/projects/assets/svg/resume.svg", text: "My work history in geology." },
-
 	// Tools
 	{ name: "Link Cleaner", group: "tools", href: "/link-cleaner/", text: "Takes the tracking out of links before you share them." },
 	{ name: "Password Generator", group: "tools", href: "/password-generator/", text: "Makes passwords from random words. Runs entirely on your device." },
 	{ name: "QR Code Maker", group: "tools", href: "/qr-code-maker/", text: "Makes codes for links, Wi-Fi, contacts and more, as SVG or PNG." },
 	{ name: "Text Cleaner", group: "tools", href: "/text-cleaner/", text: "Trims, changes case, sorts lists, and finds and replaces." },
+
+	// Work
+	{ name: "Certificate Tracker", group: "work", href: "/certificate-tracker/", text: "Keeps certificates and tickets in one place, and shows what expires next." },
+	{ name: "Coordinate Converter", group: "work", href: "/coordinate-converter/", text: "Converts between LSD, latitude/longitude and UTM, with map links." },
+	{ name: "CPD Tracker", group: "work", href: "/cpd-tracker/", text: "Logs APEGS continuing professional development, tracks banked credits, and prints a year's record." },
+	{ name: "Resume", group: "work", href: "/resume/", icon: "/projects/assets/svg/resume.svg", text: "My work history in geology." },
 ];
 
 

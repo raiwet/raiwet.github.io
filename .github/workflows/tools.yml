@@ -14,6 +14,9 @@ jobs:
   certificate-tracker:
     uses: raiwet/certificate-tracker/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
+  contacts-organizer:
+    uses: raiwet/contacts-organizer/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
   spending-tracker:
     uses: raiwet/spending-tracker/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }

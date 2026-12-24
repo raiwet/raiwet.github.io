@@ -43,6 +43,11 @@ export const screens = {
 		['add', view('add')], ['no name', click('#save')], ['renewing', all(view('list'), clickAt('.certificate .item-buttons button:first-child', 0))], ['renewed', all(fill('expires', '2030-01-25'), click('#save'))],
 		['editing', click('.certificate [aria-label^="Edit"]')], ['dropping a file', show('drop-zone')],
 	],
+	'contacts-organizer': [
+		...[['Ann', 'Roy'], ['Ann', 'Roy'], ['Zed', 'Ng']].map(([first, last], i) => [`contact ${i + 1}`, all(view('add'), fill('first', first), fill('last', last), fill('organization', `Company ${i}`), inPage(i => { document.querySelector('#phones input').value = `306 555 010${i}`; document.querySelector('#groups .new-label').value = 'Crew'; }, i), click('#save'))]),
+		['one contact', click('.contact-name')], ['selecting', all(close, click('#select-start'), click('.contact input'))], ['a group for them', click('#selected-group')],
+		['editing', all(close, click('#select-done'), click('.contact .icon-btn'))], ['more details', inPage(() => { document.getElementById('more-details').open = true; })], ['organize', view('organize')], ['dropping a file', show('drop-zone')],
+	],
 	'workout-tracker': [
 		['a set', all(view('log'), fill('exercise', 'Bench press'), inPage(() => { const boxes = document.querySelectorAll('#sets input'); boxes[0].value = '40'; boxes[1].value = '8'; boxes.forEach(b => b.dispatchEvent(new Event('input', { bubbles: true }))); }), fill('notes', 'Felt good'))],
 		['saved', click('#save')], ...[0, 0.25, 0.5, 0.75, 1].map(i => [`exercise ${i}`, choose('exercise', i)]),

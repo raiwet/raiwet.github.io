@@ -11,6 +11,8 @@
 	  Journal: "Journal"
 	  CPD Tracker: "Activities", "Claims", "Plans", "Settings" and "Requirements"
 	  Reading Tracker: "Books" and "Reading settings"
+	  Certificate Tracker: "Certificates" and "Certificate settings"
+	  Contacts Organizer: "Contacts"
 
 	Pictures you upload (like book covers) are saved as files in your Google Drive,
 	in a folder the tool names, such as reading-tracker/covers. That's why setup asks

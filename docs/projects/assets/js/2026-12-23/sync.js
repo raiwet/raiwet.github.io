@@ -87,7 +87,8 @@
 	// A new tracker adds its tabs here. (CPD's "Settings" is left out: too general a name to go by.)
 	const TRACKER_FOR_TAB = {
 		'Activities': 'CPD Tracker', 'Claims': 'CPD Tracker', 'Plans': 'CPD Tracker', 'Requirements': 'CPD Tracker',
-		'Certificates': 'Certificate Tracker',
+		'Certificates': 'Certificate Tracker', 'Certificate settings': 'Certificate Tracker',
+		'Contacts': 'Contacts Organizer',
 		'Spending': 'Spending Tracker', 'Categories': 'Spending Tracker',
 		'Subscriptions': 'Subscription Tracker', 'Subscription charges': 'Subscription Tracker',
 		'Journal': 'Journal',
@@ -122,10 +123,18 @@
 			if (!later) tracker.keep();
 		}
 
-		// Saves to the same table go in one batch, so bringing everything along is one quick request
+		// Saves to the same table go in one batch, so bringing everything along is one quick request.
+		// So do deletes: the Sheet's script goes through the whole tab for each one. (A record is only
+		// ever in the queue once, so their order doesn't matter.)
 		function opsFor(sent) {
-			const ops = sent.map(tracker.toOps).filter(Boolean), out = [], saves = {};
+			const ops = sent.map(tracker.toOps).filter(Boolean), out = [], saves = {}, deletes = {};
 			for (const op of ops) {
+				if (op.action === 'delete') {
+					const k = op.table + '\n' + op.id;
+					if (deletes[k]) deletes[k].ids = deletes[k].ids.concat(op.ids);
+					else out.push(deletes[k] = Object.assign({}, op, { ids: op.ids.slice() }));
+					continue;
+				}
 				if (op.action !== 'save') { out.push(op); continue; }
 				const k = op.table + '\n' + op.headers.join('\t');
 				if (saves[k]) saves[k].rows = saves[k].rows.concat(op.rows);

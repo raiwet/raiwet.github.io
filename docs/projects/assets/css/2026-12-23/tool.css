@@ -217,7 +217,15 @@ html.scrolled-down:has(.pin) { overscroll-behavior-y: none; }  /* scrolled down,
 
 /* A box to tick, with its words beside it */
 .check { display: flex; align-items: center; gap: 0.6rem; font-weight: 400; cursor: pointer; }
-.check input { flex: none; width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--brand); }
+/* Any box to tick, drawn like the boxes you type in, and filled with a tick once it's on. (The pills
+   have boxes too, but those are hidden.) */
+.tool input[type="checkbox"]:not(.choices input) { -webkit-appearance: none; appearance: none; display: inline-grid; flex: none; place-content: center; box-sizing: border-box; width: 26px; height: 26px; margin: 0; border: 2px solid var(--brand); border-radius: 8px; background: var(--box-bg); cursor: pointer; }
+.tool input[type="checkbox"]:not(.choices input)::before { content: ""; width: 12px; height: 7px; margin-top: -3px; border: solid var(--brand-ink); border-width: 0 0 3px 3px; transform: rotate(-45deg) scale(0); transition: transform 0.12s; }
+.tool input[type="checkbox"]:not(.choices input):checked { background: var(--brand); }
+.tool input[type="checkbox"]:not(.choices input):checked::before { transform: rotate(-45deg) scale(1); }
+.tool input[type="checkbox"]:not(.choices input):disabled { border-color: color-mix(in srgb, var(--brand) 35%, var(--bg)); cursor: default; }
+@media (prefers-reduced-motion: reduce) { .tool input[type="checkbox"]:not(.choices input)::before { transition: none; } }
+@media (forced-colors: active) { .tool input[type="checkbox"]:not(.choices input) { -webkit-appearance: auto; appearance: auto; } }  /* high contrast: the system's own */
 
 /* A number with − and + beside it */
 .stepper { align-items: center; border: 2px solid var(--brand); border-radius: var(--box-radius); background: var(--box-bg); overflow: hidden; }

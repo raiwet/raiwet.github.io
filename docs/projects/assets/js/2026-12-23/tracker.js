@@ -29,6 +29,7 @@
 // Settings
 //   connectionSettings({ … })            the Google Sheet part of Settings, and the bubble above it
 //   downloadCsv(rows, name)              Export
+//   fileName('Zoé Ng', 'certificates')   zoe-ng-certificates, for naming a download; blanks are left out
 //   parseCSV(text)                       a CSV file's rows, each a list of cells (commas, semicolons or tabs)
 //   dropFiles(take)                      dropping files anywhere on the page: take(files)
 //   keepSyncing(syncer, lastSync)        syncs again when you're back online, or back on the page
@@ -251,6 +252,8 @@
 	}
 
 	// ── Export ───────────────────────────────────
+	// Plain letters, since some browsers drop a name with accents in it
+	const fileName = (...parts) => parts.map(part => String(part).normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase()).filter(Boolean).join('-');
 	function download(content, type, name) {
 		const link = el('a', { href: URL.createObjectURL(new Blob([content], { type })), download: name });
 		link.click();
@@ -370,5 +373,5 @@
 		});
 	}
 
-	window.Tracker = { $, el, newId, today, niceDate, monthName, growToFit, pencilButton, binButton, saved, savedConnection, saveRows, replaceRows, deleteRows, view, say, ask, askDelete, formProblem, connectionSettings, download, downloadCsv, parseCSV, dropFiles, keepSyncing, locationBox, mapLink };
+	window.Tracker = { $, el, newId, today, niceDate, monthName, growToFit, pencilButton, binButton, saved, savedConnection, saveRows, replaceRows, deleteRows, view, say, ask, askDelete, formProblem, connectionSettings, download, downloadCsv, fileName, parseCSV, dropFiles, keepSyncing, locationBox, mapLink };
 })();

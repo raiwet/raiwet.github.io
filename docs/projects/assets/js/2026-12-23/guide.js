@@ -5,8 +5,8 @@
 // each scrolling on its own. The topic you're reading is marked in the list. In a narrow window
 // the list drops down under the header, inside the same pop-up, from a menu button beside the
 // title; tapping a topic or anywhere outside it puts it away.
-// Settings' list is made each time it opens, since other scripts add sections to it (Saving,
-// Backup, Earlier copies).
+// The list is made again each time it opens: other scripts add sections to Settings (Saving,
+// Backup, Earlier copies), and a tool can hide a section.
 // Load it after the page (defer), on any tool with a Guide.
 (function () {
 	const style = document.createElement('style');
@@ -44,7 +44,7 @@
 	const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 	const narrow = matchMedia('(max-width: 959px)');
 
-	// name: what the list is called ("Topics", "Sections"); live: make the list again on each opening
+	// name: what the list is called ("Topics", "Sections"); live: sections may be added later, so set it up even with none yet
 	function contents(dialog, name, live) {
 		const body = dialog && dialog.querySelector('.dialog-body');
 		const head = dialog && dialog.querySelector('.dialog-head');
@@ -131,7 +131,7 @@
 		body.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } });
 		new MutationObserver(() => {
 			if (!dialog.open) return;
-			if (live) fill();
+			fill();  // sections can be hidden or added while it's closed
 			requestAnimationFrame(spy);
 		}).observe(dialog, { attributes: true, attributeFilter: ['open'] });
 		fill();
