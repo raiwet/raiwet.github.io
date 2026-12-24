@@ -34,6 +34,15 @@ const addPicture = (id, name) => inPage(async ([id, name]) => {
 	box.dispatchEvent(new Event('change', { bubbles: true }));
 }, id, name);
 
+// The same for a PDF, made with the PDF Toolkit's own library
+const addPdf = (id, name, count) => inPage(async ([id, name, count]) => {
+	const made = await window.PDFLib.PDFDocument.create(), files = new DataTransfer(), box = document.getElementById(id);
+	for (let i = 0; i < count; i++) made.addPage([300, 400]).drawRectangle({ x: 20, y: 20, width: 60 + 40 * i, height: 60 });
+	files.items.add(new File([await made.save()], name, { type: 'application/pdf' }));
+	box.files = files.files;
+	box.dispatchEvent(new Event('change', { bubbles: true }));
+}, id, name, count);
+
 export const screens = {
 	'cpd-tracker': [
 		['details', all(click('#open-user'), fill('member-joined', '2021-09-14'), click('#add-designation'))],
@@ -105,6 +114,7 @@ export const screens = {
 	'date-calculator': [['between', all(fill('from', '2026-12-01'), fill('to', '2027-03-15'))], ['weekdays only', click('#weekdays-only')], ['plus', all(view('add'), fill('start', '2027-01-31'), fill('amount', '1'), pick('unit', 2))], ['not a number', fill('amount', 'x')], ['countdown', all(view('countdown'), fill('target', '2099-12-25'), fill('target-name', 'Christmas'))]],
 	'text-compare': [['by word', all(fill('before', 'Dear Ann,\nThe rig moves Monday.\nThanks'), fill('after', 'Dear Ann,\nThe rig moves on Tuesday.\nThanks'), wait(300))], ['by line', view('line')], ['what is the same hidden', click('#hide-same')]],
 	'unit-converter': [['a depth', fill('field-0-0', '3000')], ...['length', 'weight', 'volume', 'temperature', 'speed', 'area', 'time'].map(kind => [kind, view(kind)]), ['too cold', all(view('temperature'), fill('temperature-0-0', '-300'))]],
+	'pdf-toolkit': [['a PDF', all(addPdf('files', 'one.pdf', 3), wait(1500))], ['picked and turned', all(clickAt('.page button', 1), click('#turn-right'))], ['split', pick('save', 2)], ['every few', pick('save', 3)], ['another', all(addPdf('files', 'two.pdf', 2), wait(1200))], ['one removed', click('#remove')]],
 	'photo-cleaner': [['a photo', all(addPicture('files', 'one.png'), wait(500))], ['own size', pick('size', 4)], ['cleaned', all(fill('own-size', '100'), click('#clean'), wait(500))], ['another', all(addPicture('files', 'two.png'), wait(500))]],
 	'link-cleaner': [['cleaned', all(fill('original', 'https://example.com/page?utm_source=a&id=2'), wait(200))]],
 };

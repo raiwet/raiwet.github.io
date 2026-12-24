@@ -32,7 +32,7 @@ const WAYS = [{ width: 1280, dark: false, fromSite: false }, { width: 390, dark:
 if (process.argv.includes('--all')) WAYS.push({ width: 1280, dark: false, fromSite: true }, { width: 390, dark: false, fromSite: false });
 
 // Laid out like raiwet.ca: each tool at /<name>/, everything else from the main site
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 function serve(folder, port) {
 	return http.createServer((request, response) => {
 		const url = decodeURIComponent(new URL(request.url, 'http://x').pathname), name = url.split('/')[1];

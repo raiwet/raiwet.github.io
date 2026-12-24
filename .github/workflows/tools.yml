@@ -47,6 +47,9 @@ jobs:
   password-generator:
     uses: raiwet/password-generator/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
+  pdf-toolkit:
+    uses: raiwet/pdf-toolkit/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
   photo-cleaner:
     uses: raiwet/photo-cleaner/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }

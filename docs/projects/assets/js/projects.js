@@ -18,7 +18,7 @@
 
 const groups = [
 	{ id: "personal", title: "Personal", icon: "user", text: "My blog and playlists, a contacts organizer, a journal, and trackers for reading, spending, subscriptions, weight and workouts." },
-	{ id: "tools", title: "Tools", icon: "wrench", text: "Small tools for everyday things, like dates, links, passwords, photos, QR codes, text and units." },
+	{ id: "tools", title: "Tools", icon: "wrench", text: "Small tools for everyday things, like dates, links, passwords, PDFs, photos, QR codes, text and units." },
 	{ id: "work", title: "Work", icon: "briefcase", text: "Certificate and CPD trackers, a coordinate converter for the field, and my resume." },
 	// { id: "archive", title: "Archive", icon: "box-archive", text: "Things I've retired." },
 ];
@@ -39,6 +39,7 @@ const projects = [
 	{ name: "Date Calculator", group: "tools", href: "/date-calculator/", text: "Counts the days between dates, adds or takes away time, and counts down." },
 	{ name: "Link Cleaner", group: "tools", href: "/link-cleaner/", text: "Takes the tracking out of links before you share them." },
 	{ name: "Password Generator", group: "tools", href: "/password-generator/", text: "Makes passwords from random words. Runs entirely on your device." },
+	{ name: "PDF Toolkit", group: "tools", href: "/pdf-toolkit/", text: "Merges, splits, reorders, turns and removes the pages of PDFs." },
 	{ name: "Photo Cleaner", group: "tools", href: "/photo-cleaner/", text: "Shrinks photos, turns HEIC into JPG, and takes out hidden details like location." },
 	{ name: "QR Code Maker", group: "tools", href: "/qr-code-maker/", text: "Makes codes for links, Wi-Fi, contacts and more, as SVG or PNG." },
 	{ name: "Text Cleaner", group: "tools", href: "/text-cleaner/", text: "Trims, changes case, sorts lists, and finds and replaces." },
