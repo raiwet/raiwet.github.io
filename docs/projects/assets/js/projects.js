@@ -17,7 +17,7 @@
 // To hide a line without deleting it, put // at the start.
 
 const groups = [
-	{ id: "personal", title: "Personal", icon: "user", text: "My blog and playlists, a contacts organizer, a journal, and trackers for reading, spending, subscriptions, weight and workouts." },
+	{ id: "personal", title: "Personal", icon: "user", text: "My blog and playlists, a library of books and poems, a contacts organizer, a journal, and trackers for reading, spending, subscriptions, weight and workouts." },
 	{ id: "tools", title: "Tools", icon: "wrench", text: "Small tools for everyday things, like dates, links, passwords, QR codes, text and units." },
 	{ id: "work", title: "Work", icon: "briefcase", text: "Certificate and CPD trackers, a coordinate converter for the field, and my resume." },
 	{ id: "archive", title: "Archive", icon: "box-archive", text: "Things I've retired." },
@@ -28,6 +28,7 @@ const projects = [
 	{ name: "Contacts Organizer", group: "personal", href: "/contacts-organizer/", text: "Keeps your contacts in groups you choose, with vCard files in and out." },
 	{ name: "Dischorus", group: "personal", href: "https://dischorus.com", icon: "/projects/assets/svg/dischorus.svg", newTab: true, text: "My blog." },
 	{ name: "Journal", group: "personal", href: "/journal/", text: "A line or two a day." },
+	{ name: "Library", group: "personal", href: "/library/", text: "Books and poems worth keeping, easy to read, with notes and a random passage." },
 	{ name: "Playlists", group: "personal", href: "/playlists/", icon: "/projects/assets/svg/playlists.svg", text: "My playlists, with links to listen on Apple Music, Spotify and YouTube." },
 	{ name: "Reading Tracker", group: "personal", href: "/reading-tracker/", text: "What you're reading, what's up next, and what you've read, with covers and ratings." },
 	{ name: "Spending Tracker", group: "personal", href: "/spending-tracker/", text: "Records what you spend each day, with daily, monthly and yearly totals." },
