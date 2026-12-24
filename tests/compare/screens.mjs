@@ -116,7 +116,7 @@ export const screens = {
 	'unit-converter': [['a depth', fill('field-0-0', '3000')], ...['length', 'weight', 'volume', 'temperature', 'speed', 'area', 'time'].map(kind => [kind, view(kind)]), ['too cold', all(view('temperature'), fill('temperature-0-0', '-300'))]],
 	'pdf-toolkit': [['a PDF', all(addPdf('files', 'one.pdf', 3), wait(1500))], ['picked and turned', all(clickAt('.page button', 1), click('#turn-right'))], ['split', pick('save', 2)], ['every few', pick('save', 3)], ['another', all(addPdf('files', 'two.pdf', 2), wait(1200))], ['one removed', click('#remove')]],
 	'photo-cleaner': [['a photo', all(addPicture('files', 'one.png'), wait(500))], ['own size', pick('size', 4)], ['cleaned', all(fill('own-size', '100'), click('#clean'), wait(500))], ['another', all(addPicture('files', 'two.png'), wait(500))]],
-	'library': [['contents', all(clickAt('.work h2 a', 1), wait(500))], ['reading', all(click('.start'), wait(300))], ['a note', click('.note-number')]],
+	'library': [['contents', all(clickAt('.work h3 a', 1), wait(500))], ['reading', all(click('.start'), wait(300))], ['a note', click('.note-number')]],
 	'link-cleaner': [['cleaned', all(fill('original', 'https://example.com/page?utm_source=a&id=2'), wait(200))]],
 };
 
