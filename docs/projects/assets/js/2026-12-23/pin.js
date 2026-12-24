@@ -26,7 +26,8 @@
 	// With the keyboard up, Safari slides the page up under the top of the screen, and a bar at the
 	// top goes with it. This is how far, or 0 (and when the page is pinched bigger, which slides it too).
 	const viewport = window.visualViewport;
-	const slid = () => viewport && viewport.height < innerHeight - 80 && Math.abs(viewport.scale - 1) < 0.01 ? Math.max(0, Math.round(viewport.offsetTop)) : 0;
+	let leaving = false;  // the keyboard is on its way out
+	const slid = () => !leaving && viewport && viewport.height < innerHeight - 80 && Math.abs(viewport.scale - 1) < 0.01 ? Math.max(0, Math.round(viewport.offsetTop)) : 0;
 	const height = n => { const el = pins.find(p => level(p) === n && shown(p)); return el ? el.offsetHeight : 0; };
 
 	function check() {
@@ -42,7 +43,11 @@
 		let lowest = 0;
 		for (const el of pins) {
 			const follows = el.classList.contains('pin-keyboard');
-			if (follows) el.style.top = shift ? shift + 'px' : '';
+			if (follows) {
+				// Safari only says how far once the page has finished sliding, so the bar fades in there instead of popping up
+				if (shift && !el.style.top && el.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+				el.style.top = shift ? shift + 'px' : '';
+			}
 			const top = el.getBoundingClientRect().top;
 			// Held at its place. The tab rows count as held when they're above it too: on an iPhone the
 			// page bounces past its end and carries them up a little, and that isn't letting go. A
@@ -81,6 +86,11 @@
 		addEventListener('scroll', soon, { passive: true });
 		addEventListener('resize', soon);
 		if (viewport) {
+			// Leaving a box puts the keyboard away. The bar lets go right then and slides back with the
+			// page; waiting for Safari to say so would leave it too low for a moment.
+			const typing = () => document.activeElement && document.activeElement.matches('input:not([type="radio"], [type="checkbox"]), textarea');
+			document.addEventListener('focusout', () => setTimeout(() => { if (!typing() && slid()) { leaving = true; check(); } }, 0));  // after a tap on another box has moved there
+			document.addEventListener('focusin', () => { if (typing()) { leaving = false; soon(); } });
 			viewport.addEventListener('scroll', soon);
 			let settled = 0;
 			viewport.addEventListener('resize', () => { soon(); clearTimeout(settled); settled = setTimeout(uncover, 250); });
