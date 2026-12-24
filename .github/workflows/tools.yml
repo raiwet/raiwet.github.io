@@ -68,6 +68,24 @@ jobs:
   text-cleaner:
     uses: raiwet/text-cleaner/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
+  canada-guide:
+    uses: raiwet/canada-guide/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
+  cs-guide:
+    uses: raiwet/cs-guide/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
+  history-guide:
+    uses: raiwet/history-guide/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
+  logic-guide:
+    uses: raiwet/logic-guide/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
+  philosophy-guide:
+    uses: raiwet/philosophy-guide/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
+  political-science-guide:
+    uses: raiwet/political-science-guide/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
   biology-guide:
     uses: raiwet/biology-guide/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
