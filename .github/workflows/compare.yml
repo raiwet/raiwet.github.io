@@ -21,7 +21,7 @@ jobs:
     steps:
       - name: Get every tool, then and now
         run: |
-          for repo in raiwet.github.io cpd-tracker certificate-tracker contacts-organizer journal reading-tracker spending-tracker subscription-tracker weight-tracker workout-tracker coordinate-converter date-calculator library link-cleaner password-generator pdf-toolkit photo-cleaner qr-code-maker rock-classifier text-cleaner text-compare geochemistry-guide glacial-guide mineral-identifier structure-guide unit-converter; do
+          for repo in raiwet.github.io cpd-tracker certificate-tracker contacts-organizer journal reading-tracker spending-tracker subscription-tracker weight-tracker workout-tracker coordinate-converter date-calculator library link-cleaner password-generator pdf-toolkit photo-cleaner qr-code-maker rock-classifier text-cleaner text-compare deposit-guide geochemistry-guide glacial-guide mineral-identifier structure-guide unit-converter; do
             git clone -q "https://github.com/raiwet/$repo" "new/$repo"
             then="$(git -C "new/$repo" rev-list -1 --before="$SINCE" HEAD)"
             [ -n "$then" ] || continue  # a tool that's newer than that: nothing to compare it with

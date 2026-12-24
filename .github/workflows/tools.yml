@@ -68,6 +68,9 @@ jobs:
   text-cleaner:
     uses: raiwet/text-cleaner/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
+  deposit-guide:
+    uses: raiwet/deposit-guide/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
   geochemistry-guide:
     uses: raiwet/geochemistry-guide/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }

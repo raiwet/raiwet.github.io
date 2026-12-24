@@ -17,7 +17,7 @@
 // To hide a line without deleting it, put // at the start.
 
 const groups = [
-	{ id: "education", title: "Education", icon: "graduation-cap", text: "A library of books and poems, and guides for learning glacial geology, structure and geochemistry." },
+	{ id: "education", title: "Education", icon: "graduation-cap", text: "A library of books and poems, and guides for learning glacial geology, structure, geochemistry and ore deposits." },
 	{ id: "personal", title: "Personal", icon: "user", text: "My blog and playlists, a contacts organizer, a journal, and trackers for reading, spending, subscriptions, weight and workouts." },
 	{ id: "tools", title: "Tools", icon: "wrench", text: "Small tools for everyday things, like dates, links, passwords, QR codes, text and units." },
 	{ id: "work", title: "Work", icon: "briefcase", text: "Certificate and CPD trackers, a coordinate converter, rock classifier and mineral identifier for the field, and my resume." },
@@ -26,6 +26,7 @@ const groups = [
 
 const projects = [
 	// Education
+	{ name: "Deposit Guide", group: "education", href: "/deposit-guide/", text: "How ore deposits form, what each kind looks like, and where each metal comes from. Lessons, practice, and pages to look things up." },
 	{ name: "Geochemistry Guide", group: "education", href: "/geochemistry-guide/", text: "Learn geochemistry from scratch, practise it, and use it: drill intercepts, spider plots, alteration, lab checks and more." },
 	{ name: "Glacial Guide", group: "education", href: "/glacial-guide/", text: "Teaches you to read glacial deposits: till, outwash, lake beds and more. What to look at, what each clue means, how to write it up, and cases to practise on." },
 	{ name: "Library", group: "education", href: "/library/", text: "Books and poems worth keeping, easy to read, with notes and a random passage." },
