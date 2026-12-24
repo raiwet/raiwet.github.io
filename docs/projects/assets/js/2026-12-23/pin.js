@@ -6,6 +6,9 @@
 //                                                   scrolled past (a table's title and headings)
 //   <div class="pin-hide"> … </div>                 inside a pin: hidden while it's held at the top
 //                                                   on a phone or narrow window
+//   <div class="pin pin-keyboard"> … </div>         also stays in view while an iPhone's keyboard is
+//                                                   up. Only for a first row, and only where it
+//                                                   helps with the typing: it takes up room
 //
 // A bar gets the class "stuck" while it's held at the top, and only the lowest one shows a
 // shadow. When hiding something makes a bar shorter, the space it took is kept below the bar,
@@ -20,6 +23,10 @@
 
 	const shown = el => el.getClientRects().length > 0;  // not in a hidden tab
 	const level = el => el.classList.contains('pin-3') ? 3 : el.classList.contains('pin-2') ? 2 : 1;
+	// With the keyboard up, Safari slides the page up under the top of the screen, and a bar at the
+	// top goes with it. This is how far, or 0 (and when the page is pinched bigger, which slides it too).
+	const viewport = window.visualViewport;
+	const slid = () => viewport && viewport.height < innerHeight - 80 && Math.abs(viewport.scale - 1) < 0.01 ? Math.max(0, Math.round(viewport.offsetTop)) : 0;
 	const height = n => { const el = pins.find(p => level(p) === n && shown(p)); return el ? el.offsetHeight : 0; };
 
 	function check() {
@@ -31,14 +38,16 @@
 		const h1 = height(1), h2 = h1 + height(2);
 		root.style.setProperty('--pin-h', h1 + 'px');
 		root.style.setProperty('--pin-h2', h2 + 'px');
-		const at = [0, 0, h1, h2];
+		const at = [0, 0, h1, h2], shift = slid();
 		let lowest = 0;
 		for (const el of pins) {
+			const follows = el.classList.contains('pin-keyboard');
+			if (follows) el.style.top = shift ? shift + 'px' : '';
 			const top = el.getBoundingClientRect().top;
 			// Held at its place. The tab rows count as held when they're above it too: on an iPhone the
 			// page bounces past its end and carries them up a little, and that isn't letting go. A
 			// heading only counts at its place, since it slides away with its section when that ends.
-			const place = at[level(el)];
+			const place = at[level(el)] + (follows ? shift : 0);
 			const stuck = shown(el) && window.scrollY > 0 && (level(el) < 3 ? top < place + 1 : Math.abs(top - place) < 1);
 			if (stuck !== el.classList.contains('stuck')) {
 				if (stuck) {
@@ -59,10 +68,23 @@
 	}
 	const soon = () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } };
 
+	// Once the keyboard is up, the box being typed in shouldn't be behind the bar
+	function uncover() {
+		const bar = pins.find(el => el.classList.contains('pin-keyboard') && shown(el)), box = document.activeElement;
+		if (!bar || !slid() || !box || !box.matches('input, textarea') || bar.contains(box) || box.closest('dialog')) return;
+		const hidden = bar.getBoundingClientRect().bottom + 8 - box.getBoundingClientRect().top;
+		if (hidden > 0) scrollBy(0, -hidden);
+	}
+
 	function start() {
 		pins = [...document.querySelectorAll('.pin')];
 		addEventListener('scroll', soon, { passive: true });
 		addEventListener('resize', soon);
+		if (viewport) {
+			viewport.addEventListener('scroll', soon);
+			let settled = 0;
+			viewport.addEventListener('resize', () => { soon(); clearTimeout(settled); settled = setTimeout(uncover, 250); });
+		}
 		// A tab change shows a different second row, or none; a redrawn table brings new headings
 		document.addEventListener('change', soon);
 		document.addEventListener('click', soon);

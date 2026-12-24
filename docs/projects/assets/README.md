@@ -38,7 +38,7 @@ would beat `states`, and something marked hidden could show.
 | `remember.js` | After a refresh: the same tab, view and place on the page | Every tool |
 | `guide.js` | The Guide and Settings pop-ups: contents on the left, sections on the right | Every tool |
 | `copy.js` | A copy button at the right end of a box marked `data-copy`, shown on hover (always on touch screens) | Trackers |
-| `pin.js` | Tab bars and headings that stay at the top while scrolling (`class="pin"`; a second row `pin pin-2`; a heading that holds until its section passes `pin pin-3`; `pin-hide` hidden while pinned on phones) | Trackers |
+| `pin.js` | Tab bars and headings that stay at the top while scrolling (`class="pin"`; a second row `pin pin-2`; a heading that holds until its section passes `pin pin-3`; `pin-hide` hidden while pinned on phones; `pin-keyboard` stays in view with an iPhone's keyboard up) | Trackers, Rock Classifier |
 | `install.js`, `sw-core.js` | Works offline, and can be installed as an app | Every tool |
 | `popup.js` | Opens and closes the pop-ups, opens the Guide (at a topic, with `data-open-guide`), and keeps pop-ups above a phone's keyboard | Every tool |
 | `dates.js` | Dates as yyyy-mm-dd, with its own calendar on computers | Tools with dates |
