@@ -1,0 +1,40 @@
+/* The drawings in a guide, for learn-parts.js. Loaded after learn.css. */
+@layer parts {
+
+main.tool { --ink: #1f1a14; --third: #6b4fa8; }  /* ink: words on a pale colour that stays the same at night */
+@media (prefers-color-scheme: dark) { main.tool { --third: #b9a2f0; } }
+
+:where(.figure) path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+:where(.figure) text { fill: var(--text-muted); font-size: 12px; text-anchor: middle; }
+.figure .small { font-size: 11px; }
+.figure .at-start { text-anchor: start; }
+.figure .at-end { text-anchor: end; }
+.figure .strong { fill: var(--text); font-weight: 700; }
+.figure .bar-name { fill: var(--text); font-size: 13px; }
+.figure .bar-value { fill: var(--text); font-size: 13px; font-weight: 700; text-anchor: start; }
+.figure .over { stroke: var(--bg); stroke-width: 3.5; paint-order: stroke; }  /* words on top of a drawing */
+.figure .marker-name { fill: var(--second); font-weight: 700; }
+.figure .on-colour { fill: var(--brand-ink); font-weight: 700; }
+.figure .on-pale { fill: var(--ink); font-weight: 600; }
+
+.series { stroke-width: 2.6; }
+.look-main { stroke: var(--brand); }
+.look-second { stroke: var(--second); }
+.look-third { stroke: var(--third); }
+.look-faint { stroke: color-mix(in srgb, var(--text) 38%, var(--bg)); }
+.look-text { stroke: var(--text); }
+.dashed { stroke-dasharray: 6 5; }
+.grid { stroke: color-mix(in srgb, var(--text) 14%, var(--bg)); stroke-width: 1; }
+.axis { stroke: color-mix(in srgb, var(--text) 55%, var(--bg)); stroke-width: 1.4; }
+.marker { stroke: var(--second); stroke-width: 1.8; stroke-dasharray: 5 4; }
+.outline { stroke: var(--text); stroke-width: 1.6; }
+
+.fill-main { fill: var(--brand); }
+.fill-second { fill: var(--second); }
+.fill-third { fill: var(--third); }
+.fill-soft { fill: color-mix(in srgb, var(--brand) 32%, var(--bg)); }
+.fill-faint { fill: var(--pill-bg); }
+.fill-none { fill: none; }
+.spot { stroke: var(--bg); stroke-width: 2; }
+
+}

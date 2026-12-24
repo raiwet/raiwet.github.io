@@ -18,6 +18,7 @@ The current release is **2026-12-23**.
 | `popup.css` | Pop-ups (Guide, Settings and the rest) and the buttons under each tool that open them |
 | `scroll.css` | The scroll bars |
 | `learn.css` | Lessons, practice and tools, for the guides that teach something. Goes with `learn.js` |
+| `learn-parts.css` | The drawings in a guide. Goes with `learn-parts.js`, and loads after `learn.css` |
 
 A tool loads all three, then its own `style.css`, which holds only what's different there. A tracker's page is `<main class="tool tracker">`.
 
@@ -51,7 +52,8 @@ would beat `states`, and something marked hidden could show.
 | `import.js` | Importing from a file: the pop-up, picking or dropping a file, and (`importDays`) the whole job for a tracker with one record a day | CPD, Journal, Spending, Weight |
 | `files.js` | Files in and out: picking or dropping several, saving one, or several together in a .zip, and a phone's share sheet. Its top comment lists it all | Photo Cleaner, PDF Toolkit |
 | `calendar.js` | A month as a heat map, with a day's details when you tap it | Spending, Subscription |
-| `learn.js` | A guide with lessons, practice problems and tools: the three tabs, scores, and what's typed. The guide brings the lessons, problems and drawings. Its top comment says how | Deposit Guide, Geochemistry Guide, Geophysics Guide, Structure Guide |
+| `learn.js` | A guide with lessons, practice problems and tools: the three tabs, scores, and what's typed. The guide brings the lessons, problems and drawings. Its top comment says how | Every guide with lessons |
+| `learn-parts.js` | What a guide's drawings, problems and tools have in common: SVG pieces, a graph, bars and a ladder of sizes (`Draw`), wrong answers that never repeat (`Problems`), and tables, lists and examples for the tools (`ToolParts`). Its top comment lists it all | Biology Guide, Chemistry Guide, Math Guide, Physics Guide. The four geology guides still have copies of their own from before this |
 | `sheet-script.gs` | The Google Apps Script each tracker's Sheet runs | Trackers |
 
 ## Releases

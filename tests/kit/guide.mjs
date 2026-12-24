@@ -1,0 +1,103 @@
+// Tests every guide with lessons shares, for the ones built with learn-parts.js. A guide's own test file calls
+//   const made = await load(['lessons', …], 'Lessons, Practice, …')   its scripts, run without a page
+//   guideTests({ name, made, tools, examples })                         and then its own checks
+// tools is the ids of its tools, in order. examples is the ones with "Fill in an example".
+import fs from 'node:fs/promises';
+import vm from 'node:vm';
+import { test, expect, toolTests } from './common.mjs';
+
+const RELEASE = '2026-12-23', BROKEN = /NaN|undefined|Infinity|\[object/;
+const dice = seed => () => (seed = seed * 48271 % 2147483647) / 2147483647;
+
+export async function load(names, wanted) {
+	const files = [`.site/docs/projects/assets/js/${RELEASE}/learn-parts.js`, ...names.map(name => `../docs/assets/js/${name}.js`)];
+	return vm.runInNewContext(`${(await Promise.all(files.map(file => fs.readFile(file, 'utf8')))).join('\n')}; ({ Draw, Problems, ${wanted} })`);
+}
+
+export const tab = (page, name) => page.click(`label:has([name="view"][value="${name}"])`);
+export const tool = async (page, name) => { await tab(page, 'tools'); await page.click(`label:has([name="tool"][value="${name}"])`); };
+export const type = async (page, values) => { for (const [id, value] of Object.entries(values)) await page.fill(`#box-${id}`, String(value)); };
+export const pick = (page, id, value) => page.click(`label:has([name="pick-${id}"][value="${value}"])`);
+
+export function guideTests({ name, made: { Practice, Lessons, Explorers, Figures }, tools, examples }) {
+	toolTests({ name });
+	const drawn = figure => { const [kind] = Object.keys(figure); if (!Figures[kind]) throw new Error(`no drawing called ${kind}`); return Figures[kind](figure[kind]); };
+
+	test('every problem has one right answer, different wrong ones, and a reason for each', () => {
+		const random = dice(5), wrong = new Set();  // one check at the end: thousands of small ones are slow
+		for (const kind of Practice.KINDS) {
+			const check = (good, what) => { if (!good) wrong.add(`${kind.id}: ${what}`); };
+			check(Lessons.find(kind.lesson)?.practice?.includes(kind.id), 'its lesson doesn’t offer it');
+			for (let i = 0; i < 300; i++) {
+				const { ask, choices, worked, figure, after } = kind.make(random);
+				check(choices.filter(({ right }) => right).length === 1, `one right answer. ${ask}`);
+				check(choices.length > 2, `too few answers. ${ask}`);
+				check(new Set(choices.map(({ text }) => text)).size === choices.length, `the same answer twice. ${ask}`);
+				check(choices.every(({ right, why }) => right || why.length > 8), `a wrong answer with no reason. ${ask}`);
+				check([figure, after].filter(Boolean).every(drawing => !BROKEN.test(drawn(drawing))), `a broken drawing. ${ask}`);
+				check(!/NaN|undefined|null|Infinity|<\w/.test(ask + worked + JSON.stringify(choices)), `broken words. ${ask}`);
+			}
+		}
+		expect([...wrong].slice(0, 20)).toEqual([]);
+	});
+
+	test('every lesson is complete, and what you play with never breaks', () => {
+		expect(new Set(Lessons.LIST.map(({ id }) => id)).size).toBe(Lessons.LIST.length);
+		for (const { id, parts, check, practice = [], tool } of Lessons.LIST) {
+			expect(check.choices.filter(([, right]) => right).length, id).toBe(1);
+			expect(check.choices.every(([, , why]) => why), id).toBe(true);
+			for (const kind of practice) expect(Practice.KINDS.some(({ id }) => id === kind), `${id}: ${kind}`).toBe(true);
+			if (tool) expect(tools, id).toContain(tool);
+			for (const { explore, start } of parts.filter(part => part.explore)) {
+				expect(Explorers[explore], `${id}: ${explore}`).toBeTruthy();
+				const { controls, show } = Explorers[explore];
+				for (const key of Object.keys(start)) expect(controls.some(({ id }) => id === key), `${explore}: ${key}`).toBe(true);
+				const ends = controls.map(({ options, from, to, step }) => options ? options.map(([value]) => value) : [0, 1, 2, 3, 4].map(part => Number((from + Math.round((to - from) / step * part / 4) * step).toFixed(6))));
+				for (const values of ends.reduce((all, list, i) => all.flatMap(values => list.map(value => ({ ...values, [controls[i].id]: value }))), [start])) {
+					const { figures, words } = show(values), where = `${id} ${JSON.stringify(values)}`;
+					expect(words, where).not.toMatch(BROKEN);
+					for (const drawing of figures) expect(drawn(drawing), where).not.toMatch(BROKEN);
+				}
+			}
+		}
+	});
+
+	test('a lesson is remembered, and practice keeps score', async ({ page }) => {
+		await page.goto('./');
+		const first = Lessons.LIST[0], right = first.check.choices.find(([, right]) => right)[0], kind = Practice.KINDS[0];
+		await page.locator('.lesson-row').first().click();
+		await page.locator('#lesson .answer-choice').getByText(right, { exact: true }).click();
+		await expect(page.locator('#lesson .answer')).toContainText('Yes.');
+		await page.reload();
+		await expect(page.locator('.lesson-title')).toHaveText(first.title);
+		await page.click('text=All lessons');
+		await expect(page.locator('.lesson-done')).toHaveCount(1);
+		await tab(page, 'practice');
+		await page.selectOption('#practice-kind', kind.id);
+		await page.locator('#problem .answer-choice').first().click();
+		await expect(page.locator('#practice-kind option:checked')).toHaveText(/\([01] of 1\)/);
+		await page.click('text=Read the lesson');
+		await expect(page.locator('.lesson-title')).toHaveText(Lessons.find(kind.lesson).title);
+	});
+
+	test('the tools are all there, and every example works', async ({ page }) => {
+		await page.goto('./');
+		await tab(page, 'tools');
+		expect(await page.locator('[name="tool"]').evaluateAll(all => all.map(({ value }) => value))).toEqual(tools);
+		for (const name of examples) { await tool(page, name); await page.click('#tool-fields .example'); await expect(page.locator('#tool-answer .result').first(), name).toBeVisible(); expect(await page.locator('#tool-answer').innerHTML(), name).not.toMatch(BROKEN); }
+	});
+
+	test('on a phone, nothing is wider than the screen', async ({ page }) => {
+		await page.setViewportSize({ width: 360, height: 740 });
+		await page.goto('./');
+		const wide = () => page.evaluate(() => document.documentElement.scrollWidth);
+		for (let i = 0; i < Lessons.LIST.length; i++) {
+			await page.locator('.lesson-row').nth(i).click();
+			expect(await wide(), Lessons.LIST[i].title).toBeLessThanOrEqual(360);
+			await page.click('text=All lessons');
+		}
+		await tab(page, 'practice');
+		for (const { id } of Practice.KINDS) { await page.selectOption('#practice-kind', id); await page.locator('#problem .answer-choice').first().click(); expect(await wide(), id).toBeLessThanOrEqual(360); }
+		for (const name of tools) { await tool(page, name); if (examples.includes(name)) await page.click('#tool-fields .example'); expect(await wide(), name).toBeLessThanOrEqual(360); }
+	});
+}
