@@ -18,7 +18,7 @@
 
 const groups = [
 	{ id: "personal", title: "Personal", icon: "user", text: "My playlists and blog, a journal, and trackers for reading, spending, subscriptions, weight and workouts." },
-	{ id: "work", title: "Work", icon: "briefcase", text: "Tools for geology in the field, a CPD tracker, and my resume." },
+	{ id: "work", title: "Work", icon: "briefcase", text: "Tools for geology in the field, CPD and certificate trackers, and my resume." },
 	{ id: "tools", title: "Tools", icon: "wrench", text: "Small tools for everyday things, like passwords, links, QR codes and text." },
 	// { id: "archive", title: "Archive", icon: "box-archive", text: "Things I've retired." },
 ];
@@ -35,6 +35,7 @@ const projects = [
 	{ name: "Workout Tracker", group: "personal", href: "/workout-tracker/", text: "Logs workouts and charts your progress." },
 
 	// Work
+	{ name: "Certificate Tracker", group: "work", href: "/certificate-tracker/", text: "Keeps certificates and tickets in one place, and shows what expires next." },
 	{ name: "Coordinate Converter", group: "work", href: "/coordinate-converter/", text: "Converts between LSD, latitude/longitude and UTM, with map links." },
 	{ name: "CPD Tracker", group: "work", href: "/cpd-tracker/", text: "Logs APEGS continuing professional development, tracks banked credits, and prints a year's record." },
 	{ name: "Resume", group: "work", href: "/resume/", icon: "/projects/assets/svg/resume.svg", text: "My work history in geology." },

@@ -87,6 +87,7 @@
 	// A new tracker adds its tabs here. (CPD's "Settings" is left out: too general a name to go by.)
 	const TRACKER_FOR_TAB = {
 		'Activities': 'CPD Tracker', 'Claims': 'CPD Tracker', 'Plans': 'CPD Tracker', 'Requirements': 'CPD Tracker',
+		'Certificates': 'Certificate Tracker',
 		'Spending': 'Spending Tracker', 'Categories': 'Spending Tracker',
 		'Subscriptions': 'Subscription Tracker', 'Subscription charges': 'Subscription Tracker',
 		'Journal': 'Journal',

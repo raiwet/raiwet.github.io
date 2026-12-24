@@ -38,6 +38,11 @@ export const screens = {
 		['editing', all(view('history'), click('article .icon-btn'))], ['deleting', all(view('history'), pick('layout', 1), click('[aria-label^="Delete"]'))],
 		['dropping a file', all(close, show('drop-zone'))],
 	],
+	'certificate-tracker': [
+		...[['Never', ''], ['Fine', '2099-05-25'], ['Soon', '2027-01-20'], ['Late', '2025-01-25']].map(([name, date]) => [`certificate ${name}`, all(view('add'), fill('name', name), fill('issuer', 'A company'), fill('number', '123'), fill('expires', date), click('#save'))]),
+		['add', view('add')], ['no name', click('#save')], ['renewing', all(view('list'), clickAt('.certificate .item-buttons button:first-child', 0))], ['renewed', all(fill('expires', '2030-01-25'), click('#save'))],
+		['editing', click('.certificate [aria-label^="Edit"]')], ['dropping a file', show('drop-zone')],
+	],
 	'workout-tracker': [
 		['a set', all(view('log'), fill('exercise', 'Bench press'), inPage(() => { const boxes = document.querySelectorAll('#sets input'); boxes[0].value = '40'; boxes[1].value = '8'; boxes.forEach(b => b.dispatchEvent(new Event('input', { bubbles: true }))); }), fill('notes', 'Felt good'))],
 		['saved', click('#save')], ...[0, 0.25, 0.5, 0.75, 1].map(i => [`exercise ${i}`, choose('exercise', i)]),

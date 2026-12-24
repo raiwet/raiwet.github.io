@@ -11,6 +11,9 @@ jobs:
   cpd-tracker:
     uses: raiwet/cpd-tracker/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
+  certificate-tracker:
+    uses: raiwet/certificate-tracker/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
   spending-tracker:
     uses: raiwet/spending-tracker/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
