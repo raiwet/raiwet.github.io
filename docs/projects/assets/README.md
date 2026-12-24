@@ -17,6 +17,7 @@ The current release is **2026-12-23**.
 | `tool.css` | The base look: colours, boxes, buttons, tabs, the saving choice, the desktop width. Its second half is what the trackers share: lists, numbers, bars, charts, calendars, messages, the Sheet connection |
 | `popup.css` | Pop-ups (Guide, Settings and the rest) and the buttons under each tool that open them |
 | `scroll.css` | The scroll bars |
+| `learn.css` | Lessons, practice and tools, for the guides that teach something. Goes with `learn.js` |
 
 A tool loads all three, then its own `style.css`, which holds only what's different there. A tracker's page is `<main class="tool tracker">`.
 
@@ -50,6 +51,7 @@ would beat `states`, and something marked hidden could show.
 | `import.js` | Importing from a file: the pop-up, picking or dropping a file, and (`importDays`) the whole job for a tracker with one record a day | CPD, Journal, Spending, Weight |
 | `files.js` | Files in and out: picking or dropping several, saving one, or several together in a .zip, and a phone's share sheet. Its top comment lists it all | Photo Cleaner, PDF Toolkit |
 | `calendar.js` | A month as a heat map, with a day's details when you tap it | Spending, Subscription |
+| `learn.js` | A guide with lessons, practice problems and tools: the three tabs, scores, and what's typed. The guide brings the lessons, problems and drawings. Its top comment says how | Geochemistry Guide, Structure Guide |
 | `sheet-script.gs` | The Google Apps Script each tracker's Sheet runs | Trackers |
 
 ## Releases
