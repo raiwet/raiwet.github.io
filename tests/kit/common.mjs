@@ -9,8 +9,9 @@ import { workarounds } from './styles.mjs';
 import { test as base, expect } from '@playwright/test';
 export { expect };
 
-// Tests run from the tool's tests/ folder, beside its docs/
-const DOCS = '../docs';
+// Tests run from the tool's tests/ folder, beside its docs/. A repo with many tools in it (guides)
+// says where each one is instead: toolTests({ name, docs: '../docs/geology' })
+export const DOCS = '../docs';
 const SHEET = `http://localhost:${process.env.FAKESHEET_PORT || 8171}`;
 export const sheet = {
 	key: async () => (await (await fetch(SHEET + '/setup')).text()).match(/Your key: (\S+)/)[1],
@@ -115,8 +116,8 @@ export const contrast = (page, id) => page.evaluate(id => {
 }, id);
 
 // Tests every tool shares, trackers included.
-// T: { name, button: the button at the bottom that every page has }
-function toolChecks({ name, button = '#open-guide' }) {
+// T: { name, button: the button at the bottom that every page has, docs: its folder }
+function toolChecks({ name, button = '#open-guide', docs = DOCS }) {
 	test('opens with no errors, and is installable', async ({ page, request }) => {
 		await page.goto('./');
 		await expect(page).toHaveTitle(new RegExp(name));
@@ -131,9 +132,9 @@ function toolChecks({ name, button = '#open-guide' }) {
 
 	test('its styles have no unexplained workarounds', async () => {
 		// The shared files this tool loads.
-		const shared = [...(await fs.readFile(`${DOCS}/index.html`, 'utf8')).matchAll(/"\/(projects\/assets\/(?:css|js)\/[^/]+)\//g)].map(found => `.site/docs/${found[1]}`);
+		const shared = [...(await fs.readFile(`${docs}/index.html`, 'utf8')).matchAll(/"\/(projects\/assets\/(?:css|js)\/[^/]+)\//g)].map(found => `.site/docs/${found[1]}`);
 		expect(shared.length).toBeGreaterThan(0);
-		expect([DOCS, ...new Set(shared)].flatMap(workarounds), 'use the layers in tool.css, or say why in a comment').toEqual([]);
+		expect([docs, ...new Set(shared)].flatMap(workarounds), 'use the layers in tool.css, or say why in a comment').toEqual([]);
 	});
 
 	test('the Guide opens and closes', async ({ page }) => {

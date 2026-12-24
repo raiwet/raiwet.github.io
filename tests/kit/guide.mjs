@@ -1,16 +1,17 @@
 // Tests every guide with lessons shares, for the ones built with learn-parts.js. A guide's own test file calls
 //   const made = await load(['lessons', …], 'Lessons, Practice, …')   its scripts, run without a page
 //   guideTests({ name, made, tools, examples })                         and then its own checks
+// In the guides repo, both are also told the guide's folder: load(names, wanted, DOCS) and guideTests({ docs: DOCS, … })
 // tools is the ids of its tools, in order. examples is the ones with "Fill in an example".
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
-import { test, expect, toolTests } from './common.mjs';
+import { DOCS, test, expect, toolTests } from './common.mjs';
 
 const RELEASE = '2026-12-23', BROKEN = /NaN|undefined|Infinity|\[object/;
 const dice = seed => () => (seed = seed * 48271 % 2147483647) / 2147483647;
 
-export async function load(names, wanted) {
-	const files = [`.site/docs/projects/assets/js/${RELEASE}/learn-parts.js`, ...names.map(name => `../docs/assets/js/${name}.js`)];
+export async function load(names, wanted, docs = DOCS) {
+	const files = [`.site/docs/projects/assets/js/${RELEASE}/learn-parts.js`, ...names.map(name => `${docs}/assets/js/${name}.js`)];
 	return vm.runInNewContext(`${(await Promise.all(files.map(file => fs.readFile(file, 'utf8')))).join('\n')}; ({ Draw, Problems, ${wanted} })`);
 }
 
@@ -19,8 +20,8 @@ export const tool = async (page, name) => { await tab(page, 'tools'); await page
 export const type = async (page, values) => { for (const [id, value] of Object.entries(values)) await page.fill(`#box-${id}`, String(value)); };
 export const pick = (page, id, value) => page.click(`label:has([name="pick-${id}"][value="${value}"])`);
 
-export function guideTests({ name, made: { Practice, Lessons, Explorers, Figures }, tools, examples }) {
-	toolTests({ name });
+export function guideTests({ name, docs = DOCS, made: { Practice, Lessons, Explorers, Figures }, tools, examples }) {
+	toolTests({ name, docs });
 	const drawn = figure => { const [kind] = Object.keys(figure); if (!Figures[kind]) throw new Error(`no drawing called ${kind}`); return Figures[kind](figure[kind]); };
 
 	test('every problem has one right answer, different wrong ones, and a reason for each', () => {
