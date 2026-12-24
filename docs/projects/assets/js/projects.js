@@ -19,7 +19,7 @@
 const groups = [
 	{ id: "personal", title: "Personal", icon: "user", text: "My blog and playlists, a library of books and poems, a contacts organizer, a journal, and trackers for reading, spending, subscriptions, weight and workouts." },
 	{ id: "tools", title: "Tools", icon: "wrench", text: "Small tools for everyday things, like dates, links, passwords, QR codes, text and units." },
-	{ id: "work", title: "Work", icon: "briefcase", text: "Certificate and CPD trackers, a coordinate converter, rock classifier, mineral identifier and glacial guide for the field, and my resume." },
+	{ id: "work", title: "Work", icon: "briefcase", text: "Certificate and CPD trackers, a coordinate converter, rock classifier, mineral identifier, and glacial and structure guides for the field, and my resume." },
 	{ id: "archive", title: "Archive", icon: "box-archive", text: "Things I've retired." },
 ];
 
@@ -49,6 +49,7 @@ const projects = [
 	{ name: "Certificate Tracker", group: "work", href: "/certificate-tracker/", text: "Keeps certificates and tickets in one place, and shows what expires next." },
 	{ name: "Coordinate Converter", group: "work", href: "/coordinate-converter/", text: "Converts between LSD, latitude/longitude and UTM, with map links." },
 	{ name: "CPD Tracker", group: "work", href: "/cpd-tracker/", text: "Logs APEGS continuing professional development, tracks banked credits, and prints a year's record." },
+	{ name: "Structure Guide", group: "work", href: "/structure-guide/", text: "Learn structural geology from scratch, practise it, and use it: stereonets, core angles, true thickness and more." },
 	{ name: "Mineral Identifier", group: "work", href: "/mineral-identifier/", text: "For hand samples and core. Pick what you see, and it narrows down which mineral it is, how to be sure, and what to test next." },
 	{ name: "Glacial Guide", group: "work", href: "/glacial-guide/", text: "Teaches you to read glacial deposits: till, outwash, lake beds and more. What to look at, what each clue means, how to write it up, and cases to practise on." },
 	{ name: "Resume", group: "work", href: "/resume/", icon: "/projects/assets/svg/resume.svg", text: "My work history in geology." },

@@ -74,6 +74,9 @@ jobs:
   mineral-identifier:
     uses: raiwet/mineral-identifier/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
+  structure-guide:
+    uses: raiwet/structure-guide/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
   unit-converter:
     uses: raiwet/unit-converter/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
