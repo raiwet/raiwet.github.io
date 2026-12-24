@@ -117,7 +117,7 @@ export const screens = {
 	'rock-classifier': [['a granite', all(fill('plutonic-quartz', '30'), fill('plutonic-alkali', '35'), fill('plutonic-plagioclase', '35'))], ['a gabbro', all(fill('plutonic-quartz', ''), fill('plutonic-alkali', ''), fill('plutonic-plagioclase', '60'), fill('plutonic-olivine', '40'), pick('plagioclase-type', 1))], ['a lava', all(view('volcanic'), fill('volcanic-plagioclase', '80'))], ['a sandstone', all(view('sandstone'), fill('sandstone-quartz', '60'), fill('sandstone-chert', '40'))], ['by Dott', pick('convention-sandstone', 1)], ['a limestone', all(view('limestone'), fill('limestone-small', '60'), fill('limestone-mud', '40'), pick('texture', 1))]],
 	'pdf-toolkit': [['a PDF', all(addPdf('files', 'one.pdf', 3), wait(1500))], ['picked and turned', all(clickAt('.page button', 1), click('#turn-right'))], ['split', pick('save', 2)], ['every few', pick('save', 3)], ['another', all(addPdf('files', 'two.pdf', 2), wait(1200))], ['one removed', click('#remove')]],
 	'photo-cleaner': [['a photo', all(addPicture('files', 'one.png'), wait(500))], ['own size', pick('size', 4)], ['cleaned', all(fill('own-size', '100'), click('#clean'), wait(500))], ['another', all(addPicture('files', 'two.png'), wait(500))]],
-	'library': [['contents', all(clickAt('.work h3 a', 3), wait(500))], ['reading', all(click('.start'), wait(300))], ['a note', click('.note-number')]],
+	'library': [['contents', all(click('.work a[href*=meditations]'), wait(500))], ['reading', all(click('.start'), wait(300))], ['a note', click('.note-number')]],
 	'link-cleaner': [['cleaned', all(fill('original', 'https://example.com/page?utm_source=a&id=2'), wait(200))]],
 };
 
