@@ -21,7 +21,9 @@ const words = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const flag = name => (process.argv.find(a => a.startsWith(`--${name}`)) || '').split('=')[1];
 const [oldFolder, newFolder, ...only] = words;
 if (!newFolder) { console.log('node compare.mjs <old repos> <new repos> [tool …]'); process.exit(2); }
-const tools = only.length ? only : Object.keys(screens);
+const isNew = tool => !fs.existsSync(path.join(oldFolder, tool, 'docs/index.html'));  // wasn't made yet
+const asked = only.length ? only : Object.keys(screens), tools = asked.filter(tool => !isNew(tool));
+if (asked.some(isNew)) console.log(`Too new to compare: ${asked.filter(isNew).join(', ')}`);
 const OUT = flag('out') || 'differences';
 const A_HAIR = 80;  // dots: the soft edge of a letter or a curve can land a hair differently
 const LOOKS = Number(process.env.LOOKS || 4);

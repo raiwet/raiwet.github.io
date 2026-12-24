@@ -38,6 +38,9 @@ jobs:
   coordinate-converter:
     uses: raiwet/coordinate-converter/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
+  date-calculator:
+    uses: raiwet/date-calculator/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
   link-cleaner:
     uses: raiwet/link-cleaner/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }

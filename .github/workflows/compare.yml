@@ -21,10 +21,12 @@ jobs:
     steps:
       - name: Get every tool, then and now
         run: |
-          for repo in raiwet.github.io cpd-tracker certificate-tracker contacts-organizer journal reading-tracker spending-tracker subscription-tracker weight-tracker workout-tracker coordinate-converter link-cleaner password-generator qr-code-maker text-cleaner; do
+          for repo in raiwet.github.io cpd-tracker certificate-tracker contacts-organizer journal reading-tracker spending-tracker subscription-tracker weight-tracker workout-tracker coordinate-converter date-calculator link-cleaner password-generator qr-code-maker text-cleaner; do
             git clone -q "https://github.com/raiwet/$repo" "new/$repo"
+            then="$(git -C "new/$repo" rev-list -1 --before="$SINCE" HEAD)"
+            [ -n "$then" ] || continue  # a tool that's newer than that: nothing to compare it with
             mkdir -p "old/$repo"
-            git -C "new/$repo" archive "$(git -C "new/$repo" rev-list -1 --before="$SINCE" HEAD)" | tar x -C "old/$repo"
+            git -C "new/$repo" archive "$then" | tar x -C "old/$repo"
           done
       - uses: actions/setup-node@v4
         with:

@@ -92,6 +92,7 @@ export const screens = {
 	'password-generator': [['own separator', click('.own-separator input')], ['three words', click('[name=words][value="3"]')]],
 	'text-cleaner': [['cleaned', all(fill('text', '  a  b\n\nc'), click('#quick-clean'))], ['found', all(fill('find-text', 'a'), fill('replace-with', 'z'))]],
 	'qr-code-maker': [['a code', inPage(() => { const e = document.querySelector('[data-kind=text] textarea, [data-kind=text] input'); e.value = 'hello'; e.dispatchEvent(new Event('input', { bubbles: true })); })], ...[1, 2, 3].map(i => [`kind ${i + 1}`, pick('kind', i)]), ['options', inPage(() => document.querySelectorAll('[type=checkbox]').forEach(c => c.click()))]],
+	'date-calculator': [['between', all(fill('from', '2026-12-01'), fill('to', '2027-03-15'))], ['weekdays only', click('#weekdays-only')], ['plus', all(view('add'), fill('start', '2027-01-31'), fill('amount', '1'), pick('unit', 2))], ['not a number', fill('amount', 'x')], ['countdown', all(view('countdown'), fill('target', '2099-12-25'), fill('target-name', 'Christmas'))]],
 	'link-cleaner': [['cleaned', all(fill('original', 'https://example.com/page?utm_source=a&id=2'), wait(200))]],
 };
 

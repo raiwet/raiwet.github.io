@@ -18,7 +18,7 @@
 
 const groups = [
 	{ id: "personal", title: "Personal", icon: "user", text: "My blog and playlists, a contacts organizer, a journal, and trackers for reading, spending, subscriptions, weight and workouts." },
-	{ id: "tools", title: "Tools", icon: "wrench", text: "Small tools for everyday things, like links, passwords, QR codes and text." },
+	{ id: "tools", title: "Tools", icon: "wrench", text: "Small tools for everyday things, like dates, links, passwords, QR codes and text." },
 	{ id: "work", title: "Work", icon: "briefcase", text: "Certificate and CPD trackers, a coordinate converter for the field, and my resume." },
 	// { id: "archive", title: "Archive", icon: "box-archive", text: "Things I've retired." },
 ];
@@ -36,6 +36,7 @@ const projects = [
 	{ name: "Workout Tracker", group: "personal", href: "/workout-tracker/", text: "Logs workouts and charts your progress." },
 
 	// Tools
+	{ name: "Date Calculator", group: "tools", href: "/date-calculator/", text: "Counts the days between dates, adds or takes away time, and counts down." },
 	{ name: "Link Cleaner", group: "tools", href: "/link-cleaner/", text: "Takes the tracking out of links before you share them." },
 	{ name: "Password Generator", group: "tools", href: "/password-generator/", text: "Makes passwords from random words. Runs entirely on your device." },
 	{ name: "QR Code Maker", group: "tools", href: "/qr-code-maker/", text: "Makes codes for links, Wi-Fi, contacts and more, as SVG or PNG." },
