@@ -1,10 +1,11 @@
 // What a guide's drawings, problems and tools have in common (raiwet.ca/math-guide, /physics-guide,
-// /chemistry-guide, /biology-guide). Goes with learn.js and learn-parts.css. Load it before the guide's own
+// /chemistry-guide, /biology-guide, /logic-guide, /history-guide and others). Goes with learn.js and learn-parts.css. Load it before the guide's own
 // scripts. Nothing here touches the page until a tool asks for it.
 //
 //   Draw        makes SVG: path, line, arrow, text, rect, dot, svg. Writes numbers: say, whole, power, scientific.
-//               Draw.figures has drawings any guide can use: graph, bars and ladder. Spread them into Figures
-//   Problems    helps make practice problems: anyOf, between, mixed, words, numbers
+//               Draw.figures has drawings any guide can use. Spread them into Figures. For numbers: graph, bars and
+//               ladder. For facts and ideas: timeline, flow, cells, crowd and chamber
+//   Problems    helps make practice problems: anyOf, between, mixed, words, numbers. For facts: asked, which, earliest
 //   ToolParts   the pieces tools are built from: figure, pair, trio, note, table, select, example, unread
 //
 // Colours are classes. Lines: look-main, look-second, look-third, look-faint. Shapes: fill-main, fill-second,
@@ -19,6 +20,9 @@ const Draw = (function () {
 	const rect = (x, y, wide, tall, name, round = 0) => `<rect x="${fixed(x)}" y="${fixed(y)}" width="${fixed(Math.max(0, wide))}" height="${fixed(Math.max(0, tall))}" rx="${round}" class="${name}"/>`;
 	const dot = (x, y, name, size = 5) => `<circle cx="${fixed(x)}" cy="${fixed(y)}" r="${fixed(size)}" class="${name}"/>`;
 	const svg = (wide, tall, label, inside) => `<svg viewBox="0 0 ${wide} ${tall}" role="img" aria-label="${safe(label)}">${inside}</svg>`;
+	// Words broken into lines of about so many letters, and those lines drawn
+	const wrap = (words, letters) => String(words).split(' ').reduce((all, word) => { if (all.length && `${all.at(-1)} ${word}`.length <= letters) all[all.length - 1] += ` ${word}`; else all.push(word); return all; }, []);
+	const lines = (x, y, words, letters, name = '', high = 15) => wrap(words, letters).map((line, i) => text(x, y + i * high, line, name)).join('');
 	function arrow(x1, y1, x2, y2, name) {
 		const long = Math.hypot(x2 - x1, y2 - y1), size = Math.min(9, long * 0.6);
 		if (long < 1) return '';
@@ -99,7 +103,50 @@ const Draw = (function () {
 			+ rows.map(({ name, value, picked }, i) => text(108, i * high + 19, name, `bar-name at-end${picked ? ' strong' : ''}`) + line(118, i * high + 14, X(value), i * high + 14, `series ${picked ? 'look-second' : 'look-faint'}`) + dot(X(value), i * high + 14, `spot ${picked ? 'fill-second' : 'fill-main'}`, 6)).join(''));
 	}
 
-	return { fixed, safe, clamp, path, line, text, rect, dot, svg, arrow, raised, lowered, power, scientific, say, whole, steps, figures: { graph, bars, ladder } };
+	// Things in time, top to bottom, spaced to scale. events: [{ name, at, to, picked, note }]. to makes it a stretch of time.
+	// note is written in place of the year, and when() says how years are written
+	const year = at => at < 0 ? `${commas.format(-at)} BCE` : String(at);
+	function timeline({ events, from = Math.min(...events.map(({ at }) => at)), to = Math.max(...events.map(({ at, to = at }) => to)), when = year, label = 'Timeline' }) {
+		const high = 23, tall = Math.max(150, events.length * high + 26), top = 14, bottom = tall - 14, Y = at => top + (clamp(at, from, to) - from) / Math.max(1e-9, to - from) * (bottom - top), sorted = [...events].sort((a, b) => a.at - b.at), rows = sorted.map(({ at }) => Y(at)), written = ({ at, to, note }) => note ?? (to === undefined ? when(at) : `${when(at)}\u2013${when(to)}`);
+		rows.forEach((_, i) => { if (i) rows[i] = Math.max(rows[i], rows[i - 1] + high); });  // names never sit on each other
+		if (rows.at(-1) > bottom) { rows[rows.length - 1] = bottom; for (let i = rows.length - 2; i >= 0; i--) rows[i] = Math.min(rows[i], rows[i + 1] - high); }
+		return svg(340, tall, `${label}: ${sorted.map(event => `${event.name}, ${written(event)}`).join('; ')}`, line(16, top - 8, 16, bottom + 8, 'series look-faint')
+			+ sorted.map((event, i) => { const y = Y(event.at), look = event.picked ? 'second' : 'main'; return (event.to === undefined ? '' : rect(12, y, 8, Math.max(3, Y(event.to) - y), `fill-${look}`, 3)) + path([[16, y], [30, y], [40, rows[i]], [48, rows[i]]], `grid`) + dot(16, y, `spot fill-${look}`, event.picked ? 7 : 5); }).join('')
+			+ sorted.map((event, i) => `<text x="52" y="${fixed(rows[i] + 4)}" class="bar-name at-start${event.picked ? ' strong' : ''}"><tspan class="${event.picked ? 'marker-name' : 'strong'}">${safe(written(event))}</tspan> ${safe(event.name)}</text>`).join(''));
+	}
+
+	// Boxes one after another, top to bottom. steps: [{ name, note, picked, look }]. join is drawn between them: an arrow, or words
+	function flow({ steps, join = '', label = 'Steps' }) {
+		let y = 2; const wide = 340, made = steps.map(({ name, note = '', picked, look = picked ? 'fill-second' : 'fill-soft' }, i) => {
+			const names = wrap(name, 42), notes = note ? wrap(note, 50) : [], tall = names.length * 16 + notes.length * 14 + 14, at = y; y += tall + (join ? 26 : 22);
+			return rect(6, at, wide - 12, tall, picked ? 'fill-none outline-picked' : look, 9) + names.map((line, j) => text(wide / 2, at + 19 + j * 16, line, 'strong')).join('') + notes.map((line, j) => text(wide / 2, at + 18 + names.length * 16 + j * 14, line)).join('') + (i === steps.length - 1 ? '' : join ? text(wide / 2, at + tall + 17, join, 'small') : arrow(wide / 2, at + tall + 3, wide / 2, at + tall + 19, 'look-faint'));
+		}).join('');
+		return svg(wide, y - (join ? 24 : 20), `${label}: ${steps.map(({ name, note }) => note ? `${name} (${note})` : name).join('; ')}`, made);
+	}
+
+	// A small table, drawn. picked is the rows to point out, and the last column is bold when strong is set
+	function cells({ heads, rows, picked = [], strong = false, label = 'Table' }) {
+		const wide = 340, high = 24, long = heads.map((head, i) => Math.max(3, String(head).length, ...rows.map(row => String(row[i]).length)) + 1.5), all = long.reduce((a, b) => a + b, 0), ends = long.map((_, i) => long.slice(0, i).reduce((a, b) => a + b, 0) / all * wide), middle = i => ends[i] + long[i] / all * wide / 2;
+		return svg(wide, (rows.length + 1) * high + 6, `${label}. ${rows.map(row => row.map((cell, i) => `${heads[i]}: ${cell}`).join(', ')).join('; ')}`, picked.map(row => rect(1, (row + 1) * high + 2, wide - 2, high, 'fill-soft', 6)).join('') + heads.map((head, i) => text(middle(i), 17, head, 'strong')).join('') + line(0, high + 1, wide, high + 1, 'axis')
+			+ rows.map((row, r) => row.map((cell, i) => text(middle(i), (r + 1) * high + 18, cell, `bar-name${strong && i === row.length - 1 ? ' strong' : ''}`)).join('') + (r ? line(0, (r + 1) * high + 1, wide, (r + 1) * high + 1, 'grid') : '')).join(''));
+	}
+
+	// Dots, one for each. groups: [{ many, look, name }]
+	function crowd({ groups, across = 20, label = 'Dots' }) {
+		const wide = 340, step = wide / across, all = groups.flatMap(({ many, look = 'fill-faint' }) => Array(many).fill(look)), rows = Math.ceil(all.length / across), size = Math.min(6, step * 0.36), named = groups.filter(({ name, many }) => name && many);
+		return svg(wide, rows * step + 8 + named.length * 20, `${label}: ${named.map(({ many, name }) => `${many} ${name}`).join(', ')}`, all.map((look, i) => dot((i % across + 0.5) * step, (Math.floor(i / across) + 0.5) * step, look, size)).join('') + named.map(({ many, look = 'fill-faint', name }, i) => dot(12, rows * step + 16 + i * 20, look, 6) + text(26, rows * step + 20 + i * 20, `${whole(many)} ${name}`, 'bar-name at-start')).join(''));
+	}
+
+	// Seats in a parliament. parties: [{ name, seats, look }], left to right. need is written in the middle, if given
+	function chamber({ parties, need, label = 'Seats' }) {
+		const wide = 340, all = parties.flatMap(({ seats, look }) => Array(seats).fill(look)), rows = clamp(Math.round(Math.sqrt(all.length / 3.2)), 1, 11), low = 62, high = 152, radii = Array.from({ length: rows }, (_, i) => rows === 1 ? 110 : low + (high - low) * i / (rows - 1)), total = radii.reduce((a, b) => a + b, 0);
+		const counts = radii.map(radius => Math.floor(all.length * radius / total)); for (let i = rows - 1, left = all.length - counts.reduce((a, b) => a + b, 0); left > 0; left--, i = (i + rows - 1) % rows) counts[i]++;
+		const places = radii.flatMap((radius, i) => Array.from({ length: counts[i] }, (_, j) => { const turn = counts[i] === 1 ? 0.5 : j / (counts[i] - 1); return [turn, 170 - radius * Math.cos(Math.PI * turn), 162 - radius * Math.sin(Math.PI * turn)]; })).sort((a, b) => a[0] - b[0]), size = clamp((high - low) / Math.max(1, rows - 1) * 0.42, 3, 9), named = parties.filter(({ seats }) => seats);
+		return svg(wide, 178 + Math.ceil(named.length / 2) * 20, `${label}: ${named.map(({ name, seats }) => `${name} ${seats}`).join(', ')}`, places.map(([, x, y], i) => dot(x, y, all[i], size)).join('') + (need ? text(170, 146, String(need), 'chamber-need') + text(170, 163, 'for a majority', 'small') : '')
+			+ named.map(({ name, seats, look }, i) => dot(12 + i % 2 * 172, 186 + Math.floor(i / 2) * 20, look, 6) + text(24 + i % 2 * 172, 190 + Math.floor(i / 2) * 20, `${name}: ${seats}`, 'bar-name at-start')).join(''));
+	}
+
+	return { fixed, safe, clamp, path, line, text, rect, dot, svg, arrow, wrap, lines, raised, lowered, power, scientific, say, whole, steps, year, figures: { graph, bars, ladder, timeline, flow, cells, crowd, chamber } };
 })();
 
 const Problems = (function () {
@@ -118,7 +165,22 @@ const Problems = (function () {
 		for (const [value, why] of wrong) if (Number.isFinite(value) && kept.length < 4 && !kept.some(other => alike(other.value, value))) kept.push({ value, right: false, why });
 		return mixed(random, kept).map(({ value, ...rest }) => ({ text: write(value), ...rest }));
 	}
-	return { anyOf, between, mixed, words, numbers };
+
+	// ── For facts and ideas ──
+	// One question from a list of [ask, right, [[wrong, why]], worked]
+	const asked = (random, list) => { const [ask, right, wrong, worked] = anyOf(random, list); return { ask, choices: words(random, right, mixed(random, wrong)), worked }; };
+	// Which one? The wrong answers are others from the same list. ask, name, why and worked each take an item and give words
+	function which(random, items, { ask, name = item => item.name, why, worked = why, from = items }) {
+		const right = anyOf(random, from), others = mixed(random, items.filter(item => item !== right && name(item) !== name(right)));
+		return { item: right, ask: ask(right), choices: words(random, name(right), others.map(item => [name(item), why(item)])), worked: worked(right) };
+	}
+	// Which came first? events: [{ name, at }]. They're at least apart years from each other
+	function earliest(random, events, { apart = 1, when = Draw.year, ask = 'Which came first?' } = {}) {
+		const picks = []; for (const event of mixed(random, events)) if (picks.length < 4 && picks.every(other => Math.abs(other.at - event.at) >= apart)) picks.push(event);
+		picks.sort((a, b) => a.at - b.at);
+		return { ask, choices: words(random, picks[0].name, picks.slice(1).map(({ name, at }) => [name, `That was ${when(at)}.`])), worked: picks.map(({ name, at }) => `${name}: ${when(at)}`).join('. ') + '.', after: { timeline: { events: picks.map((event, i) => ({ name: event.name, at: event.at, note: event.note, picked: !i })), when } } };
+	}
+	return { anyOf, between, mixed, words, numbers, asked, which, earliest };
 })();
 
 // learn is what Learn() gave back

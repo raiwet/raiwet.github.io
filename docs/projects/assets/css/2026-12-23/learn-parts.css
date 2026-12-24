@@ -29,6 +29,9 @@ main.tool { --ink: #1f1a14; --third: #6b4fa8; }  /* ink: words on a pale colour 
 .marker { stroke: var(--second); stroke-width: 1.8; stroke-dasharray: 5 4; }
 .outline { stroke: var(--text); stroke-width: 1.6; }
 
+.outline-picked { stroke: var(--second); stroke-width: 2.6; }
+.figure .chamber-need { fill: var(--text); font-size: 26px; font-weight: 700; }
+
 .fill-main { fill: var(--brand); }
 .fill-second { fill: var(--second); }
 .fill-third { fill: var(--third); }
