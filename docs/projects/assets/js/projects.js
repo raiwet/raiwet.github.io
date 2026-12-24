@@ -19,7 +19,7 @@
 const groups = [
 	{ id: "personal", title: "Personal", icon: "user", text: "My blog and playlists, a library of books and poems, a contacts organizer, a journal, and trackers for reading, spending, subscriptions, weight and workouts." },
 	{ id: "tools", title: "Tools", icon: "wrench", text: "Small tools for everyday things, like dates, links, passwords, QR codes, text and units." },
-	{ id: "work", title: "Work", icon: "briefcase", text: "Certificate and CPD trackers, a coordinate converter for the field, and my resume." },
+	{ id: "work", title: "Work", icon: "briefcase", text: "Certificate and CPD trackers, a coordinate converter and rock classifier for the field, and my resume." },
 	{ id: "archive", title: "Archive", icon: "box-archive", text: "Things I've retired." },
 ];
 
@@ -50,6 +50,7 @@ const projects = [
 	{ name: "Coordinate Converter", group: "work", href: "/coordinate-converter/", text: "Converts between LSD, latitude/longitude and UTM, with map links." },
 	{ name: "CPD Tracker", group: "work", href: "/cpd-tracker/", text: "Logs APEGS continuing professional development, tracks banked credits, and prints a year's record." },
 	{ name: "Resume", group: "work", href: "/resume/", icon: "/projects/assets/svg/resume.svg", text: "My work history in geology." },
+	{ name: "Rock Classifier", group: "work", href: "/rock-classifier/", text: "Names a rock from what it's made of, with the chart and the names it could nearly be." },
 
 	// Archive
 	{ name: "PDF Toolkit", group: "archive", href: "/pdf-toolkit/", text: "Merges, splits, reorders, turns and removes the pages of PDFs, and unlocks them." },

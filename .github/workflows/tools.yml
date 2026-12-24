@@ -59,6 +59,9 @@ jobs:
   qr-code-maker:
     uses: raiwet/qr-code-maker/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
+  rock-classifier:
+    uses: raiwet/rock-classifier/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
   text-compare:
     uses: raiwet/text-compare/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
