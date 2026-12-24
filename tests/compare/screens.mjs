@@ -24,6 +24,16 @@ const choose = (id, i) => inPage(([id, i]) => { const e = document.getElementByI
 const activity = ([date, title, category, hours, ethics], i) => [`activity ${i + 1}`, all(view('log'), fill('date', date), fill('title', title), fill('organizer', 'APEGS'), fill('location', 'Regina'), fill('notes', 'One\nTwo'), pick('category', category), fill('hours', hours), fill('ethics', ethics), ...(i === 0 ? [fill('end-date', '2026-03-04')] : []), ...(i === 1 ? [fill('evidence', 'Certificate')] : []), click('#save'))];
 const year = y => [`year ${y}`, inPage(y => { const s = [...document.querySelectorAll('select')].find(s => [...s.options].some(o => o.value === y)); s.value = y; s.dispatchEvent(new Event('change', { bubbles: true })); }, y)];
 
+// A picture drawn on the spot and put in a file box, so no real one is needed here
+const addPicture = (id, name) => inPage(async ([id, name]) => {
+	const canvas = Object.assign(document.createElement('canvas'), { width: 300, height: 200 }), pen = canvas.getContext('2d'), files = new DataTransfer(), box = document.getElementById(id);
+	pen.fillStyle = 'teal';
+	pen.fillRect(0, 0, 300, 100);
+	files.items.add(new File([await new Promise(done => canvas.toBlob(done))], name));
+	box.files = files.files;
+	box.dispatchEvent(new Event('change', { bubbles: true }));
+}, id, name);
+
 export const screens = {
 	'cpd-tracker': [
 		['details', all(click('#open-user'), fill('member-joined', '2021-09-14'), click('#add-designation'))],
@@ -95,6 +105,7 @@ export const screens = {
 	'date-calculator': [['between', all(fill('from', '2026-12-01'), fill('to', '2027-03-15'))], ['weekdays only', click('#weekdays-only')], ['plus', all(view('add'), fill('start', '2027-01-31'), fill('amount', '1'), pick('unit', 2))], ['not a number', fill('amount', 'x')], ['countdown', all(view('countdown'), fill('target', '2099-12-25'), fill('target-name', 'Christmas'))]],
 	'text-compare': [['by word', all(fill('before', 'Dear Ann,\nThe rig moves Monday.\nThanks'), fill('after', 'Dear Ann,\nThe rig moves on Tuesday.\nThanks'), wait(300))], ['by line', view('line')], ['what is the same hidden', click('#hide-same')]],
 	'unit-converter': [['a depth', fill('field-0-0', '3000')], ...['length', 'weight', 'volume', 'temperature', 'speed', 'area', 'time'].map(kind => [kind, view(kind)]), ['too cold', all(view('temperature'), fill('temperature-0-0', '-300'))]],
+	'photo-cleaner': [['a photo', all(addPicture('files', 'one.png'), wait(500))], ['own size', pick('size', 4)], ['cleaned', all(fill('own-size', '100'), click('#clean'), wait(500))], ['another', all(addPicture('files', 'two.png'), wait(500))]],
 	'link-cleaner': [['cleaned', all(fill('original', 'https://example.com/page?utm_source=a&id=2'), wait(200))]],
 };
 
