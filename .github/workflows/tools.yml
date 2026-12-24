@@ -41,6 +41,9 @@ jobs:
   date-calculator:
     uses: raiwet/date-calculator/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
+  library:
+    uses: raiwet/library/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
   link-cleaner:
     uses: raiwet/link-cleaner/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
