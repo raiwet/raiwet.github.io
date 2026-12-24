@@ -83,6 +83,9 @@ jobs:
   mineral-identifier:
     uses: raiwet/mineral-identifier/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
+  mineralogy-guide:
+    uses: raiwet/mineralogy-guide/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
   structure-guide:
     uses: raiwet/structure-guide/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
