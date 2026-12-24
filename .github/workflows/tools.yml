@@ -68,8 +68,8 @@ jobs:
   text-cleaner:
     uses: raiwet/text-cleaner/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
-  till-guide:
-    uses: raiwet/till-guide/.github/workflows/test.yml@main
+  glacial-guide:
+    uses: raiwet/glacial-guide/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
   unit-converter:
     uses: raiwet/unit-converter/.github/workflows/test.yml@main

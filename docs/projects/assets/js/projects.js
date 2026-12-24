@@ -19,7 +19,7 @@
 const groups = [
 	{ id: "personal", title: "Personal", icon: "user", text: "My blog and playlists, a library of books and poems, a contacts organizer, a journal, and trackers for reading, spending, subscriptions, weight and workouts." },
 	{ id: "tools", title: "Tools", icon: "wrench", text: "Small tools for everyday things, like dates, links, passwords, QR codes, text and units." },
-	{ id: "work", title: "Work", icon: "briefcase", text: "Certificate and CPD trackers, a coordinate converter, rock classifier and till guide for the field, and my resume." },
+	{ id: "work", title: "Work", icon: "briefcase", text: "Certificate and CPD trackers, a coordinate converter, rock classifier and glacial guide for the field, and my resume." },
 	{ id: "archive", title: "Archive", icon: "box-archive", text: "Things I've retired." },
 ];
 
@@ -49,9 +49,9 @@ const projects = [
 	{ name: "Certificate Tracker", group: "work", href: "/certificate-tracker/", text: "Keeps certificates and tickets in one place, and shows what expires next." },
 	{ name: "Coordinate Converter", group: "work", href: "/coordinate-converter/", text: "Converts between LSD, latitude/longitude and UTM, with map links." },
 	{ name: "CPD Tracker", group: "work", href: "/cpd-tracker/", text: "Logs APEGS continuing professional development, tracks banked credits, and prints a year's record." },
+	{ name: "Glacial Guide", group: "work", href: "/glacial-guide/", text: "Teaches you to read glacial deposits: till, outwash, lake beds and more. What to look at, what each clue means, and how to write it up." },
 	{ name: "Resume", group: "work", href: "/resume/", icon: "/projects/assets/svg/resume.svg", text: "My work history in geology." },
 	{ name: "Rock Classifier", group: "work", href: "/rock-classifier/", text: "Names a rock from its minerals or its chemistry, with the chart, a description and the names it could nearly be." },
-	{ name: "Till Guide", group: "work", href: "/till-guide/", text: "Teaches you to read a diamicton: what to look at, what each clue means, and how to write it up." },
 
 	// Archive
 	{ name: "PDF Toolkit", group: "archive", href: "/pdf-toolkit/", text: "Merges, splits, reorders, turns and removes the pages of PDFs, and unlocks them." },
