@@ -50,6 +50,9 @@ jobs:
   qr-code-maker:
     uses: raiwet/qr-code-maker/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
+  text-compare:
+    uses: raiwet/text-compare/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
   text-cleaner:
     uses: raiwet/text-cleaner/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }

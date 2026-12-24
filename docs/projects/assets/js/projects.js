@@ -41,6 +41,7 @@ const projects = [
 	{ name: "Password Generator", group: "tools", href: "/password-generator/", text: "Makes passwords from random words. Runs entirely on your device." },
 	{ name: "QR Code Maker", group: "tools", href: "/qr-code-maker/", text: "Makes codes for links, Wi-Fi, contacts and more, as SVG or PNG." },
 	{ name: "Text Cleaner", group: "tools", href: "/text-cleaner/", text: "Trims, changes case, sorts lists, and finds and replaces." },
+	{ name: "Text Compare", group: "tools", href: "/text-compare/", text: "Shows what changed between two versions of some text." },
 
 	// Work
 	{ name: "Certificate Tracker", group: "work", href: "/certificate-tracker/", text: "Keeps certificates and tickets in one place, and shows what expires next." },
