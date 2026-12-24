@@ -17,18 +17,23 @@
 // To hide a line without deleting it, put // at the start.
 
 const groups = [
-	{ id: "personal", title: "Personal", icon: "user", text: "My blog and playlists, a library of books and poems, a contacts organizer, a journal, and trackers for reading, spending, subscriptions, weight and workouts." },
+	{ id: "education", title: "Education", icon: "graduation-cap", text: "A library of books and poems, and guides for learning glacial and structural geology." },
+	{ id: "personal", title: "Personal", icon: "user", text: "My blog and playlists, a contacts organizer, a journal, and trackers for reading, spending, subscriptions, weight and workouts." },
 	{ id: "tools", title: "Tools", icon: "wrench", text: "Small tools for everyday things, like dates, links, passwords, QR codes, text and units." },
-	{ id: "work", title: "Work", icon: "briefcase", text: "Certificate and CPD trackers, a coordinate converter, rock classifier, mineral identifier, and glacial and structure guides for the field, and my resume." },
+	{ id: "work", title: "Work", icon: "briefcase", text: "Certificate and CPD trackers, a coordinate converter, rock classifier and mineral identifier for the field, and my resume." },
 	{ id: "archive", title: "Archive", icon: "box-archive", text: "Things I've retired." },
 ];
 
 const projects = [
+	// Education
+	{ name: "Glacial Guide", group: "education", href: "/glacial-guide/", text: "Teaches you to read glacial deposits: till, outwash, lake beds and more. What to look at, what each clue means, how to write it up, and cases to practise on." },
+	{ name: "Library", group: "education", href: "/library/", text: "Books and poems worth keeping, easy to read, with notes and a random passage." },
+	{ name: "Structure Guide", group: "education", href: "/structure-guide/", text: "Learn structural geology from scratch, practise it, and use it: stereonets, core angles, true thickness and more." },
+
 	// Personal
 	{ name: "Contacts Organizer", group: "personal", href: "/contacts-organizer/", text: "Keeps your contacts in groups you choose, with vCard files in and out." },
 	{ name: "Dischorus", group: "personal", href: "https://dischorus.com", icon: "/projects/assets/svg/dischorus.svg", newTab: true, text: "My blog." },
 	{ name: "Journal", group: "personal", href: "/journal/", text: "A line or two a day." },
-	{ name: "Library", group: "personal", href: "/library/", text: "Books and poems worth keeping, easy to read, with notes and a random passage." },
 	{ name: "Playlists", group: "personal", href: "/playlists/", icon: "/projects/assets/svg/playlists.svg", text: "My playlists, with links to listen on Apple Music, Spotify and YouTube." },
 	{ name: "Reading Tracker", group: "personal", href: "/reading-tracker/", text: "What you're reading, what's up next, and what you've read, with covers and ratings." },
 	{ name: "Spending Tracker", group: "personal", href: "/spending-tracker/", text: "Records what you spend each day, with daily, monthly and yearly totals." },
@@ -49,9 +54,7 @@ const projects = [
 	{ name: "Certificate Tracker", group: "work", href: "/certificate-tracker/", text: "Keeps certificates and tickets in one place, and shows what expires next." },
 	{ name: "Coordinate Converter", group: "work", href: "/coordinate-converter/", text: "Converts between LSD, latitude/longitude and UTM, with map links." },
 	{ name: "CPD Tracker", group: "work", href: "/cpd-tracker/", text: "Logs APEGS continuing professional development, tracks banked credits, and prints a year's record." },
-	{ name: "Structure Guide", group: "work", href: "/structure-guide/", text: "Learn structural geology from scratch, practise it, and use it: stereonets, core angles, true thickness and more." },
 	{ name: "Mineral Identifier", group: "work", href: "/mineral-identifier/", text: "For hand samples and core. Pick what you see, and it narrows down which mineral it is, how to be sure, and what to test next." },
-	{ name: "Glacial Guide", group: "work", href: "/glacial-guide/", text: "Teaches you to read glacial deposits: till, outwash, lake beds and more. What to look at, what each clue means, how to write it up, and cases to practise on." },
 	{ name: "Resume", group: "work", href: "/resume/", icon: "/projects/assets/svg/resume.svg", text: "My work history in geology." },
 	{ name: "Rock Classifier", group: "work", href: "/rock-classifier/", text: "Names a rock from its minerals or its chemistry, with the chart, a description and the names it could nearly be." },
 
@@ -66,6 +69,7 @@ const projects = [
 (function () {
 	const icons = {
 		'user': '<svg class="fa fa-user" viewBox="0 0 448 512" aria-hidden="true"><path d="M224 256Q278 255 314 219Q351 182 352 128Q351 74 314 37Q278 1 224 0Q170 1 133 37Q97 74 96 128Q97 182 133 219Q170 255 224 256ZM178 304Q103 306 52 357Q2 407 0 482Q1 495 9 503Q17 512 30 512H418Q431 512 439 503Q448 495 448 482Q446 407 395 357Q345 306 270 304H178Z"/></svg>',
+		'graduation-cap': '<svg class="fa fa-graduation-cap" viewBox="0 0 640 512" aria-hidden="true"><path d="M320 40Q328 40 335 43L624 151Q640 158 640 172Q640 186 624 193L335 301Q328 304 320 304Q312 304 305 301L16 193Q0 186 0 172Q0 158 16 151L305 43Q312 40 320 40ZM128 270L294 332Q320 341 346 332L512 270V384Q512 416 450 440Q392 464 320 464Q248 464 190 440Q128 416 128 384ZM584 236L616 224V400Q616 416 600 416Q584 416 584 400Z"/></svg>',
 		'briefcase': '<svg class="fa fa-briefcase" viewBox="0 0 512 512" aria-hidden="true"><path d="M184 48H328Q335 49 336 56V96H176V56Q177 49 184 48ZM128 56V96H64Q37 97 19 115Q1 133 0 160V256H512V160Q511 133 493 115Q475 97 448 96H384V56Q383 33 367 17Q351 1 328 0H184Q161 1 145 17Q129 33 128 56ZM512 288H320V320Q319 335 304 336H208Q193 335 192 320V288H0V416Q1 443 19 461Q37 479 64 480H448Q475 479 493 461Q511 443 512 416V288Z"/></svg>',
 		'wrench': '<svg class="fa fa-wrench" viewBox="0 0 512 512" aria-hidden="true"><path d="M352 320Q420 318 465 273Q510 228 512 160Q512 137 506 116Q503 108 495 106Q488 105 482 111L405 187Q400 192 393 192H336Q321 191 320 176V119Q320 112 325 107L402 30Q407 24 406 17Q404 9 396 6Q375 0 352 0Q284 2 239 47Q194 92 192 160Q192 189 202 215L20 396Q0 416 0 444Q1 473 20 492Q39 511 68 512Q96 512 116 492L298 311Q323 320 352 320ZM80 408Q102 410 104 432Q102 454 80 456Q58 454 56 432Q58 410 80 408Z"/></svg>',
 		'box-archive': '<svg class="fa fa-box-archive" viewBox="0 0 512 512" aria-hidden="true"><path d="M32 32H480Q512 32 512 64V96Q512 128 480 128H32Q0 128 0 96V64Q0 32 32 32ZM32 160H480V416Q480 480 416 480H96Q32 480 32 416V160ZM176 224Q160 224 160 240Q160 256 176 256H336Q352 256 352 240Q352 224 336 224Z"/></svg>',
