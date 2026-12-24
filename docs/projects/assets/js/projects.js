@@ -34,7 +34,7 @@ const projects = [
 	{ name: "Glacial Guide", group: "education", href: "/glacial-guide/", text: "Teaches you to read glacial deposits: till, outwash, lake beds and more. What to look at, what each clue means, how to write it up, and cases to practise on." },
 	{ name: "Library", group: "education", href: "/library/", text: "Books and poems worth keeping, easy to read, with notes and a random passage." },
 	{ name: "Math Guide", group: "education", href: "/math-guide/", text: "Learn math from scratch, practise it, and use it: percents, equations, triangles, statistics, calculus and linear algebra." },
-	{ name: "Mineralogy Guide", group: "education", href: "/mineralogy-guide/", text: "Learn mineralogy from scratch, practise it, and use it: crystals, thin sections, formulas, and which minerals go together." },
+	{ name: "Mineralogy Guide", group: "education", href: "/mineralogy-guide/", text: "Learn mineralogy, crystallography and optical mineralogy from scratch, practise them, and use them: silicates and clays, X-ray lines, thin sections and formulas." },
 	{ name: "Physics Guide", group: "education", href: "/physics-guide/", text: "Learn physics from scratch, practise it, and use it: motion, slopes, pressure, waves, light, circuits and half-lives." },
 	{ name: "Structure Guide", group: "education", href: "/structure-guide/", text: "Learn structural geology from scratch, practise it, and use it: stereonets, core angles, true thickness and more." },
 
