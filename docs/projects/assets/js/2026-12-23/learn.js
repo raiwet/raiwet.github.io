@@ -1,5 +1,5 @@
-// A guide that teaches something, with three tabs: Learn, Practice and Tools (raiwet.ca/structure-guide,
-// raiwet.ca/geochemistry-guide). The guide brings what it teaches, and this does the rest.
+// A guide that teaches something, with three tabs: Learn, Practice and Tools (raiwet.ca/guides/structure,
+// raiwet.ca/guides/geochemistry). The guide brings what it teaches, and this does the rest.
 //
 // The page has the tabs (#tabs, radios named view: learn, practice, tools) and these empty places:
 //   #view-learn with #lesson-list and #lesson; #view-practice with #practice-kind and #problem;

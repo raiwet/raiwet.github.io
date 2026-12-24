@@ -7,6 +7,7 @@
 //   node compare.mjs <folder with the old repos> <folder with the new ones> [tool …]
 //
 // Each folder holds the repos side by side: raiwet.github.io, journal, link-cleaner…
+// A guide is named with its repo and folder: guides/geology
 //   --all     four ways (computer and phone, own look and the site's), not just two
 //   --out=…   where the pictures that differ go (differences/ if you don't say)
 // The clock, the colours of the day and anything random are held still, and nothing is
@@ -21,7 +22,9 @@ const words = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const flag = name => (process.argv.find(a => a.startsWith(`--${name}`)) || '').split('=')[1];
 const [oldFolder, newFolder, ...only] = words;
 if (!newFolder) { console.log('node compare.mjs <old repos> <new repos> [tool …]'); process.exit(2); }
-const isNew = tool => !fs.existsSync(path.join(oldFolder, tool, 'docs/index.html'));  // wasn't made yet
+const docs = tool => { const [repo, ...inside] = tool.split('/'); return path.join(repo, 'docs', ...inside); };  // guides/geology is docs/geology/ in the guides repo
+const repos = new Set(Object.keys(screens).map(tool => tool.split('/')[0]));
+const isNew = tool => !fs.existsSync(path.join(oldFolder, docs(tool), 'index.html'));  // wasn't made yet
 const asked = only.length ? only : Object.keys(screens), tools = asked.filter(tool => !isNew(tool));
 if (asked.some(isNew)) console.log(`Too new to compare: ${asked.filter(isNew).join(', ')}`);
 const OUT = flag('out') || 'differences';
@@ -36,7 +39,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 function serve(folder, port) {
 	return http.createServer((request, response) => {
 		const url = decodeURIComponent(new URL(request.url, 'http://x').pathname), name = url.split('/')[1];
-		let file = Object.hasOwn(screens, name) ? path.join(folder, name, 'docs', url.slice(name.length + 1)) : path.join(folder, 'raiwet.github.io/docs', url);
+		let file = repos.has(name) ? path.join(folder, name, 'docs', url.slice(name.length + 1)) : path.join(folder, 'raiwet.github.io/docs', url);
 		if (file.endsWith('/')) file += 'index.html';
 		fs.readFile(file, (error, data) => { response.writeHead(error ? 404 : 200, { 'content-type': TYPES[path.extname(file)] || 'text/plain' }); response.end(error ? '' : data); });
 	}).listen(port);
@@ -147,7 +150,7 @@ for (const tool of tools) for (const way of WAYS) {
 		const { both, count } = await pictures(sides);
 		if (!count) return;
 		different++;
-		const file = path.join(OUT, `${tool}-${way.width}-${way.fromSite ? 'site' : 'own'}-${name.replace(/[^a-z0-9]+/gi, '-')}`);
+		const file = path.join(OUT, `${tool.replace('/', '-')}-${way.width}-${way.fromSite ? 'site' : 'own'}-${name.replace(/[^a-z0-9]+/gi, '-')}`);
 		fs.mkdirSync(OUT, { recursive: true });
 		['old', 'new'].forEach((which, i) => fs.writeFileSync(`${file}-${which}.png`, both[i]));
 		say(`DIFFERENT  ${label}: ${name} (${count === Infinity ? 'a different size' : `${count} dots`})`);

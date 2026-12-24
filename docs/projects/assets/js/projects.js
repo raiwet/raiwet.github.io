@@ -25,27 +25,9 @@ const groups = [
 ];
 
 const projects = [
-	// Education
-	{ name: "Biology Guide", group: "education", href: "/biology-guide/", text: "Learn biology from scratch, practise it, and use it: cells, energy, genes, evolution, bodies and ecology." },
-	{ name: "Canada Guide", group: "education", href: "/canada-guide/", text: "Learn about Canada from scratch, practise it, and look things up: the land, the people, the history, and how it’s run." },
-	{ name: "Chemistry Guide", group: "education", href: "/chemistry-guide/", text: "Learn chemistry from scratch, practise it, and use it: weighing a formula, balancing a reaction, pH, solutions and gases." },
-	{ name: "Commodity Guide", group: "education", href: "/commodity-guide/", text: "What gets mined and why: how it’s dug up, refined, priced and sold, and what a mine really gets paid. Lessons, practice, and 37 commodities to look up." },
-	{ name: "Computer Science Guide", group: "education", href: "/cs-guide/", text: "Learn computer science from scratch, practise it, and use it: binary, gates, code, sorting, the internet, secrets and AI." },
-	{ name: "Deposit Guide", group: "education", href: "/deposit-guide/", text: "How ore deposits form, what each kind looks like, and where each metal comes from. Lessons, practice, and pages to look things up." },
-	{ name: "Geochemistry Guide", group: "education", href: "/geochemistry-guide/", text: "Learn geochemistry from scratch, practise it, and use it: drill intercepts, spider plots, alteration, lab checks and more." },
-	{ name: "Geology Guide", group: "education", href: "/geology-guide/", text: "Learn geology from scratch, practise it, and use it: plates, rocks, deep time, maps, and what’s under Saskatchewan. A good place to start." },
-	{ name: "Geomorphology Guide", group: "education", href: "/geomorphology-guide/", text: "Learn why land looks the way it does, practise it, and use it: slopes, rivers, wind, coasts, ice, and reading maps and lidar." },
-	{ name: "Geophysics Guide", group: "education", href: "/geophysics-guide/", text: "Learn geophysics from scratch, practise it, and use it: picking a survey, magnetics, gravity, seismic, well logs and lag." },
-	{ name: "Glacial Guide", group: "education", href: "/glacial-guide/", text: "Teaches you to read glacial deposits: till, outwash, lake beds and more. What to look at, what each clue means, how to write it up, and cases to practise on." },
-	{ name: "History Guide", group: "education", href: "/history-guide/", text: "Learn world history from scratch, practise it, and use it: how we know, the long view, empires, revolutions and wars." },
+	// Education (the guides themselves are listed in the guides repo: docs/assets/js/guides.js)
+	{ name: "Guides", group: "education", href: "/guides/", text: "Math, the sciences, most branches of geology, computers, logic, philosophy, history, politics and Canada, all from scratch. Each has short lessons, practice, and tools to use after." },
 	{ name: "Library", group: "education", href: "/library/", text: "Books and poems worth keeping, easy to read, with notes and a random passage." },
-	{ name: "Logic Guide", group: "education", href: "/logic-guide/", text: "Learn logic from scratch, practise it, and use it: arguments, truth tables, proofs, fallacies and weighing evidence." },
-	{ name: "Math Guide", group: "education", href: "/math-guide/", text: "Learn math from scratch, practise it, and use it: percents, equations, triangles, statistics, calculus and linear algebra." },
-	{ name: "Mineralogy Guide", group: "education", href: "/mineralogy-guide/", text: "Learn mineralogy, crystallography and optical mineralogy from scratch, practise them, and use them: silicates and clays, X-ray lines, thin sections and formulas." },
-	{ name: "Philosophy Guide", group: "education", href: "/philosophy-guide/", text: "Learn philosophy from scratch, practise it, and use it: knowing, minds, free will, right and wrong, and how to live." },
-	{ name: "Physics Guide", group: "education", href: "/physics-guide/", text: "Learn physics from scratch, practise it, and use it: motion, slopes, pressure, waves, light, circuits and half-lives." },
-	{ name: "Political Science Guide", group: "education", href: "/political-science-guide/", text: "Learn political science from scratch, practise it, and use it: power, ideologies, voting systems, polls, coalitions and games." },
-	{ name: "Structure Guide", group: "education", href: "/structure-guide/", text: "Learn structural geology from scratch, practise it, and use it: stereonets, core angles, true thickness and more." },
 
 	// Personal
 	{ name: "Contacts Organizer", group: "personal", href: "/contacts-organizer/", text: "Keeps your contacts in groups you choose, with vCard files in and out." },

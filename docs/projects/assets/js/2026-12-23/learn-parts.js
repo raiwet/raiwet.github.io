@@ -1,5 +1,5 @@
-// What a guide's drawings, problems and tools have in common (raiwet.ca/math-guide, /physics-guide,
-// /chemistry-guide, /biology-guide, /logic-guide, /history-guide and others). Goes with learn.js and learn-parts.css. Load it before the guide's own
+// What a guide's drawings, problems and tools have in common (raiwet.ca/guides/math, /physics,
+// /chemistry, /biology, /logic, /history and others). Goes with learn.js and learn-parts.css. Load it before the guide's own
 // scripts. Nothing here touches the page until a tool asks for it.
 //
 //   Draw        makes SVG: path, line, arrow, text, rect, dot, svg. Writes numbers: say, whole, power, scientific.

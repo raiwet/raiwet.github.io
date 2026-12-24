@@ -68,66 +68,12 @@ jobs:
   text-cleaner:
     uses: raiwet/text-cleaner/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
-  canada-guide:
-    uses: raiwet/canada-guide/.github/workflows/test.yml@main
-    with: { site-ref: '${{ github.sha }}' }
-  cs-guide:
-    uses: raiwet/cs-guide/.github/workflows/test.yml@main
-    with: { site-ref: '${{ github.sha }}' }
-  history-guide:
-    uses: raiwet/history-guide/.github/workflows/test.yml@main
-    with: { site-ref: '${{ github.sha }}' }
-  logic-guide:
-    uses: raiwet/logic-guide/.github/workflows/test.yml@main
-    with: { site-ref: '${{ github.sha }}' }
-  philosophy-guide:
-    uses: raiwet/philosophy-guide/.github/workflows/test.yml@main
-    with: { site-ref: '${{ github.sha }}' }
-  political-science-guide:
-    uses: raiwet/political-science-guide/.github/workflows/test.yml@main
-    with: { site-ref: '${{ github.sha }}' }
-  biology-guide:
-    uses: raiwet/biology-guide/.github/workflows/test.yml@main
-    with: { site-ref: '${{ github.sha }}' }
-  chemistry-guide:
-    uses: raiwet/chemistry-guide/.github/workflows/test.yml@main
-    with: { site-ref: '${{ github.sha }}' }
-  math-guide:
-    uses: raiwet/math-guide/.github/workflows/test.yml@main
-    with: { site-ref: '${{ github.sha }}' }
-  physics-guide:
-    uses: raiwet/physics-guide/.github/workflows/test.yml@main
-    with: { site-ref: '${{ github.sha }}' }
-  commodity-guide:
-    uses: raiwet/commodity-guide/.github/workflows/test.yml@main
-    with: { site-ref: '${{ github.sha }}' }
-  geology-guide:
-    uses: raiwet/geology-guide/.github/workflows/test.yml@main
-    with: { site-ref: '${{ github.sha }}' }
-  geomorphology-guide:
-    uses: raiwet/geomorphology-guide/.github/workflows/test.yml@main
-    with: { site-ref: '${{ github.sha }}' }
-  deposit-guide:
-    uses: raiwet/deposit-guide/.github/workflows/test.yml@main
-    with: { site-ref: '${{ github.sha }}' }
-  geochemistry-guide:
-    uses: raiwet/geochemistry-guide/.github/workflows/test.yml@main
-    with: { site-ref: '${{ github.sha }}' }
-  geophysics-guide:
-    uses: raiwet/geophysics-guide/.github/workflows/test.yml@main
-    with: { site-ref: '${{ github.sha }}' }
-  glacial-guide:
-    uses: raiwet/glacial-guide/.github/workflows/test.yml@main
-    with: { site-ref: '${{ github.sha }}' }
   mineral-identifier:
     uses: raiwet/mineral-identifier/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
-  mineralogy-guide:
-    uses: raiwet/mineralogy-guide/.github/workflows/test.yml@main
-    with: { site-ref: '${{ github.sha }}' }
-  structure-guide:
-    uses: raiwet/structure-guide/.github/workflows/test.yml@main
-    with: { site-ref: '${{ github.sha }}' }
   unit-converter:
     uses: raiwet/unit-converter/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
+  guides:
+    uses: raiwet/guides/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
