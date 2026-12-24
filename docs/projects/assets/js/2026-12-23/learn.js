@@ -140,5 +140,5 @@ function Learn({ key, more = {}, drawings }) {
 		showTool(data.typed.tool);
 		showTab();
 	}
-	return { $, el, data, keep, start, number, isIn, box, pasteBox, pills, result, problem, showTool, showAnswer };
+	return { $, el, data, keep, start, number, isIn, box, pasteBox, pills, result, problem, showTool, showAnswer, showView };
 }

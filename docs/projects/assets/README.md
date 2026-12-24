@@ -51,7 +51,7 @@ would beat `states`, and something marked hidden could show.
 | `import.js` | Importing from a file: the pop-up, picking or dropping a file, and (`importDays`) the whole job for a tracker with one record a day | CPD, Journal, Spending, Weight |
 | `files.js` | Files in and out: picking or dropping several, saving one, or several together in a .zip, and a phone's share sheet. Its top comment lists it all | Photo Cleaner, PDF Toolkit |
 | `calendar.js` | A month as a heat map, with a day's details when you tap it | Spending, Subscription |
-| `learn.js` | A guide with lessons, practice problems and tools: the three tabs, scores, and what's typed. The guide brings the lessons, problems and drawings. Its top comment says how | Geochemistry Guide, Structure Guide |
+| `learn.js` | A guide with lessons, practice problems and tools: the three tabs, scores, and what's typed. The guide brings the lessons, problems and drawings. Its top comment says how | Deposit Guide, Geochemistry Guide, Structure Guide |
 | `sheet-script.gs` | The Google Apps Script each tracker's Sheet runs | Trackers |
 
 ## Releases
