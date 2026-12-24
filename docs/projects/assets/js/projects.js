@@ -18,7 +18,7 @@
 
 const groups = [
 	{ id: "personal", title: "Personal", icon: "user", text: "My blog and playlists, a contacts organizer, a journal, and trackers for reading, spending, subscriptions, weight and workouts." },
-	{ id: "tools", title: "Tools", icon: "wrench", text: "Small tools for everyday things, like dates, links, passwords, QR codes and text." },
+	{ id: "tools", title: "Tools", icon: "wrench", text: "Small tools for everyday things, like dates, links, passwords, QR codes, text and units." },
 	{ id: "work", title: "Work", icon: "briefcase", text: "Certificate and CPD trackers, a coordinate converter for the field, and my resume." },
 	// { id: "archive", title: "Archive", icon: "box-archive", text: "Things I've retired." },
 ];
@@ -42,6 +42,7 @@ const projects = [
 	{ name: "QR Code Maker", group: "tools", href: "/qr-code-maker/", text: "Makes codes for links, Wi-Fi, contacts and more, as SVG or PNG." },
 	{ name: "Text Cleaner", group: "tools", href: "/text-cleaner/", text: "Trims, changes case, sorts lists, and finds and replaces." },
 	{ name: "Text Compare", group: "tools", href: "/text-compare/", text: "Shows what changed between two versions of some text." },
+	{ name: "Unit Converter", group: "tools", href: "/unit-converter/", text: "Converts everyday units, and the ones used on a well site." },
 
 	// Work
 	{ name: "Certificate Tracker", group: "work", href: "/certificate-tracker/", text: "Keeps certificates and tickets in one place, and shows what expires next." },
