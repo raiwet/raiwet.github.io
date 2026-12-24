@@ -12,7 +12,7 @@ const TOOL = path.resolve(process.env.TOOL || '../docs');
 const SLUG = process.env.SLUG || path.basename(process.cwd());
 const MOUNTS = [[SLUG, TOOL]].concat((process.env.ALSO || '').split(/\s+/).filter(Boolean).map(m => { const [s, d] = m.split('='); return [s, path.resolve(d)]; }));
 const PORT = Number(process.env.PORT || 8174);
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.gs': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.woff2': 'font/woff2', '.vcf': 'text/vcard' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.gs': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.wasm': 'application/wasm', '.woff2': 'font/woff2', '.vcf': 'text/vcard' };
 
 http.createServer((req, res) => {
 	const url = decodeURIComponent(new URL(req.url, 'http://x').pathname);

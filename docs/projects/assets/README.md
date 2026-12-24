@@ -48,6 +48,7 @@ would beat `states`, and something marked hidden could show.
 | `sync.js` | Saving and syncing: a Google Sheet, or a file on this computer | Trackers |
 | `tracker.js` | What every tracker's page does the same way: messages with Undo, what's kept on the device, changes as rows for the Sheet, the Sheet connection in Settings, Export, reading a CSV, dropping a file on the page, location, edit and remove buttons, dates. Its top comment lists it all | Trackers |
 | `import.js` | Importing from a file: the pop-up, picking or dropping a file, and (`importDays`) the whole job for a tracker with one record a day | CPD, Journal, Spending, Weight |
+| `files.js` | Files in and out: picking or dropping several, saving one, or several together in a .zip, and a phone's share sheet. Its top comment lists it all | Photo Cleaner, PDF Toolkit |
 | `calendar.js` | A month as a heat map, with a day's details when you tap it | Spending, Subscription |
 | `sheet-script.gs` | The Google Apps Script each tracker's Sheet runs | Trackers |
 
