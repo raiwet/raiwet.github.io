@@ -92,7 +92,7 @@
 		'Spending': 'Spending Tracker', 'Categories': 'Spending Tracker',
 		'Subscriptions': 'Subscription Tracker', 'Subscription charges': 'Subscription Tracker',
 		'Journal': 'Journal',
-		'Highlights': 'Library',
+		'Highlights': 'Library', 'Reading places': 'Library',
 		'Books': 'Reading Tracker', 'Reading settings': 'Reading Tracker',
 		'Body weight': 'Weight Tracker', 'Weight settings': 'Weight Tracker',
 		'Sets': 'Workout Tracker', 'Exercises': 'Workout Tracker', 'Workout settings': 'Workout Tracker',
