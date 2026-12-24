@@ -80,6 +80,15 @@ jobs:
   physics-guide:
     uses: raiwet/physics-guide/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
+  commodity-guide:
+    uses: raiwet/commodity-guide/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
+  geology-guide:
+    uses: raiwet/geology-guide/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
+  geomorphology-guide:
+    uses: raiwet/geomorphology-guide/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
   deposit-guide:
     uses: raiwet/deposit-guide/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }

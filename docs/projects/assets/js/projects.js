@@ -28,8 +28,11 @@ const projects = [
 	// Education
 	{ name: "Biology Guide", group: "education", href: "/biology-guide/", text: "Learn biology from scratch, practise it, and use it: cells, energy, genes, evolution, bodies and ecology." },
 	{ name: "Chemistry Guide", group: "education", href: "/chemistry-guide/", text: "Learn chemistry from scratch, practise it, and use it: weighing a formula, balancing a reaction, pH, solutions and gases." },
+	{ name: "Commodity Guide", group: "education", href: "/commodity-guide/", text: "What gets mined and why: how it’s dug up, refined, priced and sold, and what a mine really gets paid. Lessons, practice, and 37 commodities to look up." },
 	{ name: "Deposit Guide", group: "education", href: "/deposit-guide/", text: "How ore deposits form, what each kind looks like, and where each metal comes from. Lessons, practice, and pages to look things up." },
 	{ name: "Geochemistry Guide", group: "education", href: "/geochemistry-guide/", text: "Learn geochemistry from scratch, practise it, and use it: drill intercepts, spider plots, alteration, lab checks and more." },
+	{ name: "Geology Guide", group: "education", href: "/geology-guide/", text: "Learn geology from scratch, practise it, and use it: plates, rocks, deep time, maps, and what’s under Saskatchewan. A good place to start." },
+	{ name: "Geomorphology Guide", group: "education", href: "/geomorphology-guide/", text: "Learn why land looks the way it does, practise it, and use it: slopes, rivers, wind, coasts, ice, and reading maps and lidar." },
 	{ name: "Geophysics Guide", group: "education", href: "/geophysics-guide/", text: "Learn geophysics from scratch, practise it, and use it: picking a survey, magnetics, gravity, seismic, well logs and lag." },
 	{ name: "Glacial Guide", group: "education", href: "/glacial-guide/", text: "Teaches you to read glacial deposits: till, outwash, lake beds and more. What to look at, what each clue means, how to write it up, and cases to practise on." },
 	{ name: "Library", group: "education", href: "/library/", text: "Books and poems worth keeping, easy to read, with notes and a random passage." },
