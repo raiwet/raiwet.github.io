@@ -16,7 +16,7 @@ export async function load(names, wanted, docs = DOCS) {
 }
 
 export const tab = (page, name) => page.click(`label:has([name="view"][value="${name}"])`);
-export const tool = async (page, name) => { await tab(page, 'tools'); await page.click(`label:has([name="tool"][value="${name}"])`); };
+export const tool = async (page, name) => { await tab(page, 'tools'); await page.selectOption('#tool-names', name); };
 export const type = async (page, values) => { for (const [id, value] of Object.entries(values)) await page.fill(`#box-${id}`, String(value)); };
 export const pick = (page, id, value) => page.click(`label:has([name="pick-${id}"][value="${value}"])`);
 
@@ -84,7 +84,7 @@ export function guideTests({ name, docs = DOCS, made: { Practice, Lessons, Explo
 	test('the tools are all there, and every example works', async ({ page }) => {
 		await page.goto('./');
 		await tab(page, 'tools');
-		expect(await page.locator('[name="tool"]').evaluateAll(all => all.map(({ value }) => value))).toEqual(tools);
+		expect(await page.locator('#tool-names option').evaluateAll(all => all.map(({ value }) => value))).toEqual(tools);
 		for (const name of examples) { await tool(page, name); await page.click('#tool-fields .example'); await expect(page.locator('#tool-answer .result').first(), name).toBeVisible(); expect(await page.locator('#tool-answer').innerHTML(), name).not.toMatch(BROKEN); }
 	});
 

@@ -46,7 +46,6 @@ main.tool { --second: #b5531c; }  /* for whatever has to stand apart from the br
 #problem .figure { margin: 0.8rem 0; }
 
 /* Tools */
-#tool-names { margin-bottom: 1rem; }
 #tool-fields > * { margin-top: 1rem; }
 #tool-fields h3 { margin: 1.3rem 0 0; }
 #tool-fields h3 + * { margin-top: 0.4rem; }

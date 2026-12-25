@@ -162,6 +162,12 @@ function toolChecks({ name, button = '#open-guide', docs = DOCS }) {
 		expect([docs, ...new Set(shared)].flatMap(workarounds), 'use the layers in tool.css, or say why in a comment').toEqual([]);
 	});
 
+	test('nothing moves sideways when a scroll bar comes or goes', async ({ page }) => {
+		await page.goto('./');
+		const room = selector => page.locator(selector).first().evaluate(element => getComputedStyle(element).scrollbarGutter);
+		expect(await room('html'), 'the page').toBe('stable');
+		for (const id of await page.locator('dialog.with-toc').evaluateAll(all => all.map(({ id }) => id))) for (const part of ['.dialog-body', '.guide-toc']) expect(await room(`#${id} ${part}`), `#${id} ${part}`).toBe('stable');
+	});
 	test('the Guide opens and closes', async ({ page }) => {
 		await page.goto('./');
 		await page.click('#open-guide');

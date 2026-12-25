@@ -13,7 +13,7 @@ const fill = (id, value) => inPage(([id, value]) => {
 	if (e.type === 'checkbox') e.checked = value; else e.value = value;
 	for (const type of ['input', 'change']) e.dispatchEvent(new Event(type, { bubbles: true }));
 }, id, value);
-const pick = (name, i) => inPage(([name, i]) => { const e = document.querySelectorAll(`[name="${name}"]`)[i]; if (!e) throw new Error(`no ${name} number ${i}`); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); }, name, i);
+const pick = (name, i) => inPage(([name, i]) => { const list = name === 'tool' && document.querySelector('select#tool-names'); if (list) { list.selectedIndex = i; list.dispatchEvent(new Event('change', { bubbles: true })); return; } const e = document.querySelectorAll(`[name="${name}"]`)[i]; if (!e) throw new Error(`no ${name} number ${i}`); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); }, name, i);
 const view = name => inPage(v => { const e = document.querySelector(`[name=view][value=${v}]`); e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); }, name);
 const close = inPage(() => document.querySelectorAll('dialog[open]').forEach(d => d.close()));
 const show = id => inPage(id => { document.getElementById(id).hidden = false; }, id);

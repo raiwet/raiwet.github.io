@@ -17,7 +17,7 @@
 		dialog.with-toc .part { break-inside: auto; margin: 0 0 1.8rem; }
 		dialog.with-toc .dialog-body h3 { scroll-margin-top: 1rem; }
 		.guide-wrap { position: relative; flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 15rem minmax(0, 1fr); overflow: hidden; }
-		.guide-toc { overflow-y: auto; overscroll-behavior: contain; padding: 0.9rem 0.6rem 1.4rem; border-right: 2px solid var(--pill-bg); background: var(--bg); }
+		.guide-toc { overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 0.9rem 0.6rem 1.4rem; border-right: 2px solid var(--pill-bg); background: var(--bg); }
 		.guide-toc ol { margin: 0; padding: 0; list-style: none; }
 		.guide-toc li + li { margin-top: 2px; }
 		.guide-toc a { display: block; padding: 0.45rem 0.8rem; border-radius: 12px; color: var(--text); font-size: 0.95rem; line-height: 1.35; text-decoration: none; }

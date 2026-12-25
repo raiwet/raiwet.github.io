@@ -3,7 +3,7 @@
 //
 // The page has the tabs (#tabs, radios named view: learn, practice, tools) and these empty places:
 //   #view-learn with #lesson-list and #lesson; #view-practice with #practice-kind and #problem;
-//   #view-tools with #tool-names, #tool-about, #tool-fields and #tool-answer. Styles are in learn.css.
+//   #view-tools with #tool-names (a select), #tool-about, #tool-fields and #tool-answer. Styles are in learn.css.
 //
 // The guide loads these before it (none of them touch the page):
 //   Lessons     PARTS: [{ title, lessons }], LIST and find(id). A lesson: { id, title, about, parts, check, practice, tool }.
@@ -26,7 +26,8 @@ function Learn({ key, more = {}, drawings }) {
 
 	// ── What's kept on this device: lessons done, problems tried, and what's typed into the tools ──
 	const START = { v: 1, lesson: '', done: {}, tried: {}, kind: '', typed: {}, ...more };
-	let data = { ...START }, TOOLS = {};
+	let data = { ...START }, TOOLS = {}, names = $('tool-names');
+	if (names.tagName !== 'SELECT') { const made = el('select', { id: 'tool-names' }); names.replaceWith(el('label', { htmlFor: 'tool-names', textContent: 'Tool' }), made); names = made; }  // a page saved on a phone from before 2026-12-25 has a row of buttons here
 	try { data = { ...START, ...JSON.parse(localStorage.getItem(key)) }; } catch (e) {}
 	const keep = () => { try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {} };
 
@@ -114,7 +115,7 @@ function Learn({ key, more = {}, drawings }) {
 	function showTool(id) {
 		data.typed.tool = TOOLS[id] ? id : Object.keys(TOOLS)[0];
 		keep();
-		document.querySelector(`[name="tool"][value="${data.typed.tool}"]`).checked = true;
+		names.value = data.typed.tool;
 		const { about, fields } = TOOLS[data.typed.tool];
 		$('tool-about').textContent = about;
 		$('tool-fields').replaceChildren(...fields());
@@ -133,8 +134,8 @@ function Learn({ key, more = {}, drawings }) {
 
 	function start(tools) {
 		TOOLS = tools;
-		for (const [id, { name }] of Object.entries(TOOLS)) $('tool-names').append(el('label', {}, el('input', { type: 'radio', name: 'tool', value: id }), el('span', { textContent: name })));
-		$('tool-names').addEventListener('change', e => showTool(e.target.value));
+		names.replaceChildren(...Object.entries(TOOLS).map(([value, { name }]) => el('option', { value, textContent: name })));
+		names.addEventListener('change', () => showTool(names.value));
 		showLessons();
 		newProblem();
 		showTool(data.typed.tool);

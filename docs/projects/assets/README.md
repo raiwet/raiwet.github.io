@@ -20,7 +20,7 @@ other shared file goes in both.
 | File | What it is |
 | --- | --- |
 | `tool.css` | The base look: colours, boxes, buttons, tabs, the saving choice, the desktop width. Its second half is what the trackers share: lists, numbers, bars, charts, calendars, messages, the Sheet connection |
-| `popup.css` | Pop-ups (Guide, Settings and the rest) and the buttons under each tool that open them |
+| `popup.css` | Pop-ups (Guide, Settings and the rest) and the buttons under each tool that open them. There’s always room for a scroll bar in one, so nothing moves when it comes or goes |
 | `scroll.css` | The scroll bars |
 | `learn.css` | Lessons, practice and tools, for the guides that teach something. Goes with `learn.js` |
 | `learn-parts.css` | The drawings in a guide. Goes with `learn-parts.js`, and loads after `learn.css` |
