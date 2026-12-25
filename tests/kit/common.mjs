@@ -281,6 +281,20 @@ export function trackerTests(T) {
 			await expect.poll(async () => JSON.stringify(await sheet.dump()), { timeout: 15000 }).toContain('From this device');
 		});
 
+		// Each tab has its own copy of the data in memory, so without this the older tab's next save
+		// would undo what the other one did
+		test('open in two tabs, each keeps what the other saves', async ({ page, context }) => {
+			await page.goto('./');
+			const second = await context.newPage();
+			await second.goto('./');
+			await T.add(page, 'From tab one');
+			await T.add(second, 'From tab two');
+			for (const tab of [page, second]) await expect.poll(() => T.labels(tab)).toEqual(expect.arrayContaining(['From tab one', 'From tab two']));
+			await T.add(page, 'And tab one again');
+			await second.reload();
+			expect(await T.labels(second)).toEqual(expect.arrayContaining(['From tab one', 'From tab two', 'And tab one again']));
+		});
+
 		test('Export makes a file Excel reads properly', async ({ page }) => {
 			await page.goto('./');
 			await T.add(page, 'Café, "quoted"');
