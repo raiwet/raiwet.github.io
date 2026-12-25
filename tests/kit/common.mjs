@@ -34,8 +34,20 @@ function watch(page, problems) {
 	page.on('console', m => { if (m.type() === 'error' && /Content Security|Refused to|Uncaught/.test(m.text())) problems.push(m.text()); });
 }
 
+// A tracker starts a moment after its page has loaded, once what it kept has been read
+function waitForStart(page) {
+	for (const move of ['goto', 'reload']) {
+		const go = page[move].bind(page);
+		page[move] = async (...where) => {
+			const answer = await go(...where);
+			await page.waitForFunction(() => !document.querySelector('script[data-main]') || 'started' in document.documentElement.dataset || document.getElementById('store-problem'));
+			return answer;
+		};
+	}
+}
+
 export const test = base.extend({
-	context: async ({ context }, use) => { await toFakeSheet(context); await use(context); },
+	context: async ({ context }, use) => { context.on('page', waitForStart); await toFakeSheet(context); await use(context); },
 	problems: async ({}, use) => { const list = []; await use(list); expect(list, 'errors on the page').toEqual([]); },
 	page: async ({ page, problems }, use) => { watch(page, problems); await use(page); },
 	// Another device: its own browser storage, same Sheet
@@ -43,6 +55,7 @@ export const test = base.extend({
 		const made = [];
 		await use(async () => {
 			const c = await browser.newContext({ baseURL: test.info().project.use.baseURL, acceptDownloads: true });
+			c.on('page', waitForStart);
 			await toFakeSheet(c);
 			const p = await c.newPage();
 			watch(p, problems);
@@ -61,13 +74,24 @@ export async function connect(page, key, which = 'test') {
 	await expect(page.locator('#sync-status, #sync')).toContainText(/Synced|Sync is on/i, { timeout: 15000 });
 	await page.click('#settings [data-close]');
 }
-export const stored = (page, key) => page.evaluate(k => JSON.parse(localStorage.getItem(k) || 'null'), key);
-const copyKeys = page => page.evaluate(() => new Promise(ok => {
-	const r = indexedDB.open('raiwet-tools', 1);
-	r.onsuccess = () => { const q = r.result.transaction('copies', 'readonly').objectStore('copies').getAllKeys(); q.onsuccess = () => ok(q.result); };
-	r.onerror = () => ok([]);
-}));
-
+// What a tool keeps on this device, read from where it's really kept: the browser's database, or
+// localStorage for one that isn't there (a release before 2026-12-25-2)
+const inDatabase = (page, key) => page.evaluate(async key => {
+	if (!window.ToolStore || !ToolStore.settled) return null;
+	await ToolStore.settled();
+	return new Promise(ok => {
+		const open = indexedDB.open('raiwet-saved', 1);
+		open.onupgradeneeded = () => open.transaction.abort();  // not made yet: leave it that way
+		open.onerror = () => ok(null);
+		open.onsuccess = () => {
+			const ask = open.result.transaction('saved', 'readonly').objectStore('saved').get(key);
+			ask.onsuccess = () => { open.result.close(); ok(ask.result ? ask.result.text : null); };
+		};
+	});
+}, key);
+export const stored = async (page, key) => JSON.parse(await inDatabase(page, key) ?? await page.evaluate(key => localStorage.getItem(key), key) ?? 'null');
+// Changes it, as if the tool had
+export const putStored = (page, key, value) => page.evaluate(async ([key, text]) => { ToolStore.set(key, text); await ToolStore.settled(); }, [key, JSON.stringify(value)]);
 
 // ── A file on this computer ──
 // Browsers under test can't show a file picker, so these stand in: files live in the page's
@@ -182,13 +206,106 @@ export function trackerTests(T) {
 	test.describe(`${T.name}: shared checks`, () => {
 		toolChecks({ name: T.name, button: '#open-settings' });
 
-		test('saves on this device, and keeps a second copy', async ({ page }) => {
+		test('saves on this device', async ({ page }) => {
 			await page.goto('./');
 			await T.add(page, 'Saved alpha');
 			expect(await T.labels(page)).toContain('Saved alpha');
 			await page.reload();
 			expect(await T.labels(page)).toContain('Saved alpha');
-			await expect.poll(() => copyKeys(page), { timeout: 5000 }).toContain(T.store);
+		});
+
+		test.describe('in the browser\u2019s database', () => {
+			test.beforeEach(async () => { test.skip(!/data-main/.test(await fs.readFile(`${DOCS}/index.html`, 'utf8')), 'a release before 2026-12-25-2'); });
+			const small = (page, key) => page.evaluate(key => localStorage.getItem(key), key);
+			// As the release before left it: in localStorage, with nothing in the database
+			const before = (page, data) => page.evaluate(async ([key, text]) => {
+				await ToolStore.settled();
+				await new Promise(ok => { const open = indexedDB.open('raiwet-saved', 1); open.onsuccess = () => { const job = open.result.transaction('saved', 'readwrite'); job.objectStore('saved').clear(); job.oncomplete = () => { open.result.close(); ok(); }; }; });
+				localStorage.removeItem('kept:' + key);
+				localStorage.setItem(key, text);
+			}, [T.store, JSON.stringify(data)]);
+
+			test('on a phone or a computer, what was saved before moves in, and nothing is lost', async ({ page, context }) => {
+				await page.goto('./');
+				await T.add(page, 'From before');
+				const data = await stored(page, T.store);
+				await before(page, data);
+				const second = await context.newPage();
+				await Promise.all([page.reload(), second.goto('./')]);  // two tabs at once
+				for (const tab of [page, second]) expect(await T.labels(tab)).toContain('From before');
+				expect(await stored(page, T.store)).toEqual(data);
+				await expect.poll(() => small(page, T.store)).toBe(null);  // the room it took is free again
+				await T.add(page, 'And after');
+				await page.reload();
+				expect(await T.labels(page)).toEqual(expect.arrayContaining(['From before', 'And after']));
+			});
+
+			test('something saved by an old version still open in a tab is kept as an earlier copy', async ({ page }) => {
+				await page.goto('./');
+				await T.add(page, 'The real one');
+				const old = await stored(page, T.store);
+				await page.evaluate(([key, text]) => localStorage.setItem(key, text), [T.store, JSON.stringify({ ...old, lastSync: 5 })]);
+				await page.reload();
+				expect(await T.labels(page)).toContain('The real one');
+				await page.click('#open-settings');
+				await page.waitForTimeout(500);
+				await page.click('#settings [data-close]');
+				await expect.poll(() => small(page, T.store)).toBe(null);
+				await page.reload();
+				await page.click('#open-settings');
+				await expect(page.locator('#settings .safety-copies')).toContainText('old version');
+			});
+
+			test('on a phone or a computer, a save survives the page closing straight after', async ({ page, context }) => {
+				await page.goto('./');
+				await T.add(page, 'Here already');
+				const data = await stored(page, T.store);
+				for (const [i, leave] of [() => page.close(), async () => {}].entries()) {
+					if (i) page = await context.newPage();
+					if (i) await page.goto('./');
+					// Saved, then gone in the same breath: closed, or sent to another page
+					await page.evaluate(([key, text, go]) => { ToolStore.set(key, text); if (go) location.href = 'about:blank'; }, [T.store, JSON.stringify({ ...data, marked: i + 1 }), i === 1]).catch(() => {});
+					await leave();
+					const next = await context.newPage();
+					await next.goto('./');
+					expect((await stored(next, T.store)).marked).toBe(i + 1);
+					await next.close();
+				}
+			});
+
+			test('holds more than localStorage can', async ({ page }) => {
+				await page.goto('./');
+				await T.add(page, 'Beside a lot');
+				await putStored(page, T.store, { ...await stored(page, T.store), padding: 'x'.repeat(12e6) });
+				await page.reload();
+				expect(await T.labels(page)).toContain('Beside a lot');
+				await T.add(page, 'And one more');
+				await page.reload();
+				expect(await T.labels(page)).toEqual(expect.arrayContaining(['Beside a lot', 'And one more']));
+			});
+
+			test('if it can\u2019t be opened, the tool says so rather than starting empty', async ({ page }) => {
+				await page.goto('./');
+				await T.add(page, 'Still here');
+				await stored(page, T.store);
+				await page.addInitScript(() => { if (sessionStorage.getItem('broken')) { const open = indexedDB.open.bind(indexedDB); IDBFactory.prototype.open = (name, version) => { if (name === 'raiwet-saved') throw new Error('broken'); return open(name, version); }; } });
+				await page.evaluate(() => sessionStorage.setItem('broken', '1'));
+				await page.reload();
+				await expect(page.locator('#store-problem')).toContainText('still on this device');
+				await expect(page.locator('#store-problem')).toBeInViewport();
+				await page.screenshot({ path: 'test-results/store-problem.png' });
+				await page.evaluate(() => sessionStorage.removeItem('broken'));
+				await page.click('#store-problem button');
+				await expect.poll(() => T.labels(page).catch(() => [])).toContain('Still here');
+			});
+
+			test('with no database at all, it saves as it used to', async ({ page }) => {
+				await page.addInitScript(() => { Object.defineProperty(window, 'indexedDB', { value: undefined }); });
+				await page.goto('./');
+				await T.add(page, 'No database');
+				await page.reload();
+				expect(await small(page, T.store)).toContain('No database');
+			});
 		});
 
 		// One message for every tracker (say, in tracker.js), so none has a style of its own

@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { createRequire } from 'node:module';
 
-const RELEASE = new URL('../../docs/projects/assets/js/2026-12-25/', import.meta.url).pathname;
+const RELEASE = new URL('../../docs/projects/assets/js/2026-12-25-2/', import.meta.url).pathname;
 const { sheets, props, ctx } = createRequire(import.meta.url)('../kit/fakesheet.cjs');
 ctx.load(RELEASE + 'sheet-script.gs');
 const page = { window: {} };

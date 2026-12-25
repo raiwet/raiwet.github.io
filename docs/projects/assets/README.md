@@ -8,9 +8,9 @@ files shared by all of them from the main site, by dated release: scripts from
     <link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
     <script src="/projects/assets/js/2026-12-23/store.js"></script>
 
-The current release is **2026-12-25**, which the trackers (and the Library and the Mineral
+The current release is **2026-12-25-2** (the second made that day), which the trackers (and the Library and the Mineral
 Identifier, which save the same way) are on. Tools that save nothing to a Sheet, and the guides, are
-still on **2026-12-23**. The two differ only in saving, so there's no hurry to move them. The files only
+still on **2026-12-23**. They differ only in saving, so there's no hurry to move them. The files only
 guides use (`learn.js`, `learn-parts.js`, `learn.css`, `learn-parts.css`) are in 2026-12-23 alone, so
 there's one copy to look after: bring them along when the guides move. Until then, a small fix to any
 other shared file goes in both.
@@ -50,7 +50,7 @@ would beat `states`, and something marked hidden could show.
 | `popup.js` | Opens and closes the pop-ups, opens the Guide (at a topic, with `data-open-guide`), and keeps pop-ups above a phone's keyboard | Every tool |
 | `dates.js` | Dates as yyyy-mm-dd, with its own calendar on computers | Tools with dates |
 | `choices.js` | Pill buttons that un-pick on a second tap | Where wanted |
-| `store.js` | A second copy of what's saved on the device | Trackers |
+| `store.js` | What's saved on the device: a tracker's records in IndexedDB (`data-main`), and a second copy of the small things in localStorage | Trackers |
 | `safety.js` | Backups, earlier copies, and warnings when something isn't saved | Trackers |
 | `sync.js` | Saving and syncing: a Google Sheet, or a file on this computer | Trackers |
 | `tracker.js` | What every tracker's page does the same way: messages with Undo, what's kept on the device, changes as rows for the Sheet, the Sheet connection in Settings, Export, reading a CSV, dropping a file on the page, location, edit and remove buttons, dates. Its top comment lists it all | Trackers |
@@ -78,7 +78,9 @@ folders with the same name: one in `js/`, one in `css/`.
 
 ## How saving works
 
-- **On the device first**, then to the person's own Google Sheet or file. Nothing goes through a
+- **On the device first**, in the browser's IndexedDB database (`store.js`, which explains how).
+  localStorage holds only small things, like settings and the Sheet's address: everything on
+  raiwet.ca shares its 5 MB or so. Then to the person's own Google Sheet or file. Nothing goes through a
   server of ours, and nobody's data is kept here.
 - **The newest change wins.** Each change carries when it was made, and each row has when it last
   changed (the `Changed` column). One that arrives after a newer one goes in a tab called
@@ -95,6 +97,10 @@ folders with the same name: one in `js/`, one in `css/`.
 
 ## What changed in each release
 
+- **2026-12-25-2**: records are kept in IndexedDB rather than localStorage. What's there moves in
+  the first time each tool opens. A tool names what it keeps in `store.js`'s `data-main`, and all of
+  its `app.js` goes inside `Tracker.start(function () { … })`, which waits until that's been read.
+  A device with a slow clock no longer has its own second edit taken for an older one.
 - **2026-12-25**: a change made offline no longer replaces a newer one, a save that's cut short can't
   empty a tab, columns people add to a Sheet are left alone, and a tracker can be open in two
   tabs. See "How saving works". Needs the new `sheet-script.gs` for the Sheet's part.
