@@ -51,7 +51,7 @@ would beat `states`, and something marked hidden could show.
 | `dates.js` | Dates as yyyy-mm-dd, with its own calendar on computers | Tools with dates |
 | `choices.js` | Pill buttons that un-pick on a second tap | Where wanted |
 | `store.js` | What's saved on the device: a tracker's records in IndexedDB (`data-main`), and a second copy of the small things in localStorage | Trackers |
-| `safety.js` | Backups, earlier copies, and warnings when something isn't saved | Trackers |
+| `safety.js` | Backups, earlier copies, and warnings when something isn't saved, or when an iPhone's browser could erase it | Trackers |
 | `sync.js` | Saving and syncing: a Google Sheet, or a file on this computer | Trackers |
 | `tracker.js` | What every tracker's page does the same way: messages with Undo, what's kept on the device, changes as rows for the Sheet, the Sheet connection in Settings, Export, reading a CSV, dropping a file on the page, location, edit and remove buttons, dates. Its top comment lists it all | Trackers |
 | `import.js` | Importing from a file: the pop-up, picking or dropping a file, and (`importDays`) the whole job for a tracker with one record a day | CPD, Journal, Spending, Weight |

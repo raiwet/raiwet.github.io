@@ -8,7 +8,8 @@
 //     there first, so it can be undone.
 //  3. Warnings at the top of the page: changes that haven't reached the Sheet for a day
 //     (or it stops answering), with Try again; and data only on this device, with no
-//     backup in 30 days.
+//     backup in 30 days. In an iPhone's or iPad's browser, a note first: it can erase what a
+//     site saves after a week without a visit, unless the tool's on the Home Screen.
 // The tool tells it how syncing is going by calling Safety.report({...}) from showSync,
 // and has an empty <section class="part" data-safety> in Settings for the backup part
 // (data-safety="copies" shows only the earlier copies, for a tool with its own backup).
@@ -171,6 +172,8 @@
 		if (state.problem && state.problem !== 'offline') { if (!get('problem')) put('problem', new Date().toISOString()); } else put('problem', null);
 		drawBanner();
 	}
+	// true only in an iPhone's or iPad's browser: opened from the Home Screen it's standalone, and elsewhere there's no such thing (a Mac has it, but no touch)
+	const canBeErased = navigator.standalone === false && navigator.maxTouchPoints > 1;
 	let banner = null;
 	function drawBanner() {
 		const main = document.querySelector('main.tool') || document.querySelector('main');
@@ -182,6 +185,11 @@
 			const why = state.problem === 'key' ? ' The key isn\u2019t accepted: check it in Settings.' : state.problem && state.problem !== 'offline' ? ' Your Sheet isn\u2019t answering.' : '';
 			text = `${n} reached your Google Sheet since ${new Date(waitSince).toLocaleDateString('en-CA')}.${why} ${state.waiting === 1 ? 'It\u2019s' : 'They\u2019re'} safe on this device.`;
 			if (state.retry) actions.push(['Try again', () => { put('problem', null); state.retry(); }]);
+		} else if (!state.connected && canBeErased && !get('home') && (size(take()) > 400 || !main.querySelector('.sync-bar[hidden]'))) {  // early, as the Home Screen's copy starts empty; a page that hides its sync line waits until there's something to lose
+			const some = size(take()) > 0;
+			text = 'Your iPhone or iPad can erase what\u2019s saved here if you don\u2019t visit for a week. It\u2019s safer on your Home Screen: tap Share, then Add to Home Screen.' + (some ? ' It starts empty there, so download a backup first, then restore it there in Settings.' : '');
+			actions.push(['Got it', () => { put('home', '1'); drawBanner(); }]);
+			if (some) actions.push(['Download backup', download]);
 		} else if (!state.connected && size(take()) > 400 && (!backup || now - new Date(backup) > 30 * DAY) && (!remind || now > Number(remind))) {
 			text = backup ? `Your last backup was on ${new Date(backup).toLocaleDateString('en-CA')}. Everything is only on this device.` : 'Everything is only on this device. A backup, or a Google Sheet in Settings, keeps it safe if this device is lost or cleared.';
 			actions.push(['Download backup', download], ['Remind me in a week', () => { put('remind', String(now + 7 * DAY)); drawBanner(); }]);

@@ -485,6 +485,34 @@ export function trackerTests(T) {
 			expect(JSON.stringify((await sheet.dump())[tab])).toContain('theirs');  // left as it was
 		});
 
+		test('an iPhone\u2019s browser says what it can erase, and the Home Screen doesn\u2019t', async ({ device }) => {
+			test.skip(!/2026-12-25-2/.test(await fs.readFile(`${DOCS}/index.html`, 'utf8')), 'an earlier release');
+			const as = async standalone => {
+				const page = await device();
+				await page.addInitScript(standalone => {
+					Object.defineProperty(navigator, 'standalone', { get: () => standalone });
+					Object.defineProperty(navigator, 'maxTouchPoints', { get: () => 5 });
+				}, standalone);
+				await page.setViewportSize({ width: 390, height: 844 });
+				await page.goto('./');
+				await T.add(page, 'On a phone');
+				return page;
+			};
+			const note = page => page.locator('.safety-banner', { hasText: 'Add to Home Screen' });
+			const browser = await as(false);
+			if (await browser.locator('.sync-bar').isVisible()) {  // the Library and the Mineral Identifier wait until there's more to lose
+				await expect(note(browser)).toBeVisible();
+				expect(await browser.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+				await note(browser).getByRole('button', { name: 'Got it' }).click();
+				await expect(note(browser)).toHaveCount(0);
+				await browser.reload();
+				await T.labels(browser);
+				await expect(note(browser)).toHaveCount(0);
+			}
+			const home = await as(true);
+			await expect(note(home)).toHaveCount(0);
+		});
+
 		if (T.backup !== 'own') test('a backup file restores on another device', async ({ page, device }) => {
 			await page.goto('./');
 			await T.add(page, 'Backed gamma');
