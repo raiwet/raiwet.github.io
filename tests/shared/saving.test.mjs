@@ -121,6 +121,32 @@ both('a tool from before changes had times still saves', place => {
 
 // ── The Sheet only ──
 
+test('Sheet: the Connect tab makes a link from the address and key, and a copy gets its own key', () => {
+	places.Sheet();
+	const tab = () => sheets.Connect.getRange(1, 1, 8, 2).getValues();
+	const paste = address => { const range = sheets.Connect.getRange('B3'); range.setValue(address); ctx.onEdit({ range }); };
+	ctx.setup();
+	const key = props.KEY;
+	assert.equal(tab()[3][1], key);
+	assert.match(tab()[4][1], /once the address is in/);
+	paste('https://script.google.com/macros/s/AKfy_c-1/dev');
+	assert.match(tab()[4][1], /doesn't look right/);
+	paste(' https://script.google.com/macros/s/AKfy_c-1/exec ');
+	assert.equal(tab()[4][1], `https://raiwet.ca/projects/#connect=AKfy_c-1.${key}`);
+	ctx.setup();  // again: nothing changes
+	assert.equal(props.KEY, key);
+	assert.match(tab()[4][1], /AKfy_c-1/);
+	ctx.sheetId = 'a-copy';  // as if the properties had come along with a copy
+	ctx.setup();
+	assert.notEqual(props.KEY, key);
+	assert.equal(tab()[2][1], '');
+	assert.match(tab()[4][1], /once the address is in/);
+	delete ctx.sheetId;
+	delete props.SHEET;
+	props.KEY = 'test-key-123';
+	delete sheets.Connect;
+});
+
 test('Sheet: a save cut short loses nothing that was there', () => {
 	for (let after = 0; after < 4; after++) {
 		const place = places.Sheet();

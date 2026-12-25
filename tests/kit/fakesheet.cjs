@@ -9,8 +9,9 @@ const sheets = {};
 function Sheet(name) {
 	const s = { name, cells: [], fmt: {}, frozen: 0, rows: 1000, columns: 26 };
 	const lastRow = () => { for (let r = s.cells.length; r > 0; r--) if ((s.cells[r - 1] || []).some(v => v !== '' && v !== undefined)) return r; return 0; };
-	const lastCol = () => Math.max(0, ...s.cells.map(row => { let c = row.length; while (c && (row[c - 1] === '' || row[c - 1] === undefined)) c--; return c; }));
+	const lastCol = () => Math.max(0, ...s.cells.filter(Boolean).map(row => { let c = row.length; while (c && (row[c - 1] === '' || row[c - 1] === undefined)) c--; return c; }));
 	const range = (r, c, nr = 1, nc = 1) => {
+		if (typeof r === 'string') { c = r.charCodeAt(0) - 64; r = Number(r.slice(1)); }  // like B3
 		if (r < 1 || c < 1 || nr < 1 || nc < 1 || r + nr - 1 > s.rows || c + nc - 1 > s.columns) throw new Error('The coordinates of the range are outside the dimensions of the sheet.');
 		return {
 		getValues: () => Array.from({ length: nr }, (_, i) => Array.from({ length: nc }, (_, j) => { const v = (s.cells[r - 1 + i] || [])[c - 1 + j]; return v === undefined ? '' : v; })),
@@ -28,14 +29,17 @@ function Sheet(name) {
 		setValue(x) { return this.setValues([[x]]); },
 		clearContent() { for (let i = 0; i < nr; i++) for (let j = 0; j < nc; j++) if (s.cells[r - 1 + i]) s.cells[r - 1 + i][c - 1 + j] = ''; return this; },
 		setNumberFormat(f) { for (let j = 0; j < nc; j++) s.fmt[c + j] = f; return this; },
-		setFontWeight() { return this; },
+		setFontWeight() { return this; }, setBackground() { return this; },
+		getValue() { return this.getValues()[0][0]; }, setRichTextValue(rich) { return this.setValue(rich.text); },
+		getSheet: () => s, getA1Notation: () => String.fromCharCode(64 + c) + r,
 	}; };
-	return Object.assign(s, { getLastRow: lastRow, getLastColumn: lastCol, getRange: range, getMaxRows: () => s.rows, getMaxColumns: () => s.columns, insertRowsAfter(at, n) { s.rows += n; }, insertColumnsAfter(at, n) { s.columns += n; },
+	return Object.assign(s, { getName: () => name, setColumnWidth() {}, getLastRow: lastRow, getLastColumn: lastCol, getRange: range, getMaxRows: () => s.rows, getMaxColumns: () => s.columns, insertRowsAfter(at, n) { s.rows += n; }, insertColumnsAfter(at, n) { s.columns += n; },
 		deleteRows(r, n) { if (s.rows - n <= s.frozen) throw new Error('Sorry, it is not possible to delete all non-frozen rows.'); s.cells.splice(r - 1, n); s.rows -= n; }, setFrozenRows(n) { s.frozen = n; }, getDataRange: () => range(1, 1, lastRow() || 1, lastCol() || 1) });
 }
 const props = { KEY: 'test-key-123' }, logs = [], drive = { folders: {}, files: {} };
 const ctx = {
-	SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: n => sheets[n] || null, insertSheet: n => (sheets[n] = Sheet(n)), getSpreadsheetTimeZone: () => 'America/Regina' }) },
+	SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: n => sheets[n] || null, insertSheet: n => (sheets[n] = Sheet(n)), getSpreadsheetTimeZone: () => 'America/Regina', getId: () => ctx.sheetId || 'sheet-1' }),
+		newRichTextValue: () => ({ setText(text) { this.text = text; return this; }, setLinkUrl(link) { this.link = link; return this; }, build() { return this; } }) },
 	PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k] || null, setProperty: (k, v) => { props[k] = v; }, deleteProperty: k => { delete props[k]; } }) },
 	LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
 	Utilities: { base64Decode: s => [...Buffer.from(s, 'base64')], newBlob: (bytes, type, name) => ({ bytes, type, name }), getUuid: () => require('crypto').randomUUID(), formatDate: (d, tz, f) => d.toLocaleDateString('en-CA', { timeZone: tz }) },
@@ -68,7 +72,7 @@ function serve(script) {
 		req.on('end', () => {
 			if (req.url === '/drive') { res.end(JSON.stringify(drive.files ? { folders: Object.values(drive.folders).map(f => ({ id: f.id, name: f.name, parent: f.parent })), files: drive.files, props } : {})); return; }
 			if (req.url === '/dump') { res.end(JSON.stringify(Object.fromEntries(Object.entries(sheets).map(([k, v]) => [k, v.getDataRange().getValues()])))); return; }
-			if (req.url === '/type') { const { tab, row, column, value } = JSON.parse(body); sheets[tab].getRange(row, column).setValue(value); res.end('{}'); return; }
+			if (req.url === '/type') { const { tab, row, column, value } = JSON.parse(body); const range = sheets[tab].getRange(row, column); range.setValue(value); if (ctx.onEdit) ctx.onEdit({ range }); res.end('{}'); return; }
 			if (req.url === '/reset') { for (const k of Object.keys(sheets)) delete sheets[k]; res.end('{}'); return; }
 			if (req.url === '/setup') { delete props.KEY; logs.length = 0; ctx.setup(); res.end(logs.join('\n')); return; }  // this setup's log only, so it shows the new key
 			const out = req.method === 'GET' ? ctx.doGet() : ctx.doPost({ postData: { contents: body } });

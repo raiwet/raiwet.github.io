@@ -24,7 +24,7 @@
 // Messages
 //   say('Saved.')   say('Deleted.', undo)                     with an Undo button
 // Asking first, in a pop-up
-//   ask('Clear the form?', action, { text, yes: 'Clear', no: 'Keep typing' })
+//   ask('Clear the form?', action, { text, yes: 'Clear', no: 'Keep typing' })     look: 'main' if yes takes nothing away
 //   askDelete('book', { name, details, remove, restore })
 //                                        asks, deletes, says so, and offers Undo. Add text or done only
 //                                        where the usual words don't fit
@@ -156,13 +156,13 @@
 	askPopup.setAttribute('aria-labelledby', 'ask-title');
 	askCancel.dataset.close = '';  // popup.js closes it, here and with a tap outside
 	document.querySelector('main').append(askPopup);
-	function ask(question, action, { name, details, text, yes = 'Delete', no = 'Keep it' } = {}) {
+	function ask(question, action, { name, details, text, yes = 'Delete', no = 'Keep it', look = 'danger' } = {}) {
 		const keep = el('button', { type: 'button', id: 'ask-no', textContent: no, onclick: () => askPopup.close() });
 		askTitle.textContent = question;
 		askBody.replaceChildren(...[
 			name && el('p', {}, el('b', { textContent: name }), ...(details ? [el('br'), details] : [])),
 			text && el('p', { className: 'muted', textContent: text }),
-			el('div', { className: 'row' }, el('button', { type: 'button', id: 'ask-yes', className: 'danger', textContent: yes, onclick: () => { askPopup.close(); action(); } }), keep),
+			el('div', { className: 'row' }, el('button', { type: 'button', id: 'ask-yes', className: look, textContent: yes, onclick: () => { askPopup.close(); action(); } }), keep),
 		].filter(Boolean));
 		askPopup.showModal();
 		keep.focus();
@@ -190,7 +190,8 @@
 		const address = new URL('sheet-script.gs', HERE).href;
 		try {
 			// Safari only allows copying straight from a tap, so it's given the script while that's still arriving
-			const script = fetch(address).then(answer => { if (!answer.ok) throw new Error(); return answer.text(); });
+			const script = fetch(address).then(answer => { if (!answer.ok) throw new Error(); return answer.text(); })
+				.then(text => text.replace("const TOOL = '';", `const TOOL = '${location.pathname.split('/')[1]}';`));  // so its Connect tab links back here
 			if (window.ClipboardItem) await navigator.clipboard.write([new ClipboardItem({ 'text/plain': script.then(text => new Blob([text], { type: 'text/plain' })) })]);
 			else await navigator.clipboard.writeText(await script);
 			button.textContent = 'Copied';
@@ -241,7 +242,7 @@
 				: 'Sync is on';
 			$('connect-status').textContent = message !== undefined ? message
 				: connected ? $('sync-status').textContent
-				: 'Paste in the address and key from setting up sync, then tap Save. The Guide shows how.';
+				: 'Paste in the connection link from your Sheet\u2019s Connect tab, or the address and key, then tap Save. The Guide shows how.';
 			update.hidden = !syncer.outdated;
 			if (shown) shown();
 		}
@@ -267,14 +268,44 @@
 			show('Change the address or key, then tap Save.');
 			$('sheet-url').focus();
 		});
-		$('connect').addEventListener('click', async () => {
+		async function save() {
 			const url = $('sheet-url').value.trim(), key = $('sheet-key').value.trim();
 			if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) return show('That address doesn\u2019t look right. It starts with https://script.google.com/macros/s/ and ends with /exec.');
 			if (!key) return show('Paste in the key too.');
 			show('Checking the Sheet…');
 			if (!(await syncer.checkSheet(url, key))) return show('Not connected. Nothing was changed in that Sheet.');  // another tracker's Sheet, and you said no
 			connect(url, key, `Connected. ${syncing}.`);
+		}
+		$('connect').addEventListener('click', save);
+
+		// A connection link, from the Sheet's Connect tab, has the address and key in it: …/journal/#connect=<id>.<key>
+		const fromLink = text => { const found = text.match(/#connect=([\w-]+)\.([\w-]+)\s*$/); return found && { url: `https://script.google.com/macros/s/${found[1]}/exec`, key: found[2] }; };
+		// Pasted in either box, it fills in both
+		for (const id of ['sheet-url', 'sheet-key']) $(id).addEventListener('input', () => {
+			const link = fromLink($(id).value);
+			if (!link) return;
+			$('sheet-url').value = link.url;
+			$('sheet-key').value = link.key;
+			show('That link has the address and key in it. Tap Save to connect.');
 		});
+		// Opened, it asks first: anyone could send you a link to a Sheet of theirs
+		function openLink() {
+			const link = fromLink(location.hash);
+			if (!link) return;
+			history.replaceState(history.state, '', location.pathname + location.search);  // the key doesn't stay in the address
+			const { url, key } = get();
+			if (url === link.url && key === link.key) return ToolStore.afterStart(() => say('This device is already connected to that Sheet.'));
+			ToolStore.afterStart(() => ask(url ? 'Switch to another Sheet?' : 'Connect this device?', () => {
+				$('open-settings').click();
+				const sheetChoice = document.querySelector('[name=sync-store][value=sheet]');
+				if (sheetChoice && !sheetChoice.checked) sheetChoice.click();  // it was saving to a file
+				$('sheet-url').value = link.url;
+				$('sheet-key').value = link.key;
+				save();
+			}, { text: `Only do this if the link came from your own Sheet. What\u2019s on this device goes to that Sheet, and what\u2019s in the Sheet comes here.`, yes: 'Connect', no: 'Not now', look: 'main' }));
+		}
+		openLink();
+		addEventListener('hashchange', openLink);
 		$('disconnect').addEventListener('click', () => {
 			set({ url: '', key: '' });
 			syncer.problem = '';

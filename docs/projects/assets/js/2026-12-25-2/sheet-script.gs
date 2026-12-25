@@ -30,16 +30,20 @@
 	address and key stay the same.
 */
 
-const VERSION = '2026-12-25';  // the tools offer the update when this is older than theirs
+const VERSION = '2026-12-25-2';  // the tools offer the update when this is older than what they need
+const TOOL = '';  // which tool this was copied from: its Copy button fills this in
 
-// Run this once from the editor. It makes your key and shows it in the Execution log.
+// Run this once from the editor. It makes your key, shows it in the Execution log, and adds the Connect tab.
 function setup() {
-	const props = PropertiesService.getScriptProperties();
-	let key = props.getProperty('KEY');
+	const props = PropertiesService.getScriptProperties(), sheet = SpreadsheetApp.getActiveSpreadsheet().getId();
+	const copied = props.getProperty('SHEET') && props.getProperty('SHEET') !== sheet;  // a copy never shares a key with the Sheet it came from
+	let key = copied ? '' : props.getProperty('KEY');
 	if (!key) {
 		key = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').slice(0, 40);
 		props.setProperty('KEY', key);
 	}
+	props.setProperty('SHEET', sheet);
+	connectTab(key, copied);
 	Logger.log('Your key: ' + key);
 }
 
@@ -49,8 +53,50 @@ function newKey() {
 	setup();
 }
 
+// ── The Connect tab ──────────────────────────────
+// Paste the web app's address there and it makes one link with the address and key in it. Opening
+// the link on a device connects that device. (Google can't be relied on to tell a script its own
+// address, so it has to be pasted, once.) The key is in this tab, so only share the Sheet with
+// someone who may read and change everything in it.
+const CONNECT = 'Connect', ADDRESS_CELL = 'B3', KEY_CELL = 'B4', LINK_ROW = 5;
+
+function connectTab(key, copied) {
+	const book = SpreadsheetApp.getActiveSpreadsheet();
+	const sheet = book.getSheetByName(CONNECT) || book.insertSheet(CONNECT);
+	sheet.getRange('A1').setValue('Connect your devices').setFontWeight('bold');
+	sheet.getRange('A2').setValue('Deploy the script as a web app, then paste its address in the box beside "Web app address".');
+	sheet.getRange('A3').setValue('Web app address').setFontWeight('bold');
+	sheet.getRange('A4').setValue('Key').setFontWeight('bold');
+	sheet.getRange(ADDRESS_CELL).setNumberFormat('@').setBackground('#fff2cc');
+	if (copied) sheet.getRange(ADDRESS_CELL).setValue('');  // the other Sheet's
+	sheet.getRange(KEY_CELL).setNumberFormat('@').setValue(key);
+	sheet.setColumnWidth(1, 170);
+	sheet.setColumnWidth(2, 620);
+	showLink(sheet);
+}
+
+// Google runs this by itself whenever you type in the Sheet
+function onEdit(e) {
+	const sheet = e.range.getSheet();
+	if (sheet.getName() === CONNECT && e.range.getA1Notation() === ADDRESS_CELL) showLink(sheet);
+}
+
+function showLink(sheet) {
+	const address = String(sheet.getRange(ADDRESS_CELL).getValue()).trim(), key = String(sheet.getRange(KEY_CELL).getValue());
+	const id = (address.match(/^https:\/\/script\.google\.com\/macros\/s\/([\w-]+)\/exec$/) || [])[1];
+	const tools = TOOL === 'spending-tracker' || TOOL === 'subscription-tracker' ? ['spending-tracker', 'subscription-tracker'] : [TOOL];  // these two share a Sheet
+	tools.forEach(function (tool, i) {
+		const label = sheet.getRange(LINK_ROW + i, 1), cell = sheet.getRange(LINK_ROW + i, 2);
+		label.setValue(tools.length > 1 ? (i ? 'Link for Subscriptions' : 'Link for Spending') : 'Connection link').setFontWeight('bold');
+		if (!id) return cell.setValue(address ? 'That address doesn\'t look right. It starts with https://script.google.com/macros/s/ and ends with /exec.' : 'Appears here once the address is in.');
+		const link = 'https://raiwet.ca/' + (tool || 'projects') + '/#connect=' + id + '.' + key;
+		cell.setRichTextValue(SpreadsheetApp.newRichTextValue().setText(link).setLinkUrl(link).build());
+	});
+	sheet.getRange(LINK_ROW + tools.length + 1, 1).setValue('Open the link on each device, or paste it into the tool\'s Settings. Keep it to yourself: anyone with it can read and change what\'s in this Sheet.');
+}
+
 function doGet() {
-	return ContentService.createTextOutput("It's working. Paste this page's address into the tool's Settings.");
+	return ContentService.createTextOutput("It's working. Now paste the web app's address, the one ending in /exec, into your Sheet's Connect tab.");
 }
 
 function doPost(e) {

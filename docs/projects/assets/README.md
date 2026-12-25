@@ -91,9 +91,13 @@ folders with the same name: one in `js/`, one in `css/`.
 - **Open in two tabs,** each takes in what the other saves (`saved` in `tracker.js`).
 - **The rules are written twice:** in `sheet-script.gs`, and in `Tables` in `sync.js` for files.
   `tests/shared` runs the same checks against both.
+- **Connecting a device** takes one link, made in the Sheet's `Connect` tab (`connectTab` in the
+  script): `raiwet.ca/<tool>/#connect=<id>.<key>`. Opening it asks first, then connects; pasted in
+  Settings it fills in both boxes (`connectionSettings` in `tracker.js`). What's after the `#` never
+  goes to a server, and it's taken out of the address straight away.
 - **Changing `sheet-script.gs`** means everyone has to paste it into their Sheets again. So do it
-  rarely, keep the tools working with the old one, and change `VERSION` there and `SCRIPT_VERSION`
-  in `sync.js`: that's what makes the tools offer the update in Settings.
+  rarely, keep the tools working with the old one, change `VERSION` there, and change `SCRIPT_VERSION`
+  in `sync.js` only if people need the new one: that's what makes the tools offer it in Settings.
 
 ## What changed in each release
 

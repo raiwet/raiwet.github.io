@@ -366,6 +366,35 @@ export function trackerTests(T) {
 
 		// The records here were already in the first Sheet, so nothing is waiting to be sent: the new
 		// Sheet has to be given them, or what comes back from it (nothing) would replace them
+		test('a connection link connects a device, and asks first', async ({ page, device }) => {
+			test.skip(!/2026-12-25-2/.test(await fs.readFile(`${DOCS}/index.html`, 'utf8')), 'an earlier release');
+			await sheet.reset();
+			const key = await sheet.key();
+			await sheet.type('Connect', 3, 2, 'https://script.google.com/macros/s/test_1-a/exec');
+			const link = (await sheet.dump()).Connect[4][1];
+			expect(link).toContain(`#connect=test_1-a.${key}`);
+			await page.goto('./');
+			await T.add(page, 'Here first');
+			await page.goto('about:blank');
+			await page.goto('./' + new URL(link).hash);
+			expect(page.url()).not.toContain('connect');  // the key's gone from the address
+			await page.click('#ask-no');
+			await expect(page.locator('#sync-status, #sync')).toContainText(/this device only/i);
+			await page.goto('about:blank');
+			await page.goto('./' + new URL(link).hash);
+			await page.click('#ask-yes');
+			await expect(page.locator('#connect-status')).toContainText('Connected', { timeout: 15000 });
+			await expect.poll(async () => JSON.stringify(await sheet.dump()), { timeout: 15000 }).toContain('Here first');
+			// Pasted into Settings, as on an iPhone's Home Screen, where a link opens in Safari instead
+			const other = await device();
+			await other.goto('./');
+			await other.click('#open-settings');
+			await other.fill('#sheet-url', link);
+			await expect(other.locator('#sheet-key')).toHaveValue(key);
+			await other.click('#connect');
+			await expect.poll(() => T.labels(other), { timeout: 15000 }).toContain('Here first');
+		});
+
 		test('moving to another Sheet brings everything along', async ({ page }) => {
 			await sheet.reset();
 			await page.goto('./');
