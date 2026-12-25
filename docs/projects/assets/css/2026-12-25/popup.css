@@ -1,0 +1,36 @@
+/* Pop-ups (the Guide, Settings and the rest), and the buttons under each tool that open them.
+   Every tool loads this, after tool.css. guide.js makes the Guide and Settings wider on a computer. */
+@layer defaults, site, base, parts, tool, states;  /* see tool.css */
+
+@layer parts {
+
+.foot { position: relative; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2.4rem; }
+.tool .foot > button { display: inline-flex; flex: none; align-items: center; gap: 0.5rem; min-height: 40px; padding: 0.2rem 1.1rem 0.2rem 0.9rem; }
+.foot svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+dialog { box-sizing: border-box; width: min(36rem, calc(100% - 1.5rem)); max-height: min(calc(100% - 1.5rem), calc(var(--vh, 100dvh) - 1.5rem)); padding: 0; border: 0; border-radius: 20px; background: var(--bg); color: var(--text); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35); }
+dialog.small-dialog { width: min(28rem, calc(100% - 1.5rem)); }  /* a question (ask, in tracker.js) */
+dialog:focus { outline: none; }
+dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+html:has(dialog[open]) { overflow: hidden; }
+dialog[open] { display: flex; flex-direction: column; overflow: hidden; overflow: clip; }  /* clip: Safari can't scroll it either, so Done stays put */
+.dialog-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 1.2rem; background: var(--bg); border-bottom: 2px solid var(--pill-bg); }
+.dialog-head h2 { margin: 0; font-size: 1.15rem; }
+.tool .dialog-head button { flex: none; min-height: 38px; }
+.dialog-body { flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 1.2rem 1.2rem 1.6rem; }  /* only up and down: something wide (a table, a code box) scrolls sideways on its own */
+
+}
+
+/* What's written inside one: plain text, so anything with a name of its own can differ */
+@layer base {
+
+.dialog-body > * + *, .part > * + * { margin-top: 1rem; }
+.dialog-body h3 { margin: 1.6rem 0 0.4rem; font-size: 1.05rem; }
+.dialog-body > .part:first-child > h3:first-child, .dialog-body > h3:first-child { margin-top: 0; }
+.dialog-body p, .dialog-body ol, .dialog-body ul { margin-top: 0.4rem; margin-bottom: 0.4rem; font-size: 1rem; line-height: 1.6; }
+.dialog-body ol, .dialog-body ul { padding-left: 1.4rem; }
+.dialog-body li + li { margin-top: 0.3rem; }
+.dialog-body li::marker { color: var(--brand); }
+.dialog-body code { font-size: 0.95em; overflow-wrap: anywhere; }
+
+}

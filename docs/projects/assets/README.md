@@ -8,7 +8,12 @@ files shared by all of them from the main site, by dated release: scripts from
     <link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
     <script src="/projects/assets/js/2026-12-23/store.js"></script>
 
-The current release is **2026-12-23**.
+The current release is **2026-12-25**, which the trackers (and the Library and the Mineral
+Identifier, which save the same way) are on. Tools that save nothing to a Sheet, and the guides, are
+still on **2026-12-23**. The two differ only in saving, so there's no hurry to move them. The files only
+guides use (`learn.js`, `learn-parts.js`, `learn.css`, `learn-parts.css`) are in 2026-12-23 alone, so
+there's one copy to look after: bring them along when the guides move. Until then, a small fix to any
+other shared file goes in both.
 
 ## Styles (`/projects/assets/css/2026-12-23/`)
 
@@ -71,8 +76,28 @@ folders with the same name: one in `js/`, one in `css/`.
 - **The tests** re-run every tool's checks whenever a shared file changes
   (`.github/workflows/tools.yml`), so a change that breaks one shows up as a failed run.
 
+## How saving works
+
+- **On the device first**, then to the person's own Google Sheet or file. Nothing goes through a
+  server of ours, and nobody's data is kept here.
+- **The newest change wins.** Each change carries when it was made, and each row has when it last
+  changed (the `Changed` column). One that arrives after a newer one goes in a tab called
+  `Older changes` instead, and the person's told. The Sheet's script allows for a device whose
+  clock is wrong.
+- **Nothing is cleared to be written again.** Rows are written over in place, added at the end, or
+  deleted, so a save that's cut short can't lose what was there. People's own columns stay.
+- **Open in two tabs,** each takes in what the other saves (`saved` in `tracker.js`).
+- **The rules are written twice:** in `sheet-script.gs`, and in `Tables` in `sync.js` for files.
+  `tests/shared` runs the same checks against both.
+- **Changing `sheet-script.gs`** means everyone has to paste it into their Sheets again. So do it
+  rarely, keep the tools working with the old one, and change `VERSION` there and `SCRIPT_VERSION`
+  in `sync.js`: that's what makes the tools offer the update in Settings.
+
 ## What changed in each release
 
+- **2026-12-25**: a change made offline no longer replaces a newer one, a save that's cut short can't
+  empty a tab, columns people add to a Sheet are left alone, and a tracker can be open in two
+  tabs. See "How saving works". Needs the new `sheet-script.gs` for the Sheet's part.
 - **2026-12-23**: the styles are in cascade layers, so about 110 `!important` and every doubled
   class are gone. Tick boxes, the − and + stepper and the "+ New" button are in `tool.css`;
   reading a CSV and dropping a file are in `tracker.js`. A saved page opened on a slow

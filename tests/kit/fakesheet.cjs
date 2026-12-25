@@ -2,15 +2,20 @@
 // in-memory spreadsheet that behaves like Google Sheets.
 //   node fakesheet.cjs <path to sheet-script.gs>   (port: FAKESHEET_PORT, 8171 by default)
 // GET /setup runs setup() and returns its log (with the key); /dump returns every tab; /reset empties them.
+// POST /type { tab, row, column, value } types in a cell, as you would in the Sheet.
+// As a module, it gives { sheets, ctx }, with a script loaded by ctx.load(path), for tests/shared.
 const fs = require('fs'), http = require('http'), vm = require('vm');
 const sheets = {};
 function Sheet(name) {
-	const s = { name, cells: [], fmt: {}, frozen: 0 };
+	const s = { name, cells: [], fmt: {}, frozen: 0, rows: 1000, columns: 26 };
 	const lastRow = () => { for (let r = s.cells.length; r > 0; r--) if ((s.cells[r - 1] || []).some(v => v !== '' && v !== undefined)) return r; return 0; };
 	const lastCol = () => Math.max(0, ...s.cells.map(row => { let c = row.length; while (c && (row[c - 1] === '' || row[c - 1] === undefined)) c--; return c; }));
-	const range = (r, c, nr = 1, nc = 1) => ({
+	const range = (r, c, nr = 1, nc = 1) => {
+		if (r < 1 || c < 1 || nr < 1 || nc < 1 || r + nr - 1 > s.rows || c + nc - 1 > s.columns) throw new Error('The coordinates of the range are outside the dimensions of the sheet.');
+		return {
 		getValues: () => Array.from({ length: nr }, (_, i) => Array.from({ length: nc }, (_, j) => { const v = (s.cells[r - 1 + i] || [])[c - 1 + j]; return v === undefined ? '' : v; })),
 		setValues(v) {
+			if (s.failAfter !== undefined && s.failAfter-- <= 0) throw new Error('Exceeded maximum execution time');  // cut short, for a test
 			if (v.length !== nr || v.some(row => row.length !== nc)) throw new Error('size mismatch');
 			v.forEach((row, i) => row.forEach((x, j) => {
 				const rr = r - 1 + i, cc = c - 1 + j, f = s.fmt[cc + 1];
@@ -24,8 +29,9 @@ function Sheet(name) {
 		clearContent() { for (let i = 0; i < nr; i++) for (let j = 0; j < nc; j++) if (s.cells[r - 1 + i]) s.cells[r - 1 + i][c - 1 + j] = ''; return this; },
 		setNumberFormat(f) { for (let j = 0; j < nc; j++) s.fmt[c + j] = f; return this; },
 		setFontWeight() { return this; },
-	});
-	return Object.assign(s, { getLastRow: lastRow, getLastColumn: lastCol, getRange: range, getMaxRows: () => 1000, setFrozenRows(n) { s.frozen = n; }, getDataRange: () => range(1, 1, lastRow() || 1, lastCol() || 1) });
+	}; };
+	return Object.assign(s, { getLastRow: lastRow, getLastColumn: lastCol, getRange: range, getMaxRows: () => s.rows, getMaxColumns: () => s.columns, insertRowsAfter(at, n) { s.rows += n; }, insertColumnsAfter(at, n) { s.columns += n; },
+		deleteRows(r, n) { if (s.rows - n <= s.frozen) throw new Error('Sorry, it is not possible to delete all non-frozen rows.'); s.cells.splice(r - 1, n); s.rows -= n; }, setFrozenRows(n) { s.frozen = n; }, getDataRange: () => range(1, 1, lastRow() || 1, lastCol() || 1) });
 }
 const props = { KEY: 'test-key-123' }, logs = [], drive = { folders: {}, files: {} };
 const ctx = {
@@ -50,17 +56,24 @@ const ctx = {
 	})(),
 };
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(process.argv[2], 'utf8'), ctx);
-http.createServer((req, res) => {
-	let body = '';
-	req.on('data', d => { body += d; });
-	req.on('end', () => {
-		if (req.url === '/drive') { res.end(JSON.stringify(drive.files ? { folders: Object.values(drive.folders).map(f => ({ id: f.id, name: f.name, parent: f.parent })), files: drive.files, props } : {})); return; }
-		if (req.url === '/dump') { res.end(JSON.stringify(Object.fromEntries(Object.entries(sheets).map(([k, v]) => [k, v.getDataRange().getValues()])))); return; }
-		if (req.url === '/reset') { for (const k of Object.keys(sheets)) delete sheets[k]; res.end('{}'); return; }
-		if (req.url === '/setup') { delete props.KEY; logs.length = 0; ctx.setup(); res.end(logs.join('\n')); return; }  // this setup's log only, so it shows the new key
-		const out = req.method === 'GET' ? ctx.doGet() : ctx.doPost({ postData: { contents: body } });
-		res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*' });
-		res.end(out.text);
-	});
-}).listen(Number(process.env.FAKESHEET_PORT || 8171), () => console.log('fake sheet ready'));
+ctx.load = path => vm.runInContext(fs.readFileSync(path, 'utf8'), ctx);
+module.exports = { sheets, props, ctx };
+if (require.main === module) serve(process.argv[2]);
+
+function serve(script) {
+	ctx.load(script);
+	http.createServer((req, res) => {
+		let body = '';
+		req.on('data', d => { body += d; });
+		req.on('end', () => {
+			if (req.url === '/drive') { res.end(JSON.stringify(drive.files ? { folders: Object.values(drive.folders).map(f => ({ id: f.id, name: f.name, parent: f.parent })), files: drive.files, props } : {})); return; }
+			if (req.url === '/dump') { res.end(JSON.stringify(Object.fromEntries(Object.entries(sheets).map(([k, v]) => [k, v.getDataRange().getValues()])))); return; }
+			if (req.url === '/type') { const { tab, row, column, value } = JSON.parse(body); sheets[tab].getRange(row, column).setValue(value); res.end('{}'); return; }
+			if (req.url === '/reset') { for (const k of Object.keys(sheets)) delete sheets[k]; res.end('{}'); return; }
+			if (req.url === '/setup') { delete props.KEY; logs.length = 0; ctx.setup(); res.end(logs.join('\n')); return; }  // this setup's log only, so it shows the new key
+			const out = req.method === 'GET' ? ctx.doGet() : ctx.doPost({ postData: { contents: body } });
+			res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*' });
+			res.end(out.text);
+		});
+	}).listen(Number(process.env.FAKESHEET_PORT || 8171), () => console.log('fake sheet ready'));
+}

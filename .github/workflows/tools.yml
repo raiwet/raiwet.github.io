@@ -3,11 +3,18 @@
 name: Tool tests
 on:
   push:
-    paths: ['docs/projects/assets/**', 'docs/assets/css/schemes.css', 'tests/kit/**', '.github/workflows/tools.yml']
+    paths: ['docs/projects/assets/**', 'docs/assets/css/schemes.css', 'tests/kit/**', 'tests/shared/**', '.github/workflows/tools.yml']
   pull_request:
-    paths: ['docs/projects/assets/**', 'docs/assets/css/schemes.css', 'tests/kit/**']
+    paths: ['docs/projects/assets/**', 'docs/assets/css/schemes.css', 'tests/kit/**', 'tests/shared/**']
   workflow_dispatch:
 jobs:
+  saving:  # the rules for saving, in the Sheet's script and in a file
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node --test tests/shared/*.mjs
   cpd-tracker:
     uses: raiwet/cpd-tracker/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }

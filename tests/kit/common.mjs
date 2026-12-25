@@ -17,6 +17,7 @@ export const sheet = {
 	key: async () => (await (await fetch(SHEET + '/setup')).text()).match(/Your key: (\S+)/)[1],
 	dump: async () => (await fetch(SHEET + '/dump')).json(),
 	reset: () => fetch(SHEET + '/reset'),
+	type: (tab, row, column, value) => fetch(SHEET + '/type', { method: 'POST', body: JSON.stringify({ tab, row, column, value }) }),  // in a cell, as you would
 };
 
 // Requests to Google Apps Script go to the stand-in Sheet instead
