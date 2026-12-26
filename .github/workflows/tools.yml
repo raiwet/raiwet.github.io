@@ -78,6 +78,9 @@ jobs:
   geologic-timescale:
     uses: raiwet/geologic-timescale/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
+  stratigraphy:
+    uses: raiwet/stratigraphy/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
   mineral-identifier:
     uses: raiwet/mineral-identifier/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }

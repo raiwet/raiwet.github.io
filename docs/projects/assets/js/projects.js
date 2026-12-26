@@ -21,7 +21,7 @@ const groups = [
 	{ id: "guides", title: "Guides", icon: "graduation-cap", href: "/guides/", text: "For learning math, statistics, the sciences, astronomy, engineering, most branches of geology, fossils and dinosaurs, how ore systems work, how mining gets paid for, planning drill holes, core logging, groundwater, environmental science, weather and climate, maps and GIS, resource estimation, QA/QC, reporting, well-site work, running a small business, your own money, how markets work, computers, building websites, databases, logic, chess, philosophy, literature, economics, politics, history, ancient civilizations, Indigenous history and Canada, all from scratch." },
 	{ id: "personal", title: "Personal", icon: "user", text: "My blog, library and playlists, a contacts organizer, a journal, and trackers for reading, spending, subscriptions, weight and workouts." },
 	{ id: "tools", title: "Tools", icon: "wrench", text: "Small tools for everyday things, like dates, links, passwords, QR codes, text and units." },
-	{ id: "work", title: "Work", icon: "briefcase", text: "Certificate and CPD trackers, a geologic timescale, coordinate converter, rock classifier and mineral identifier for the field, and my resume." },
+	{ id: "work", title: "Work", icon: "briefcase", text: "Certificate and CPD trackers, a geologic timescale, Saskatchewan's stratigraphy, a coordinate converter, rock classifier and mineral identifier for the field, and my resume." },
 	{ id: "archive", title: "Archive", icon: "box-archive", text: "Things I've retired." },
 ];
 
@@ -57,6 +57,7 @@ const projects = [
 	{ name: "Mineral Identifier", group: "work", href: "/mineral-identifier/", text: "For hand samples and core. Pick what you see, and it narrows down which mineral it is, how to be sure, and what to test next." },
 	{ name: "Resume", group: "work", href: "/resume/", icon: "/projects/assets/svg/resume.svg", text: "My work history in geology." },
 	{ name: "Rock Classifier", group: "work", href: "/rock-classifier/", text: "Names a rock from its minerals or its chemistry, with the chart, a description and the names it could nearly be." },
+	{ name: "Saskatchewan Stratigraphy", group: "work", href: "/stratigraphy/", text: "What's under Saskatchewan, layer by layer. Look up a formation by any of its names, compare areas, and check a well's tops." },
 
 	// Archive
 	{ name: "PDF Toolkit", group: "archive", href: "/pdf-toolkit/", text: "Merges, splits, reorders, turns and removes the pages of PDFs, and unlocks them." },
