@@ -33,6 +33,7 @@ main.tool { --second: #b5531c; }  /* for whatever has to stand apart from the br
 .lesson-title { margin: 0.8rem 0 0; font-size: 1.6rem; }
 #lesson h3 { margin: 1.5rem 0 0.3rem; }
 #lesson .panel { margin-top: 2rem; }
+.lesson-turn > * { flex: 0 1 auto; }  /* Previous and Next: a long title wraps inside its button, not off the screen */
 .panel { padding: 1.1rem 1.2rem; border-radius: 16px; background: var(--pill-bg); }
 .panel h3 { margin-top: 0; }
 .panel p:last-child { margin-bottom: 0; }

@@ -63,6 +63,17 @@ export function guideTests({ name, docs = DOCS, made: { Practice, Lessons, Explo
 		}
 	});
 
+	test('Previous and Next go through the lessons', async ({ page }) => {
+		const [first, second] = Lessons.LIST, title = page.locator('.lesson-title');
+		await page.goto('./'); await page.locator('.lesson-row').first().click();
+		await expect(page.locator('#lesson-previous')).toHaveCount(0);
+		await page.click('#lesson-next'); await expect(title).toHaveText(second.title);
+		await expect(page.locator('#lesson-previous')).toHaveText(`Previous: ${first.title}`);
+		await page.click('#lesson-previous'); await expect(title).toHaveText(first.title);
+		await page.click('text=All lessons'); await page.locator('.lesson-row').last().click();
+		await expect(page.locator('#lesson-previous')).toHaveText(`Previous: ${Lessons.LIST.at(-2).title}`); await expect(page.locator('#lesson-next')).toHaveCount(0);
+	});
+
 	test('a lesson is remembered, and practice keeps score', async ({ page }) => {
 		await page.goto('./');
 		const first = Lessons.LIST[0], right = first.check.choices.find(([, right]) => right)[0], kind = Practice.KINDS[0];

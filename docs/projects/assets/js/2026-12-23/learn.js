@@ -76,12 +76,12 @@ function Learn({ key, more = {}, drawings }) {
 	}
 	function openLesson(id) { data.lesson = id; keep(); showView('learn'); showLessons(); scrollTo(0, 0); }
 	function showLesson(lesson) {
-		const { title, parts, check, practice = [], tool } = lesson, at = Lessons.LIST.indexOf(lesson), next = Lessons.LIST[at + 1];
+		const { title, parts, check, practice = [], tool } = lesson, at = Lessons.LIST.indexOf(lesson), last = Lessons.LIST[at - 1], next = Lessons.LIST[at + 1];
 		const piece = part => part.explore ? explorer(part) : part.heading ? el('h3', { textContent: part.heading }) : part.list ? el('ul', {}, ...part.list.map(words => html('li', '', words))) : html('p', '', part.text);
 		const more = [...practice.map(id => el('button', { type: 'button', textContent: `Practise: ${Practice.KINDS.find(kind => kind.id === id).name}`, onclick: () => { data.kind = id; keep(); newProblem(); showView('practice'); scrollTo(0, 0); } })), ...(tool ? [el('button', { type: 'button', textContent: 'Open the tool', onclick: () => { showTool(tool); showView('tools'); scrollTo(0, 0); } })] : [])];
 		$('lesson').replaceChildren(el('button', { type: 'button', className: 'link', textContent: '\u2190 All lessons', onclick: () => openLesson('') }), el('h2', { className: 'lesson-title', textContent: title }), ...parts.map(piece),
 			el('section', { className: 'panel' }, el('h3', { textContent: 'Check yourself' }), el('p', { textContent: check.ask }), ...question(check.choices.map(([text, right, why]) => ({ text, right, why })), right => { if (right) { data.done[lesson.id] = true; keep(); } }, right => right ? [] : [el('button', { type: 'button', textContent: 'Try again', onclick: () => { const top = scrollY; showLesson(lesson); scrollTo(0, top); } })])),
-			el('div', { className: 'row lesson-more' }, ...more), ...(next ? [el('button', { type: 'button', className: 'main', id: 'lesson-next', textContent: `Next: ${next.title}`, onclick: () => openLesson(next.id) })] : []));
+			el('div', { className: 'row lesson-more' }, ...more), el('div', { className: 'row lesson-turn' }, ...(last ? [el('button', { type: 'button', id: 'lesson-previous', textContent: `Previous: ${last.title}`, onclick: () => openLesson(last.id) })] : []), ...(next ? [el('button', { type: 'button', className: 'main', id: 'lesson-next', textContent: `Next: ${next.title}`, onclick: () => openLesson(next.id) })] : [])));
 	}
 
 	// ── Practice ─────────────────────────────────
