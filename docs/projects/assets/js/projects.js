@@ -3,7 +3,8 @@
 //   raiwet.ca/projects/          the groups
 //   raiwet.ca/projects/?p=work   the projects in one group
 //
-// GROUPS: one line per group, in the order shown: A to Z, with Archive last once it's used.
+// GROUPS: one line per group, in any order: they show A to Z.
+//   text    keep it general, so it stays true when a project is added
 //   id      what goes after ?p= in the address, and in each project's `group`
 //   icon    an icon name from the list at the bottom (see guides/icons.md)
 //   href    only for a group with a page of its own (Guides): opens that instead of a list here
@@ -18,11 +19,11 @@
 // To hide a line without deleting it, put // at the start.
 
 const groups = [
-	{ id: "guides", title: "Guides", icon: "graduation-cap", href: "/guides/", text: "For learning math, statistics, the sciences, astronomy, engineering, most branches of geology, fossils and dinosaurs, how ore systems work, how mining gets paid for, planning drill holes, core logging, groundwater, environmental science, weather and climate, maps and GIS, resource estimation, QA/QC, reporting, well-site work, running a small business, your own money, how markets work, computers, building websites, databases, logic, chess, philosophy, literature, economics, politics, history, ancient civilizations, Indigenous history and Canada, all from scratch." },
-	{ id: "personal", title: "Personal", icon: "user", text: "My blog, library and playlists, a contacts organizer, a journal, and trackers for reading, spending, subscriptions, weight and workouts." },
-	{ id: "tools", title: "Tools", icon: "wrench", text: "Small tools for everyday things, like dates, links, passwords, QR codes, text and units." },
-	{ id: "work", title: "Work", icon: "briefcase", text: "Certificate and CPD trackers, a geologic timescale, stratigraphy, a coordinate converter, rock classifier and mineral identifier for the field, and my resume." },
 	{ id: "archive", title: "Archive", icon: "box-archive", text: "Things I've retired." },
+	{ id: "guides", title: "Guides", icon: "graduation-cap", href: "/guides/", text: "For learning something new, from the basics up." },
+	{ id: "personal", title: "Personal", icon: "user", text: "For everyday life, and things I enjoy." },
+	{ id: "tools", title: "Tools", icon: "wrench", text: "Small tools for everyday jobs." },
+	{ id: "work", title: "Work", icon: "briefcase", text: "For geology, and keeping a career in order." },
 ];
 
 const projects = [
@@ -115,6 +116,7 @@ const projects = [
 			<p class="lede">Things I've made, for work and for everyone.</p>
 			${groups
 				.filter(g => g.href || inGroup(g.id).length)
+				.sort((a, b) => a.title.localeCompare(b.title, 'en'))
 				.map(g => `
 					<section>
 						<h2><a href="${esc(g.href || `/projects/?p=${encodeURIComponent(g.id)}`)}">${icons[g.icon] || ''}${esc(g.title)}</a></h2>
