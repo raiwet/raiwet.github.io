@@ -40,4 +40,10 @@ main.tool { --ink: #1f1a14; --third: #6b4fa8; }  /* ink: words on a pale colour 
 .fill-none { fill: none; }
 .spot { stroke: var(--bg); stroke-width: 2; }
 
+/* Things found, one after another (a glossary, notable places): a line above each, and its own words close together.
+   .case is cases.js, in the guides */
+.found-item, .case { padding: 0.9rem 0; border-top: 1px solid var(--pill-bg); }
+#tool-answer > :is(.found-item, .case) + * { margin-top: 0; }
+:is(.found-item, .case) h3 { margin: 0; }
+:is(.found-item, .case) :is(p, ul, pre, .table-wrap) { margin: 0.3rem 0 0; }
 }
