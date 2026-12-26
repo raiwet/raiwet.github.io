@@ -63,6 +63,17 @@ function Learn({ key, more = {}, drawings }) {
 		return [el('div', { className: 'answer-choices' }, ...buttons), answer];
 	}
 
+	// ── Where you were: how far down each tab, and the list of lessons, for as long as this browser tab's open ──
+	// Leaving a place notes it. Tapping a tab, or All lessons, goes back to it. A new lesson or problem starts at the top.
+	// remember.js does the same for a refresh
+	const PLACES = `places:${key}`;
+	let places = {};
+	try { places = JSON.parse(sessionStorage.getItem(PLACES)) || {}; } catch (e) {}
+	const placeOf = view => view === 'learn' && !data.lesson ? 'list' : view;
+	let view = 'learn';
+	const leave = () => { places[placeOf(view)] = Math.round(scrollY); try { sessionStorage.setItem(PLACES, JSON.stringify(places)); } catch (e) {} };
+	const goBack = () => scrollTo(0, places[placeOf(view)] ?? 0);
+
 	// ── Learn ────────────────────────────────────
 	function showLessons() {
 		const lesson = Lessons.find(data.lesson);
@@ -72,14 +83,20 @@ function Learn({ key, more = {}, drawings }) {
 		const count = Lessons.LIST.filter(({ id }) => data.done[id]).length, next = Lessons.LIST.find(({ id }) => !data.done[id]);
 		$('lesson-list').replaceChildren(el('p', { textContent: count === 0 ? 'Start at the top and assume you know nothing. Each lesson takes a few minutes and has something to play with.' : count === Lessons.LIST.length ? 'That\u2019s all of them. Keep them fresh with Practice.' : `${count} of ${Lessons.LIST.length} done.` }),
 			...(next && count ? [el('button', { type: 'button', className: 'main', textContent: `Next: ${next.title}`, onclick: () => openLesson(next.id) })] : []),
-			...Lessons.PARTS.map(({ title, lessons }) => el('section', {}, el('h2', { textContent: title }), el('ol', { className: 'lessons' }, ...lessons.map(({ id, title, about }) => el('li', {}, el('button', { type: 'button', className: `lesson-row${data.done[id] ? ' lesson-done' : ''}`, onclick: () => openLesson(id) }, el('b', { textContent: `${title}${data.done[id] ? ' \u2713' : ''}` }), el('span', { className: 'muted', textContent: about }))))))));
+			...Lessons.PARTS.map(({ title, lessons }) => el('section', {}, el('h2', { textContent: title }), el('ol', { className: 'lessons' }, ...lessons.map(({ id, title, about }) => el('li', {}, el('button', { type: 'button', id: `lesson-row-${id}`, className: `lesson-row${data.done[id] ? ' lesson-done' : ''}`, onclick: () => openLesson(id) }, el('b', { textContent: `${title}${data.done[id] ? ' \u2713' : ''}` }), el('span', { className: 'muted', textContent: about }))))))));
 	}
-	function openLesson(id) { data.lesson = id; keep(); showView('learn'); showLessons(); scrollTo(0, 0); }
+	function openLesson(id) { leave(); data.lesson = id; keep(); showView('learn'); showLessons(); scrollTo(0, 0); }
+	// Back to the list where you left it. If you've gone on to a lesson that's out of sight from there, to that one
+	function allLessons(from) {
+		data.lesson = ''; keep(); showLessons(); goBack();
+		const row = $(`lesson-row-${from}`), { top, bottom } = row.getBoundingClientRect(), bar = document.querySelector('.pin')?.offsetHeight ?? 0;
+		if (top < bar || bottom > innerHeight) row.scrollIntoView({ block: 'center' });
+	}
 	function showLesson(lesson) {
 		const { title, parts, check, practice = [], tool } = lesson, at = Lessons.LIST.indexOf(lesson), last = Lessons.LIST[at - 1], next = Lessons.LIST[at + 1];
 		const piece = part => part.explore ? explorer(part) : part.heading ? el('h3', { textContent: part.heading }) : part.list ? el('ul', {}, ...part.list.map(words => html('li', '', words))) : html('p', '', part.text);
 		const more = [...practice.map(id => el('button', { type: 'button', textContent: `Practise: ${Practice.KINDS.find(kind => kind.id === id).name}`, onclick: () => { data.kind = id; keep(); newProblem(); showView('practice'); scrollTo(0, 0); } })), ...(tool ? [el('button', { type: 'button', textContent: 'Open the tool', onclick: () => { showTool(tool); showView('tools'); scrollTo(0, 0); } })] : [])];
-		$('lesson').replaceChildren(el('button', { type: 'button', className: 'link', textContent: '\u2190 All lessons', onclick: () => openLesson('') }), el('h2', { className: 'lesson-title', textContent: title }), ...parts.map(piece),
+		$('lesson').replaceChildren(el('button', { type: 'button', className: 'link', textContent: '\u2190 All lessons', onclick: () => allLessons(lesson.id) }), el('h2', { className: 'lesson-title', textContent: title }), ...parts.map(piece),
 			el('section', { className: 'panel' }, el('h3', { textContent: 'Check yourself' }), el('p', { textContent: check.ask }), ...question(check.choices.map(([text, right, why]) => ({ text, right, why })), right => { if (right) { data.done[lesson.id] = true; keep(); } }, right => right ? [] : [el('button', { type: 'button', textContent: 'Try again', onclick: () => { const top = scrollY; showLesson(lesson); scrollTo(0, top); } })])),
 			el('div', { className: 'row lesson-more' }, ...more), el('div', { className: 'row lesson-turn' }, ...(last ? [el('button', { type: 'button', id: 'lesson-previous', textContent: `Previous: ${last.title}`, onclick: () => openLesson(last.id) })] : []), ...(next ? [el('button', { type: 'button', className: 'main', id: 'lesson-next', textContent: `Next: ${next.title}`, onclick: () => openLesson(next.id) })] : [])));
 	}
@@ -128,9 +145,9 @@ function Learn({ key, more = {}, drawings }) {
 	}
 
 	// ── Tabs ─────────────────────────────────────
-	function showView(name) { const tab = document.querySelector(`[name="view"][value="${name}"]`); if (!tab.checked) { tab.checked = true; showTab(); tab.dispatchEvent(new Event('change', { bubbles: true })); } }
-	function showTab() { const picked = document.querySelector('[name="view"]:checked').value; for (const name of ['learn', 'practice', 'tools']) $(`view-${name}`).hidden = name !== picked; }
-	$('tabs').addEventListener('change', showTab);
+	function showView(name) { if (name !== view) leave(); const tab = document.querySelector(`[name="view"][value="${name}"]`); if (!tab.checked) { tab.checked = true; showTab(); tab.dispatchEvent(new Event('change', { bubbles: true })); } }
+	function showTab() { const picked = document.querySelector('[name="view"]:checked').value; for (const name of ['learn', 'practice', 'tools']) $(`view-${name}`).hidden = name !== picked; view = picked; }
+	$('tabs').addEventListener('change', event => { if (!event.isTrusted) return showTab(); leave(); showTab(); goBack(); });  // not trusted: showView or remember.js switched it, not a tap
 
 	function start(tools) {
 		TOOLS = tools;

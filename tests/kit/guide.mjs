@@ -74,6 +74,23 @@ export function guideTests({ name, docs = DOCS, made: { Practice, Lessons, Explo
 		await expect(page.locator('#lesson-previous')).toHaveText(`Previous: ${Lessons.LIST.at(-2).title}`); await expect(page.locator('#lesson-next')).toHaveCount(0);
 	});
 
+	test('each tab, and the list of lessons, is where you left it', async ({ page }) => {
+		const at = () => page.evaluate(() => Math.round(scrollY)), down = y => page.evaluate(y => scrollTo(0, y), y), near = async y => expect.poll(async () => Math.abs(await at() - y)).toBeLessThan(3);
+		const tap = async name => { const { x, y, width, height } = await page.locator(`label:has([name="view"][value="${name}"])`).boundingBox(); await page.mouse.click(x + width / 2, y + height / 2); };  // page.click would scroll first, since the tabs are pinned
+		await page.setViewportSize({ width: 375, height: 500 }); await page.goto('./');
+		const middle = Lessons.LIST[Math.floor(Lessons.LIST.length / 2)], row = page.locator(`#lesson-row-${middle.id}`);
+		await row.evaluate(one => one.scrollIntoView({ block: 'center' })); const list = await at(); expect(list).toBeGreaterThan(100);
+		await tap('tools'); await near(0); await down(60); const tools = await at();
+		await tap('learn'); await near(list);
+		await row.click(); await near(0); await down(90);
+		await tap('tools'); await near(tools); await tap('learn'); await near(90); await expect(page.locator('.lesson-title')).toHaveText(middle.title);
+		await page.reload(); await near(90); await tap('tools'); await near(tools); await tap('learn'); await near(90);
+		await page.click('text=All lessons'); await near(list);
+		// After Next has gone past what was in sight, the list shows the lesson you were on
+		await row.click(); const last = Lessons.LIST.at(-1); for (let at = Lessons.LIST.indexOf(middle); at < Lessons.LIST.length - 1; at++) await page.click('#lesson-next');
+		await page.click('text=All lessons'); await expect(page.locator(`#lesson-row-${last.id}`)).toBeInViewport({ ratio: 1 });
+	});
+
 	test('a lesson is remembered, and practice keeps score', async ({ page }) => {
 		await page.goto('./');
 		const first = Lessons.LIST[0], right = first.check.choices.find(([, right]) => right)[0], kind = Practice.KINDS[0];
