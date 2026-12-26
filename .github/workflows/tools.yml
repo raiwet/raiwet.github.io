@@ -75,17 +75,8 @@ jobs:
   text-cleaner:
     uses: raiwet/text-cleaner/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
-  geologic-domains:
-    uses: raiwet/geologic-domains/.github/workflows/test.yml@main
-    with: { site-ref: '${{ github.sha }}' }
-  geologic-provinces:
-    uses: raiwet/geologic-provinces/.github/workflows/test.yml@main
-    with: { site-ref: '${{ github.sha }}' }
-  geologic-timescale:
-    uses: raiwet/geologic-timescale/.github/workflows/test.yml@main
-    with: { site-ref: '${{ github.sha }}' }
-  stratigraphy:
-    uses: raiwet/stratigraphy/.github/workflows/test.yml@main
+  geology:
+    uses: raiwet/geology/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
   mineral-identifier:
     uses: raiwet/mineral-identifier/.github/workflows/test.yml@main

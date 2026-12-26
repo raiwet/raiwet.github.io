@@ -54,13 +54,10 @@ const projects = [
 	{ name: "Certificate Tracker", group: "work", href: "/certificate-tracker/", text: "Keeps certificates and tickets in one place, and shows what expires next." },
 	{ name: "Coordinate Converter", group: "work", href: "/coordinate-converter/", text: "Converts between LSD, latitude/longitude and UTM, with map links." },
 	{ name: "CPD Tracker", group: "work", href: "/cpd-tracker/", text: "Logs APEGS continuing professional development, tracks banked credits, and prints a year's record." },
-	{ name: "Geologic Provinces", group: "work", href: "/geologic-provinces/", text: "The 17 big pieces of rock that make up Canada, on a map: what each one is, and how the country came together." },
-	{ name: "Geologic Domains", group: "work", href: "/geologic-domains/", text: "The blocks of old rock that make up Saskatchewan, on a map. Tap one for its rocks, ages, edges and deposits, or look up a spot." },
-	{ name: "Geologic Timescale", group: "work", href: "/geologic-timescale/", text: "The whole timescale to tap through. Look up ages and names, see what was going on when, and practise it." },
+	{ name: "Geology", group: "work", href: "/geology/", text: "References to look things up in: Saskatchewan’s domains, Canada’s geologic provinces, the layers under every province and territory, and the timescale." },
 	{ name: "Mineral Identifier", group: "work", href: "/mineral-identifier/", text: "For hand samples and core. Pick what you see, and it narrows down which mineral it is, how to be sure, and what to test next." },
 	{ name: "Resume", group: "work", href: "/resume/", icon: "/projects/assets/svg/resume.svg", text: "My work history in geology." },
 	{ name: "Rock Classifier", group: "work", href: "/rock-classifier/", text: "Names a rock from its minerals or its chemistry, with the chart, a description and the names it could nearly be." },
-	{ name: "Stratigraphy", group: "work", href: "/stratigraphy/", text: "What's under the ground, layer by layer, in every province and territory of Canada. Look up a formation by any of its names, compare areas, and check a well's tops." },
 
 	// Archive
 	{ name: "PDF Toolkit", group: "archive", href: "/pdf-toolkit/", text: "Merges, splits, reorders, turns and removes the pages of PDFs, and unlocks them." },
