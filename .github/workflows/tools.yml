@@ -75,6 +75,9 @@ jobs:
   text-cleaner:
     uses: raiwet/text-cleaner/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
+  geologic-domains:
+    uses: raiwet/geologic-domains/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
   geologic-timescale:
     uses: raiwet/geologic-timescale/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }

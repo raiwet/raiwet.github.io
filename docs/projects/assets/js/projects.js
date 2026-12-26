@@ -54,6 +54,7 @@ const projects = [
 	{ name: "Certificate Tracker", group: "work", href: "/certificate-tracker/", text: "Keeps certificates and tickets in one place, and shows what expires next." },
 	{ name: "Coordinate Converter", group: "work", href: "/coordinate-converter/", text: "Converts between LSD, latitude/longitude and UTM, with map links." },
 	{ name: "CPD Tracker", group: "work", href: "/cpd-tracker/", text: "Logs APEGS continuing professional development, tracks banked credits, and prints a year's record." },
+	{ name: "Geologic Domains", group: "work", href: "/geologic-domains/", text: "The blocks of old rock that make up Saskatchewan, on a map. Tap one for its rocks, ages, edges and deposits, or look up a spot." },
 	{ name: "Geologic Timescale", group: "work", href: "/geologic-timescale/", text: "The whole timescale to tap through. Look up ages and names, see what was going on when, and practise it." },
 	{ name: "Mineral Identifier", group: "work", href: "/mineral-identifier/", text: "For hand samples and core. Pick what you see, and it narrows down which mineral it is, how to be sure, and what to test next." },
 	{ name: "Resume", group: "work", href: "/resume/", icon: "/projects/assets/svg/resume.svg", text: "My work history in geology." },
