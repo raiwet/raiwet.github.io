@@ -91,6 +91,16 @@ export function guideTests({ name, docs = DOCS, made: { Practice, Lessons, Explo
 		await page.click('text=All lessons'); await expect(page.locator(`#lesson-row-${last.id}`)).toBeInViewport({ ratio: 1 });
 	});
 
+	test('in a glossary, each term sits with its own meaning, apart from the next', async ({ page }) => {
+		await page.goto('./'); await tab(page, 'tools');
+		const id = await page.locator('#tool-names option', { hasText: /^Glossary$/ }).evaluateAll(all => all[0]?.value);
+		test.skip(!id, 'no glossary');
+		await page.selectOption('#tool-names', id);
+		const gaps = await page.locator('#tool-answer').evaluate(answer => [...answer.querySelectorAll('h3')].slice(0, 6).map((name, i, all) => { const words = name.nextElementSibling?.getBoundingClientRect(), next = all[i + 1], last = next && [...answer.querySelectorAll('p')].filter(one => one.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING).at(-1); return next && words ? { own: words.top - name.getBoundingClientRect().bottom, next: next.getBoundingClientRect().top - last.getBoundingClientRect().bottom } : null; }).filter(Boolean));
+		expect(gaps.length).toBeGreaterThan(1);
+		for (const { own, next } of gaps) expect(next, JSON.stringify(gaps)).toBeGreaterThan(own * 2);
+	});
+
 	test('a lesson is remembered, and practice keeps score', async ({ page }) => {
 		await page.goto('./');
 		const first = Lessons.LIST[0], right = first.check.choices.find(([, right]) => right)[0], kind = Practice.KINDS[0];
