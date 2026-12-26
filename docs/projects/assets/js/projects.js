@@ -58,7 +58,7 @@ const projects = [
 	{ name: "Mineral Identifier", group: "work", href: "/mineral-identifier/", text: "For hand samples and core. Pick what you see, and it narrows down which mineral it is, how to be sure, and what to test next." },
 	{ name: "Resume", group: "work", href: "/resume/", icon: "/projects/assets/svg/resume.svg", text: "My work history in geology." },
 	{ name: "Rock Classifier", group: "work", href: "/rock-classifier/", text: "Names a rock from its minerals or its chemistry, with the chart, a description and the names it could nearly be." },
-	{ name: "Stratigraphy", group: "work", href: "/stratigraphy/", text: "What's under the ground, layer by layer, in British Columbia, Alberta, Saskatchewan, Manitoba and Ontario. Look up a formation by any of its names, compare areas, and check a well's tops." },
+	{ name: "Stratigraphy", group: "work", href: "/stratigraphy/", text: "What's under the ground, layer by layer, in British Columbia, Alberta, Saskatchewan, Manitoba, Ontario and Quebec. Look up a formation by any of its names, compare areas, and check a well's tops." },
 
 	// Archive
 	{ name: "PDF Toolkit", group: "archive", href: "/pdf-toolkit/", text: "Merges, splits, reorders, turns and removes the pages of PDFs, and unlocks them." },
