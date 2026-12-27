@@ -84,8 +84,19 @@ function Learn({ key, more = {}, drawings }) {
 		const count = Lessons.LIST.filter(({ id }) => data.done[id]).length, next = Lessons.LIST.find(({ id }) => !data.done[id]);
 		$('lesson-list').replaceChildren(el('p', { textContent: count === 0 ? 'Start at the top and assume you know nothing. Each lesson takes a few minutes and has something to play with.' : count === Lessons.LIST.length ? 'That\u2019s all of them. Keep them fresh with Practice.' : `${count} of ${Lessons.LIST.length} done.` }),
 			...(next && count ? [el('button', { type: 'button', className: 'main', textContent: `Next: ${next.title}`, onclick: () => openLesson(next.id) })] : []),
-			...Lessons.PARTS.map(({ title, lessons }) => el('section', {}, el('h2', { textContent: title }), el('ol', { className: 'lessons' }, ...lessons.map(({ id, title, about }) => el('li', {}, el('button', { type: 'button', id: `lesson-row-${id}`, className: `lesson-row${data.done[id] ? ' lesson-done' : ''}`, onclick: () => openLesson(id) }, el('b', { textContent: `${title}${data.done[id] ? ' \u2713' : ''}` }), el('span', { className: 'muted', textContent: about }))))))));
+			...Lessons.PARTS.map(({ title, lessons }) => el('section', {}, el('h2', { textContent: title }), el('ol', { className: 'lessons' }, ...lessons.map(({ id, title, about }) => el('li', {}, el('button', { type: 'button', id: `lesson-row-${id}`, className: `lesson-row${data.done[id] ? ' lesson-done' : ''}`, onclick: () => openLesson(id) }, el('b', { textContent: title }), el('span', { className: 'muted', textContent: about })), ...(data.done[id] ? [tick(id, title)] : [])))))));
 	}
+	// The tick beside a lesson that's done. Tapping it marks the lesson not done, and it can be undone for a few seconds
+	function tick(id, title) {
+		const made = el('button', { type: 'button', className: 'lesson-tick', title: 'Mark as not done', onclick: () => {
+			setDone(id, false);
+			window.Tracker?.say(`\u201c${title}\u201d is marked not done.`, () => setDone(id, true));
+			$(`lesson-row-${id}`)?.focus({ preventScroll: true });
+		} }, el('span', { textContent: '\u2713' }));
+		made.setAttribute('aria-label', `${title}: done. Mark as not done`);
+		return made;
+	}
+	function setDone(id, done) { const top = scrollY; data.done[id] = done; keep(); progress?.noticed(id); showLessons(); if (view === 'learn' && !data.lesson) scrollTo(0, top); }
 	function openLesson(id) { leave(); data.lesson = id; keep(); showView('learn'); showLessons(); scrollTo(0, 0); }
 	// Back to the list where you left it. If you've gone on to a lesson that's out of sight from there, to that one
 	function allLessons(from) {
@@ -98,7 +109,7 @@ function Learn({ key, more = {}, drawings }) {
 		const piece = part => part.explore ? explorer(part) : part.heading ? el('h3', { textContent: part.heading }) : part.list ? el('ul', {}, ...part.list.map(words => html('li', '', words))) : html('p', '', part.text);
 		const more = [...practice.map(id => el('button', { type: 'button', textContent: `Practise: ${Practice.KINDS.find(kind => kind.id === id).name}`, onclick: () => { data.kind = id; keep(); newProblem(); showView('practice'); scrollTo(0, 0); } })), ...(tool ? [el('button', { type: 'button', textContent: 'Open the tool', onclick: () => { showTool(tool); showView('tools'); scrollTo(0, 0); } })] : [])];
 		$('lesson').replaceChildren(el('button', { type: 'button', className: 'link', textContent: '\u2190 All lessons', onclick: () => allLessons(lesson.id) }), el('h2', { className: 'lesson-title', textContent: title }), ...parts.map(piece),
-			el('section', { className: 'panel' }, el('h3', { textContent: 'Check yourself' }), el('p', { textContent: check.ask }), ...question(check.choices.map(([text, right, why]) => ({ text, right, why })), right => { if (right) { data.done[lesson.id] = true; keep(); progress?.noticed(); } }, right => right ? [] : [el('button', { type: 'button', textContent: 'Try again', onclick: () => { const top = scrollY; showLesson(lesson); scrollTo(0, top); } })])),
+			el('section', { className: 'panel' }, el('h3', { textContent: 'Check yourself' }), el('p', { textContent: check.ask }), ...question(check.choices.map(([text, right, why]) => ({ text, right, why })), right => { if (right) { data.done[lesson.id] = true; keep(); progress?.noticed(lesson.id); } }, right => right ? [] : [el('button', { type: 'button', textContent: 'Try again', onclick: () => { const top = scrollY; showLesson(lesson); scrollTo(0, top); } })])),
 			el('div', { className: 'row lesson-more' }, ...more), el('div', { className: 'row lesson-turn' }, ...(last ? [el('button', { type: 'button', id: 'lesson-previous', textContent: `Previous: ${last.title}`, onclick: () => openLesson(last.id) })] : []), ...(next ? [el('button', { type: 'button', className: 'main', id: 'lesson-next', textContent: `Next: ${next.title}`, onclick: () => openLesson(next.id) })] : [])));
 	}
 
