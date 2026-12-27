@@ -19,6 +19,7 @@
 //   drawings    optional: (figures, memory) => elements, if a drawing is more than a picture. memory is an
 //               object that lasts as long as the thing being played with, like which way a block is turned
 //   If the guides' progress.js is loaded, lessons done and scores are kept the same on every device (GuideProgress)
+// Before any lesson's done, the list starts with the page's own description (its meta tag), the same words as in the list of guides
 //   TOOLS       by id: { name, about, fields(), answer(), after() }. fields and answer give back elements
 function Learn({ key, more = {}, drawings }) {
 	const $ = id => document.getElementById(id);
@@ -82,7 +83,7 @@ function Learn({ key, more = {}, drawings }) {
 		$('lesson').hidden = !lesson;
 		if (lesson) return showLesson(lesson);
 		const count = Lessons.LIST.filter(({ id }) => data.done[id]).length, next = Lessons.LIST.find(({ id }) => !data.done[id]);
-		$('lesson-list').replaceChildren(el('p', { textContent: count === 0 ? 'Start at the top and assume you know nothing. Each lesson takes a few minutes and has something to play with.' : count === Lessons.LIST.length ? 'That\u2019s all of them. Keep them fresh with Practice.' : `${count} of ${Lessons.LIST.length} done.` }),
+		$('lesson-list').replaceChildren(el('p', { textContent: count === 0 ? document.querySelector('meta[name="description"]').content : count === Lessons.LIST.length ? 'That\u2019s all of them. Keep them fresh with Practice.' : `${count} of ${Lessons.LIST.length} done.` }),
 			...(next && count ? [el('button', { type: 'button', className: 'main', textContent: `Next: ${next.title}`, onclick: () => openLesson(next.id) })] : []),
 			...Lessons.PARTS.map(({ title, lessons }) => el('section', {}, el('h2', { textContent: title }), el('ol', { className: 'lessons' }, ...lessons.map(({ id, title, about }) => el('li', {}, el('button', { type: 'button', id: `lesson-row-${id}`, className: `lesson-row${data.done[id] ? ' lesson-done' : ''}`, onclick: () => openLesson(id) }, el('b', { textContent: title }), el('span', { className: 'muted', textContent: about })), ...(data.done[id] ? [tick(id, title)] : [])))))));
 	}
