@@ -18,6 +18,7 @@
 //   more        anything else to keep, with its starting value
 //   drawings    optional: (figures, memory) => elements, if a drawing is more than a picture. memory is an
 //               object that lasts as long as the thing being played with, like which way a block is turned
+//   If the guides' progress.js is loaded, lessons done and scores are kept the same on every device (GuideProgress)
 //   TOOLS       by id: { name, about, fields(), answer(), after() }. fields and answer give back elements
 function Learn({ key, more = {}, drawings }) {
 	const $ = id => document.getElementById(id);
@@ -97,24 +98,26 @@ function Learn({ key, more = {}, drawings }) {
 		const piece = part => part.explore ? explorer(part) : part.heading ? el('h3', { textContent: part.heading }) : part.list ? el('ul', {}, ...part.list.map(words => html('li', '', words))) : html('p', '', part.text);
 		const more = [...practice.map(id => el('button', { type: 'button', textContent: `Practise: ${Practice.KINDS.find(kind => kind.id === id).name}`, onclick: () => { data.kind = id; keep(); newProblem(); showView('practice'); scrollTo(0, 0); } })), ...(tool ? [el('button', { type: 'button', textContent: 'Open the tool', onclick: () => { showTool(tool); showView('tools'); scrollTo(0, 0); } })] : [])];
 		$('lesson').replaceChildren(el('button', { type: 'button', className: 'link', textContent: '\u2190 All lessons', onclick: () => allLessons(lesson.id) }), el('h2', { className: 'lesson-title', textContent: title }), ...parts.map(piece),
-			el('section', { className: 'panel' }, el('h3', { textContent: 'Check yourself' }), el('p', { textContent: check.ask }), ...question(check.choices.map(([text, right, why]) => ({ text, right, why })), right => { if (right) { data.done[lesson.id] = true; keep(); } }, right => right ? [] : [el('button', { type: 'button', textContent: 'Try again', onclick: () => { const top = scrollY; showLesson(lesson); scrollTo(0, top); } })])),
+			el('section', { className: 'panel' }, el('h3', { textContent: 'Check yourself' }), el('p', { textContent: check.ask }), ...question(check.choices.map(([text, right, why]) => ({ text, right, why })), right => { if (right) { data.done[lesson.id] = true; keep(); progress?.noticed(); } }, right => right ? [] : [el('button', { type: 'button', textContent: 'Try again', onclick: () => { const top = scrollY; showLesson(lesson); scrollTo(0, top); } })])),
 			el('div', { className: 'row lesson-more' }, ...more), el('div', { className: 'row lesson-turn' }, ...(last ? [el('button', { type: 'button', id: 'lesson-previous', textContent: `Previous: ${last.title}`, onclick: () => openLesson(last.id) })] : []), ...(next ? [el('button', { type: 'button', className: 'main', id: 'lesson-next', textContent: `Next: ${next.title}`, onclick: () => openLesson(next.id) })] : [])));
 	}
 
 	// ── Practice ─────────────────────────────────
 	const { KINDS } = Practice, triedOf = id => data.tried[id] || (data.tried[id] = { right: 0, tried: 0 });
+	// With what's been tried on other devices, if they're synced
+	const totalOf = id => { const here = triedOf(id), there = progress?.elsewhere(id) ?? { right: 0, tried: 0 }; return { right: here.right + there.right, tried: here.tried + there.tried }; };
 	function showKinds() {
-		$('practice-kind').replaceChildren(el('option', { value: '', textContent: 'A mix of everything' }), ...KINDS.map(({ id, name }) => { const { right, tried } = triedOf(id); return el('option', { value: id, textContent: tried ? `${name} (${right} of ${tried})` : name }); }));
+		$('practice-kind').replaceChildren(el('option', { value: '', textContent: 'A mix of everything' }), ...KINDS.map(({ id, name }) => { const { right, tried } = totalOf(id); return el('option', { value: id, textContent: tried ? `${name} (${right} of ${tried})` : name }); }));
 		$('practice-kind').value = data.kind;
 	}
 	function newProblem() {
 		// In a mix, what you've tried least or got wrong most comes up more often
-		const weight = ({ id }) => { const { right, tried } = triedOf(id); return 1 + 3 * (tried ? (tried - right) / tried : 0.6); };
+		const weight = ({ id }) => { const { right, tried } = totalOf(id); return 1 + 3 * (tried ? (tried - right) / tried : 0.6); };
 		let at = Math.random() * KINDS.reduce((sum, kind) => sum + weight(kind), 0);
 		const kind = KINDS.find(({ id }) => id === data.kind) || KINDS.find(kind => (at -= weight(kind)) <= 0) || KINDS[0];
 		const made = kind.make(Math.random), again = () => el('button', { type: 'button', className: 'main', id: 'practice-next', textContent: 'Next problem', onclick: () => { newProblem(); scrollTo(0, 0); } });
 		$('problem').replaceChildren(el('p', { className: 'problem-ask', textContent: made.ask }), ...(made.figure ? drawings([made.figure]) : []),
-			...question(made.choices, right => { const count = triedOf(kind.id); count.tried++; if (right) count.right++; keep(); showKinds(); }, () => [el('p', { textContent: made.worked }), ...(made.after ? drawings([made.after]) : []), el('div', { className: 'row' }, again(), el('button', { type: 'button', textContent: 'Read the lesson', onclick: () => openLesson(kind.lesson) }))]));
+			...question(made.choices, right => { const count = triedOf(kind.id); count.tried++; if (right) count.right++; keep(); progress?.noticed(); showKinds(); }, () => [el('p', { textContent: made.worked }), ...(made.after ? drawings([made.after]) : []), el('div', { className: 'row' }, again(), el('button', { type: 'button', textContent: 'Read the lesson', onclick: () => openLesson(kind.lesson) }))]));
 		showKinds();
 	}
 	$('practice-kind').addEventListener('change', () => { data.kind = $('practice-kind').value; keep(); newProblem(); });
@@ -149,8 +152,18 @@ function Learn({ key, more = {}, drawings }) {
 	function showTab() { const picked = document.querySelector('[name="view"]:checked').value; for (const name of ['learn', 'practice', 'tools']) $(`view-${name}`).hidden = name !== picked; view = picked; }
 	$('tabs').addEventListener('change', event => { if (!event.isTrusted) return showTab(); leave(); showTab(); goBack(); });  // not trusted: showView or remember.js switched it, not a tap
 
+	// Progress from other devices, if this guide has the guides' progress.js. What comes in later shows without moving the page
+	let progress = null;
+	function follow() {
+		if (typeof GuideProgress === 'undefined') return;
+		const titles = (list, name) => Object.fromEntries(list.map(one => [one.id, one[name]]));
+		progress = GuideProgress.follow({ key, data, keep, guide: document.title.replace(/ Guide$/, ''), lessons: titles(Lessons.LIST, 'title'), problems: titles(KINDS, 'name'),
+			changed() { if (!Lessons.find(data.lesson)) { const top = scrollY; showLessons(); if (view === 'learn') scrollTo(0, top); } showKinds(); } });
+	}
+
 	function start(tools) {
 		TOOLS = tools;
+		follow();
 		names.replaceChildren(...Object.entries(TOOLS).map(([value, { name }]) => el('option', { value, textContent: name })));
 		names.addEventListener('change', () => showTool(names.value));
 		showLessons();

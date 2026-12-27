@@ -9,11 +9,12 @@ files shared by all of them from the main site, by dated release: scripts from
     <script src="/projects/assets/js/2026-12-23/store.js"></script>
 
 The current release is **2026-12-25-2** (the second made that day), which the trackers (and the Library and the Mineral
-Identifier, which save the same way) are on. Tools that save nothing to a Sheet, and the guides, are
-still on **2026-12-23**. They differ only in saving, so there's no hurry to move them. The files only
-guides use (`learn.js`, `learn-parts.js`, `learn.css`, `learn-parts.css`) are in 2026-12-23 alone, so
-there's one copy to look after: bring them along when the guides move. Until then, a small fix to any
-other shared file goes in both.
+Identifier, which save the same way) are on. So are the guides, since 2026-12-27, when their progress
+started syncing. Tools that save nothing to a Sheet, and the Glacial Guide, are still on **2026-12-23**.
+They differ only in saving, so there's no hurry to move them. The files that guides and the geology
+references use (`learn.js`, `learn-parts.js`, `learn.css`, `learn-parts.css`) are in 2026-12-23 alone,
+so there's one copy to look after: a guide loads those from there and the rest from 2026-12-25-2. A
+small fix to any other shared file goes in both.
 
 ## Styles (`/projects/assets/css/2026-12-23/`)
 
