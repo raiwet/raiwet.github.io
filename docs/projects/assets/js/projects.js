@@ -56,6 +56,7 @@ const projects = [
 	{ name: "CPD Tracker", group: "work", href: "/cpd-tracker/", text: "Logs APEGS continuing professional development, tracks banked credits, and prints a year's record." },
 	{ name: "Geology", group: "work", href: "/geology/", text: "References to look things up in: Saskatchewan’s domains, Canada’s geologic provinces, the layers under every province and territory, and the timescale." },
 	{ name: "Mineral Identifier", group: "work", href: "/mineral-identifier/", text: "For hand samples and core. Pick what you see, and it narrows down which mineral it is, how to be sure, and what to test next." },
+	{ name: "Pebble Counter", group: "work", href: "/pebble-counter/", text: "Counts till sample pebbles by lithology and shape, in place of a paper tally sheet, with Google Sheets and Excel." },
 	{ name: "Resume", group: "work", href: "/resume/", icon: "/projects/assets/svg/resume.svg", text: "My work history in geology." },
 	{ name: "Rock Classifier", group: "work", href: "/rock-classifier/", text: "Names a rock from its minerals or its chemistry, with the chart, a description and the names it could nearly be." },
 
