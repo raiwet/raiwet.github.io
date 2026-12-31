@@ -63,6 +63,17 @@ export function guideTests({ name, docs = DOCS, made: { Practice, Lessons, Explo
 		}
 	});
 
+	test('a lesson’s right answer is written first, and the page moves it', async ({ page }) => {
+		for (const { id, check } of Lessons.LIST) expect(check.choices[0][1], id).toBe(true);
+		const seen = new Set(), some = Lessons.LIST.slice(0, 15); await page.goto('./'); await page.locator('.lesson-row').first().click();
+		for (const { id, title, check } of some) {
+			await expect(page.locator('.lesson-title')).toHaveText(title);
+			const shown = await page.locator('#lesson .answer-choice').allTextContents(); expect([...shown].sort(), id).toEqual(check.choices.map(([text]) => text).sort()); seen.add(shown.indexOf(check.choices[0][0]));
+			if (id !== Lessons.LIST.at(-1).id) await page.click('#lesson-next');
+		}
+		expect(seen.size).toBeGreaterThan(1);
+	});
+
 	test('Previous and Next go through the lessons', async ({ page }) => {
 		const [first, second] = Lessons.LIST, title = page.locator('.lesson-title');
 		await page.goto('./'); await page.locator('.lesson-row').first().click();

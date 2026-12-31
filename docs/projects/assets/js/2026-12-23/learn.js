@@ -7,7 +7,8 @@
 //
 // The guide loads these before it (none of them touch the page):
 //   Lessons     PARTS: [{ title, lessons }], LIST and find(id). A lesson: { id, title, about, parts, check, practice, tool }.
-//               A part is { text }, { heading }, { list } or { explore, start }. check is { ask, choices: [[text, isRight, why]] }
+//               A part is { text }, { heading }, { list } or { explore, start }. check is { ask, choices: [[text, isRight, why]] },
+//               with the right one first: the page moves it
 //   Practice    KINDS: [{ id, name, lesson, make(random) }]. make gives { ask, figure, choices: [{ text, right, why }], worked, after }
 //   Explorers   by name: { controls, show(values) }. A control is a slider { id, name, from, to, step, show } or a choice
 //               { id, name, options: [[value, label]] }. show is how a value is written: degrees, if not given. show gives { figures, words }
@@ -50,6 +51,15 @@ function Learn({ key, more = {}, drawings }) {
 		});
 		draw();
 		return el('div', { className: 'explorer' }, pictures, words, el('div', { className: 'sliders' }, ...boxes));
+	}
+
+	// A lesson's right answer is written first. This moves it, so it isn't always first on the page. It goes by the lesson's id,
+	// so it's in the same place every time
+	function placed(choices, id) {
+		const [first, ...others] = choices;
+		if (!first[1]) return choices;
+		others.splice([...id].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) % 9973, 7) % choices.length, 0, first);
+		return others;
 	}
 
 	// ── A question with answers to pick from. done(right) is called once, for the first pick ──
@@ -110,7 +120,7 @@ function Learn({ key, more = {}, drawings }) {
 		const piece = part => part.explore ? explorer(part) : part.heading ? el('h3', { textContent: part.heading }) : part.list ? el('ul', {}, ...part.list.map(words => html('li', '', words))) : html('p', '', part.text);
 		const more = [...practice.map(id => el('button', { type: 'button', textContent: `Practise: ${Practice.KINDS.find(kind => kind.id === id).name}`, onclick: () => { data.kind = id; keep(); newProblem(); showView('practice'); scrollTo(0, 0); } })), ...(tool ? [el('button', { type: 'button', textContent: 'Open the tool', onclick: () => { showTool(tool); showView('tools'); scrollTo(0, 0); } })] : [])];
 		$('lesson').replaceChildren(el('button', { type: 'button', className: 'link', textContent: '\u2190 All lessons', onclick: () => allLessons(lesson.id) }), el('h2', { className: 'lesson-title', textContent: title }), ...parts.map(piece),
-			el('section', { className: 'panel' }, el('h3', { textContent: 'Check yourself' }), el('p', { textContent: check.ask }), ...question(check.choices.map(([text, right, why]) => ({ text, right, why })), right => { if (right) { data.done[lesson.id] = true; keep(); progress?.noticed(lesson.id); } }, right => right ? [] : [el('button', { type: 'button', textContent: 'Try again', onclick: () => { const top = scrollY; showLesson(lesson); scrollTo(0, top); } })])),
+			el('section', { className: 'panel' }, el('h3', { textContent: 'Check yourself' }), el('p', { textContent: check.ask }), ...question(placed(check.choices, lesson.id).map(([text, right, why]) => ({ text, right, why })), right => { if (right) { data.done[lesson.id] = true; keep(); progress?.noticed(lesson.id); } }, right => right ? [] : [el('button', { type: 'button', textContent: 'Try again', onclick: () => { const top = scrollY; showLesson(lesson); scrollTo(0, top); } })])),
 			el('div', { className: 'row lesson-more' }, ...more), el('div', { className: 'row lesson-turn' }, ...(last ? [el('button', { type: 'button', id: 'lesson-previous', textContent: `Previous: ${last.title}`, onclick: () => openLesson(last.id) })] : []), ...(next ? [el('button', { type: 'button', className: 'main', id: 'lesson-next', textContent: `Next: ${next.title}`, onclick: () => openLesson(next.id) })] : [])));
 	}
 

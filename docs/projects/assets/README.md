@@ -126,6 +126,7 @@ folders with the same name: one in `js/`, one in `css/`.
   Importing (`import.js`), the month calendar (`calendar.js`), and setting up what's saved and
   synced (`saved`, `savedConnection` and `saveRows` in `tracker.js`, `merge` in `sync.js`) are
   shared instead of copied.
+  On 2026-12-31, `learn.js` in it began moving a lesson's right answer, which used to be the first button in every guide.
 - **2026-12c**: the JavaScript each tracker carried a copy of is in `tracker.js` and `popup.js`
   once. Fixes a fault in four trackers: connecting a new, empty Sheet emptied the device
   (`moveIn` in `sync.js`). Every Export now opens properly in Excel, accents and emoji included.
