@@ -66,8 +66,13 @@ export const test = base.extend({
 	},
 });
 
+// Settings asks for one link first, since 2026-12-30: this goes to the boxes for the address and key
+export async function byKey(page) {
+	if (await page.locator('#sheet-ways').isVisible()) await page.click('#sheet-ways [value=key]');
+}
 export async function connect(page, key, which = 'test') {
 	await page.click('#open-settings');
+	await byKey(page);
 	await page.fill('#sheet-url, #url', `https://script.google.com/macros/s/${which}/exec`);
 	await page.fill('#sheet-key, #key', key);
 	await page.click('#connect');
@@ -373,7 +378,7 @@ export function trackerTests(T) {
 		// The records here were already in the first Sheet, so nothing is waiting to be sent: the new
 		// Sheet has to be given them, or what comes back from it (nothing) would replace them
 		test('a connection link connects a device, and asks first', async ({ page, device }) => {
-			test.skip(!/2026-12-25-2/.test(await fs.readFile(`${DOCS}/index.html`, 'utf8')), 'an earlier release');
+			test.skip(!/data-main/.test(await fs.readFile(`${DOCS}/index.html`, 'utf8')), 'an earlier release');
 			await sheet.reset();
 			const key = await sheet.key();
 			await sheet.type('Connect', 3, 2, 'https://script.google.com/macros/s/test_1-a/exec');
@@ -395,10 +400,45 @@ export function trackerTests(T) {
 			const other = await device();
 			await other.goto('./');
 			await other.click('#open-settings');
+			await byKey(other);
 			await other.fill('#sheet-url', link);
 			await expect(other.locator('#sheet-key')).toHaveValue(key);
 			await other.click('#connect');
 			await expect.poll(() => T.labels(other), { timeout: 15000 }).toContain('Here first');
+		});
+
+		test('a connected device gives its link to the next one', async ({ page, device }) => {
+			test.skip(!/2026-12-30/.test(await fs.readFile(`${DOCS}/index.html`, 'utf8')), 'an earlier release');
+			await sheet.reset();
+			const key = await sheet.key();
+			await page.goto('./');
+			await T.add(page, 'Handed on');
+			await connect(page, key);
+			await page.click('#open-settings');
+			await expect(page.locator('#sheet-link')).toBeHidden();  // nothing private on show until it's asked for
+			await expect(page.locator('#sheet-key')).toBeHidden();
+			await page.evaluate(() => { navigator.clipboard.writeText = async text => { window.copied = text; }; });
+			await page.click('#copy-link');
+			await expect(page.locator('#connect-status')).toHaveText('Link copied.');
+			const link = await page.evaluate(() => window.copied);
+			expect(new URL(link).hash).toBe(`#connect=test.${key}`);
+			expect(new URL(link).pathname).toMatch(new RegExp(`^/${new URL(page.url()).pathname.split('/')[1]}/$`));
+			const other = await device();
+			await other.goto('./');
+			await other.click('#open-settings');
+			await other.fill('#sheet-link', 'https://raiwet.ca/');
+			await other.click('#connect');
+			await expect(other.locator('#connect-status')).toContainText('#connect=');  // says what's wrong
+			await other.fill('#sheet-link', link);
+			await other.click('#connect');
+			await expect(other.locator('#connect-status')).toContainText('Connected', { timeout: 15000 });
+			await expect.poll(() => T.labels(other), { timeout: 15000 }).toContain('Handed on');
+			// Edit brings the boxes back, filled in, and Cancel puts them away
+			await other.click('#edit-sheet');
+			await expect(other.locator('#sheet-link')).toHaveValue(link);
+			await other.click('#edit-sheet');
+			await expect(other.locator('#sheet-link')).toBeHidden();
+			await expect(other.locator('#copy-link')).toBeVisible();
 		});
 
 		test('moving to another Sheet brings everything along', async ({ page }) => {
@@ -478,6 +518,7 @@ export function trackerTests(T) {
 			await fetch(SHEET + '/', { method: 'POST', body: JSON.stringify({ key, ops: [{ action: 'save', table: tab, headers: ['ID', 'Note'], formats: ['@', '@'], rows: [['x1', 'theirs']] }], pull: [] }) });
 			await page.goto('./');
 			await page.click('#open-settings');
+			await byKey(page);
 			await page.fill('#sheet-url, #url', 'https://script.google.com/macros/s/test/exec');
 			await page.fill('#sheet-key, #key', key);
 			await page.click('#connect');
@@ -492,7 +533,7 @@ export function trackerTests(T) {
 		});
 
 		test('an iPhone\u2019s browser says what it can erase, and the Home Screen doesn\u2019t', async ({ device }) => {
-			test.skip(!/2026-12-25-2/.test(await fs.readFile(`${DOCS}/index.html`, 'utf8')), 'an earlier release');
+			test.skip(!/data-main/.test(await fs.readFile(`${DOCS}/index.html`, 'utf8')), 'an earlier release');
 			const as = async standalone => {
 				const page = await device();
 				await page.addInitScript(standalone => {

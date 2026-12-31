@@ -8,12 +8,13 @@ files shared by all of them from the main site, by dated release: scripts from
     <link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
     <script src="/projects/assets/js/2026-12-23/store.js"></script>
 
-The current release is **2026-12-25-2** (the second made that day), which the trackers (and the Library and the Mineral
+The current release is **2026-12-30**, which the trackers (and the Library and the Mineral
 Identifier, which save the same way) are on. So are the guides, since 2026-12-27, when their progress
 started syncing. Tools that save nothing to a Sheet, and the Glacial Guide, are still on **2026-12-23**.
 They differ only in saving, so there's no hurry to move them. The files that guides and the geology
 references use (`learn.js`, `learn-parts.js`, `learn.css`, `learn-parts.css`) are in 2026-12-23 alone,
-so there's one copy to look after: a guide loads those from there and the rest from 2026-12-25-2. A
+so there's one copy to look after: a guide loads those from there and the rest from 2026-12-30. The Pebble Counter
+is still on 2026-12-25-2: it has its own Settings, and uses only `install.js`, `sw-core.js` and the Sheet's script. A
 small fix to any other shared file goes in both.
 
 ## Styles (`/projects/assets/css/2026-12-23/`)
@@ -92,16 +93,21 @@ folders with the same name: one in `js/`, one in `css/`.
 - **Open in two tabs,** each takes in what the other saves (`saved` in `tracker.js`).
 - **The rules are written twice:** in `sheet-script.gs`, and in `Tables` in `sync.js` for files.
   `tests/shared` runs the same checks against both.
-- **Connecting a device** takes one link, made in the Sheet's `Connect` tab (`connectTab` in the
-  script): `raiwet.ca/<tool>/#connect=<id>.<key>`. Opening it asks first, then connects; pasted in
-  Settings it fills in both boxes (`connectionSettings` in `tracker.js`). What's after the `#` never
-  goes to a server, and it's taken out of the address straight away.
+- **Connecting a device** takes one link: `raiwet.ca/<tool>/#connect=<id>.<key>`. The first comes from
+  the Sheet's `Connect` tab (`connectTab` in the script). After that, any connected device gives it out:
+  Settings, Copy connection link. Opening the link asks first, then connects. In an app on an iPhone's
+  Home Screen it's pasted into Settings, which asks for the link first and has the address and key as
+  the other choice (`connectionSettings` in `tracker.js`). What's after the `#` never goes to a server,
+  and it's taken out of the address straight away.
 - **Changing `sheet-script.gs`** means everyone has to paste it into their Sheets again. So do it
   rarely, keep the tools working with the old one, change `VERSION` there, and change `SCRIPT_VERSION`
   in `sync.js` only if people need the new one: that's what makes the tools offer it in Settings.
 
 ## What changed in each release
 
+- **2026-12-30**: Settings asks for a connection link first, and a connected device has a button that
+  copies its link for the next one, whatever version of the script its Sheet has. The address and key
+  aren't on show once it's connected, until you tap Edit. Nothing about saving changed.
 - **2026-12-25-2**: records are kept in IndexedDB rather than localStorage. What's there moves in
   the first time each tool opens. A tool names what it keeps in `store.js`'s `data-main`, and all of
   its `app.js` goes inside `Tracker.start(function () { … })`, which waits until that's been read.

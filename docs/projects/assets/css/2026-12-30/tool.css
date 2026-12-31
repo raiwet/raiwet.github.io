@@ -1,0 +1,435 @@
+/* ─────────────────────────────────────────────
+   Shared parts for tools: page, buttons, boxes, choices, lists, messages and the rest.
+   Each tool sets its own --brand colour at the top of its style.css. The site's look
+   replaces those colours when you come from raiwet.ca (see look.js).
+
+   The styles are in layers. A later layer always wins over an earlier one, however long or
+   short the selectors are, so nothing here needs an important flag or a doubled class to win:
+     defaults  the colours, until the site's or the tool's own replace them
+     site      raiwet.ca's own styles, when a tool is opened from there (look.js)
+     base      plain things: the page, text, boxes to type in, buttons, the space between them
+     parts     things with a name: rows, choices, lists, charts, messages, pop-ups, calendars
+     tool      the tool's own style.css, which starts with @layer tool {
+     states    things that must win over everything, like hidden: hidden means hidden
+   ───────────────────────────────────────────── */
+@layer defaults, site, base, parts, tool, states;
+
+@layer defaults {
+
+:where(html) {
+	--bg: #ffffff;
+	--text: rgba(0, 0, 0, 0.8);
+	--brand-ink: #ffffff;
+	--danger: #b42318;  /* deleting, and what needs attention */
+	--danger-ink: #ffffff;
+	--brand-soft: var(--brand);
+	--pill-bg: color-mix(in srgb, var(--brand-soft) 20%, var(--bg));
+	/* Quieter text: grey with a tint of the tool's colour, like the site's */
+	--text-muted: color-mix(in srgb, var(--brand) 40%, #595959);
+	--box-radius: 10px;  /* corners of boxes you type in; buttons and choices stay round */
+	--box-bg: var(--bg);  /* inside boxes you type in */
+	--btn-bg: var(--pill-bg);  /* buttons that aren't the main one */
+	--btn-hover: color-mix(in srgb, var(--brand) 12%, var(--btn-bg));  /* and with the pointer over them */
+	color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	:where(html) {
+		--bg: #1b1b1d;
+		--text: rgba(255, 255, 255, 0.88);
+		--brand-ink: #1b1b1d;
+		--danger: #d92d20;
+		--text-muted: color-mix(in srgb, var(--brand) 40%, #a6a6a6);
+		--box-bg: color-mix(in srgb, var(--brand) 18%, var(--bg));  /* a light tint, so boxes stand out in the dark */
+		--btn-bg: color-mix(in srgb, var(--brand) 26%, var(--bg));  /* a bit stronger than the boxes */
+	}
+}
+
+}
+
+@layer base {
+
+:where(body) {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font: 0.9rem/1.6rem -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif;
+}
+
+.tool { max-width: 40rem; margin: 0 auto; padding: 0 25px 3rem; }
+/* The tool's own look has its logo where the site has its nav. The space for
+   it adds up to the nav's (70px and a 3rem gap), so everything below sits in
+   exactly the same place in both looks. */
+.nav:empty + .tool { padding-top: calc(70px + 3rem - 64px - 1rem); }
+html body { padding-bottom: 0; }  /* the site leaves room for its footer, which tools don't have */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }  /* iPhones otherwise enlarge some text in wide blocks, like tables that scroll sideways */
+
+.tool .logo { display: none; width: 64px; height: 64px; margin: 0 0 1rem; }
+.nav:empty + .tool .logo { display: block; }
+.tool h1 { margin: 0 0 1.5rem; font-size: clamp(1.4rem, 7.6vw, 2.6rem); line-height: 1.1; }  /* one line, even on phones */
+.tool :is(p, li, dt, dd) { font-size: 1rem; line-height: 1.6; }
+.tool :is(label, legend) { display: block; margin: 0 0 0.4rem; padding: 0; font-size: 1rem; font-weight: 600; }
+.tool fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.tool a { color: inherit; text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: 0.2em; }
+.tool .status { min-height: 1.6rem; margin: 0.6rem 0 1rem; overflow-wrap: anywhere; }
+.tool .muted { color: var(--text-muted); }
+.tool ::placeholder { color: var(--text-muted); opacity: 0.75; }
+
+/* ── Boxes to type in ─────────────────────────── */
+
+.tool :is([type="text"], [type="email"], [type="tel"], [type="url"], [type="date"], [type="number"], select, textarea) {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 48px;
+	padding: 0 1.1rem;
+	border: 2px solid var(--brand);
+	border-radius: var(--box-radius);
+	background: var(--box-bg);
+	color: var(--text);
+	font: inherit;
+	font-size: 1rem;  /* smaller than this makes iPhones zoom in */
+}
+/* Drop-downs drawn the same everywhere, so iPhones keep them the full height */
+.tool select:not([multiple]) {  /* :not() makes it win over the padding above */
+	padding-right: 2.6rem;
+	-webkit-appearance: none;
+	appearance: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-position: right 1.1rem center;
+	background-repeat: no-repeat;
+	background-size: 12px 8px;
+	cursor: pointer;
+}
+.tool [type="number"] { min-height: 44px; padding: 0 1rem; }
+.tool textarea:not([type]) { display: block; padding: 0.8rem 1.1rem; border-radius: var(--box-radius); line-height: 1.5; resize: vertical; }
+
+/* ── Buttons ──────────────────────────────────── */
+
+.tool :is(button, .button) {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-height: 44px;
+	padding: 0.3rem 1.2rem;
+	border: 2px solid transparent;
+	border-radius: 22px;
+	background: var(--btn-bg);  /* a light tint of the tool's colour */
+	color: var(--text);
+	font: inherit;
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.3;
+	text-decoration: none;
+	cursor: pointer;
+	touch-action: manipulation;
+}
+@media (hover: hover) { .tool :is(button, .button):hover { background: var(--btn-hover); } }  /* a little darker under the pointer, like the tabs */
+/* Greyed out: no tint, just a faint dashed outline */
+.tool :is(button:disabled, .button[aria-disabled="true"]) { border: 2px dashed color-mix(in srgb, var(--brand) 30%, var(--bg)); background: none; color: color-mix(in srgb, var(--text) 45%, var(--bg)); cursor: default; }
+.tool .button[aria-disabled="true"] { pointer-events: none; }
+/* The main button is filled */
+.tool button.main, .tool button.main:hover { border-color: var(--brand); background: var(--brand); color: var(--brand-ink); }
+.tool button.main:disabled { border: 2px solid transparent; background: color-mix(in srgb, var(--brand) 35%, var(--bg)); color: color-mix(in srgb, var(--brand) 75%, var(--text)); }
+/* iPhone Safari draws date boxes at its own width, with the date at the top: make them fill the
+   row like the other boxes, with the date in the middle */
+.tool [type="date"] { display: block; min-width: 100%; -webkit-appearance: none; appearance: none; text-align: left; }
+.tool [type="date"]::-webkit-date-and-time-value { min-height: 44px; margin: 0; line-height: 44px; text-align: left; }
+/* Boxes you can't change right now, like a connected Sheet's address until you tap Edit */
+.tool input[type="date"].locked { pointer-events: none; }  /* a locked date shouldn't open its picker */
+.tool :is(input, textarea).locked { border-color: color-mix(in srgb, var(--brand) 35%, var(--bg)); background: color-mix(in srgb, var(--brand) 7%, var(--bg)); color: var(--text-muted); cursor: default; }
+.tool :is(button, .button, input[type="checkbox"], summary):focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+/* Boxes you type in or pick from get no ring: the cursor shows where you are */
+.tool :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus { outline: none; }
+
+/* Headings, and the space between things that follow each other */
+.tool h2 { margin: 0 0 0.6rem; font-size: 1.15rem; }
+.row { margin: 0.9rem 0; }  /* the rest of a row is with the parts */
+.tool section > * + * { margin-top: 1rem; }
+.form > * + * { margin-top: 1rem; }
+.tool :is(.sync-sheet, .sync-file) > * + * { margin-top: 1rem; }
+
+/* ── Guide (the pop-up itself is in popup.css) ─ */
+
+.column-list { margin: 0.4rem 0; }  /* what a file's columns should be */
+:is(#guide, .column-list) dt { font-weight: 600; }
+.column-list dd { margin: 0 0 0.5rem; }
+#guide dd { margin: 0 0 0.6rem; }
+#guide a { text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: 0.2em; }
+
+}
+
+@layer parts {
+
+.row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.row > * { flex: none; }  /* buttons fit their words */
+
+/* Pick one (or tick any): radio buttons and checkboxes that look like pills */
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.choices label { position: relative; margin: 0; font-weight: 400; }
+.choices input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.choices span { display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 44px; padding: 0 1.1rem; border: 2px solid var(--brand); border-radius: 22px; }
+.choices:not(.views) input:not(:checked) + span { border-color: transparent; background: var(--btn-bg); }
+@media (hover: hover) { .choices:not(.views) label:hover input:not(:checked) + span { background: var(--btn-hover); } }
+.choices input:checked + span { background: var(--brand); color: var(--brand-ink); }
+.choices input:focus-visible + span { outline: 3px solid var(--text); outline-offset: 2px; }
+
+/* ── Where it saves (sync.js): Google Sheet, or a file on this computer ── */
+.tool .sync-store { display: grid; grid-template-columns: repeat(var(--n, 2), 1fr); gap: 4px; max-width: calc(var(--n, 2) * 10.5rem + (var(--n, 2) - 1) * 4px); margin: 0.6rem 0 1rem; padding: 4px; border-radius: 999px; background: var(--pill-bg); }
+.tool .sync-store span { min-height: 40px; padding: 0 0.8rem; border: 0; font-weight: 500; text-align: center; line-height: 1.2; }
+.tool .sync-store input:checked + span { background: var(--brand); color: var(--brand-ink); font-weight: 600; }
+.tool .sync-store input:focus-visible + span { outline-offset: -3px; }
+@media (max-width: 480px) { .tool .sync-store span { padding: 0 0.5rem; font-size: 0.9rem; } }
+.tool .sync-file .row { margin-top: 0.4rem; }
+.tool .sync-alert { line-height: 1.5; }  /* the file's gone missing: plain text, its first sentence in red */
+.tool .sync-alert button.link { font: inherit; }
+.tool .sync-alert:not([hidden]) + .sheet-state { margin-top: 1rem; }  /* room between the notice and the file's name */
+.tool .sync-alert > b { color: var(--danger); }  /* the first sentence only, not the links */
+/* The Sheet's script has an update: news, not a problem, so it isn't red */
+.script-update { margin: 0.8rem 0; padding: 0.8rem 1rem; border: 2px solid var(--brand); border-radius: 16px; background: color-mix(in srgb, var(--brand) 8%, var(--bg)); line-height: 1.5; }
+.script-update ol { margin: 0.6rem 0; padding-left: 1.3rem; }
+.script-update li { margin: 0.4rem 0; }
+.script-update button { display: block; min-height: 36px; margin-top: 0.4rem; }
+.sync-bar .sync-allow { flex: none; }
+
+/* The slot that holds messages ("Added", Undo) sits in the row with Settings and Guide. The message
+   itself floats at the bottom of the screen, so the slot takes no room, and Settings lines up with
+   everything above it. */
+.foot > #toast-home { display: contents; }
+
+/* ── Tab bars that stay at the top while scrolling (pin.js) ──
+   The band reaches the edges of the page. Its padding is taken back by negative margins, so the
+   bar sits exactly where it would without the band. */
+.tool .pin { position: sticky; top: 0; z-index: 6; margin: -0.6rem -25px; padding: 0.6rem 25px; background: var(--bg); }
+.tool .pin.pin-2 { top: var(--pin-h, 0px); z-index: 5; }
+.tool .pin.pin-3 { top: var(--pin-h2, 0px); z-index: 4; }
+.tool .pin.stuck { box-shadow: 0 8px 14px -12px rgb(0 0 0 / 0.35); clip-path: inset(0 0 -24px 0); }  /* the shadow along the bottom only, not the sides */
+.tool .pin.stuck.under { box-shadow: none; }  /* one shadow, under the lowest row */
+html { scroll-padding-top: calc(var(--pin-h2, 0px) + 0.75rem); }  /* scrolling to something leaves it clear of the bars */
+html.scrolled-down:has(.pin) { overscroll-behavior-y: none; }  /* scrolled down, no bounce past the end (on an iPhone it drags the pinned bars off the top); at the top, pull to refresh still works (pin.js) */
+
+/* ═════════════════════════════════════════════
+   The trackers, and parts that more than one tool uses. A tool's own style.css comes after
+   this, so it only needs what's different there. Something only one tool has stays in its
+   style.css; once a second tool needs it, move it here.
+   ═════════════════════════════════════════════ */
+
+/* Headings and spacing (a tracker is class="tool tracker") */
+.tracker h1 { margin-bottom: 1.2rem; }  /* closer to its tabs */
+.label { display: block; margin: 0 0 0.4rem; font-size: 1rem; font-weight: 600; }  /* looks like a label, for a group that isn't one box */
+.hint { margin-top: 0.4rem; }
+
+
+/* A box to tick, with its words beside it */
+.check { display: flex; align-items: center; gap: 0.6rem; font-weight: 400; cursor: pointer; }
+/* Any box to tick, drawn like the boxes you type in, and filled with a tick once it's on. (The pills
+   have boxes too, but those are hidden.) */
+.tool input[type="checkbox"]:not(.choices input) { -webkit-appearance: none; appearance: none; display: inline-grid; flex: none; place-content: center; box-sizing: border-box; width: 26px; height: 26px; margin: 0; border: 2px solid var(--brand); border-radius: 8px; background: var(--box-bg); cursor: pointer; }
+.tool input[type="checkbox"]:not(.choices input)::before { content: ""; width: 12px; height: 7px; margin-top: -3px; border: solid var(--brand-ink); border-width: 0 0 3px 3px; transform: rotate(-45deg) scale(0); transition: transform 0.12s; }
+.tool input[type="checkbox"]:not(.choices input):checked { background: var(--brand); }
+.tool input[type="checkbox"]:not(.choices input):checked::before { transform: rotate(-45deg) scale(1); }
+.tool input[type="checkbox"]:not(.choices input):disabled { border-color: color-mix(in srgb, var(--brand) 35%, var(--bg)); cursor: default; }
+@media (prefers-reduced-motion: reduce) { .tool input[type="checkbox"]:not(.choices input)::before { transition: none; } }
+@media (forced-colors: active) { .tool input[type="checkbox"]:not(.choices input) { -webkit-appearance: auto; appearance: auto; } }  /* high contrast: the system's own */
+
+/* A number with − and + beside it */
+.stepper { align-items: center; border: 2px solid var(--brand); border-radius: var(--box-radius); background: var(--box-bg); overflow: hidden; }
+.stepper :is(button, input) { min-height: 44px; padding: 0; border: 0; border-radius: 0; background: none; }
+
+/* Tabs across the top, and smaller ones like them (three unless a tool says otherwise) */
+.views { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 999px; background: var(--pill-bg); }
+.views span { min-height: 40px; padding: 0 1rem; border: 0; font-weight: 500; transition: background-color 0.15s, color 0.15s; }
+.views label:hover input:not(:checked) + span { background: color-mix(in srgb, var(--brand) 12%, transparent); }
+.views input:checked + span { background: var(--brand); color: var(--brand-ink); font-weight: 600; }
+.views input:focus-visible + span { outline-offset: -3px; }
+
+/* Where it's saved, under the tabs */
+.sync-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; margin: 0.8rem 0 1.4rem; }
+.sync-bar .sync-status { flex: 1 1 12rem; margin: 0; font-size: 0.95rem; line-height: 1.4; }
+
+/* Editing something already saved: says so above the form */
+.editing { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 0.6rem 0.6rem 1.1rem; border-radius: 22px; background: var(--pill-bg); }
+.editing button { min-height: 38px; }
+
+/* Two boxes side by side */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.pair > * { min-width: 0; }
+
+/* Boxes that share a row while there's room, and a unit to pick beside one */
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
+.units { display: flex; align-items: center; gap: 0.8rem; }
+.tool .units .choices span { min-height: 36px; padding: 0 0.9rem; }
+.fields .units { margin-top: 0.5rem; }
+
+/* An amount of money, with its $ inside the box */
+.money { display: flex; align-items: center; border: 2px solid var(--brand); border-radius: var(--box-radius); background: var(--box-bg); }
+.money span { padding-left: 1rem; font-weight: 600; color: var(--text-muted); }
+.tool .money input { flex: 1; min-width: 0; min-height: 44px; height: 44px; padding-left: 0.4rem; border: 0; background: none; }
+.amount { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Location: a box with a pin beside it */
+.place-row { display: flex; gap: 0.5rem; }
+#locate-status { margin: 0.4rem 0 0; }
+#locate-status:empty { display: none; }
+.place-row input { flex: 1; min-width: 0; }
+.tool .place-row button { flex: none; width: 48px; min-height: 48px; padding: 0; border-radius: 24px; }
+.place-row svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+
+/* Search: a box, and a button beside it where there is one */
+.search-row { display: flex; gap: 0.5rem; }
+.search-row input { flex: 1; min-width: 0; }
+.found:empty { display: none; }
+
+/* Something to fix: the box, and the message about it */
+.tool :is(input, select, textarea).bad { border-color: var(--brand); border-width: 3px; }
+.tool .error { color: var(--brand); font-weight: 600; }
+
+/* A small explanation under a box */
+.field-note { margin: 0.4rem 0 0; }
+
+/* Lists: a heading, with a count or total at the end */
+.list-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 1.6rem 0 0.3rem; }
+.list-head:first-child { margin-top: 0; }
+.list-head h2 { margin: 0; }
+/* Lists: a row with its buttons at the end */
+.list-item { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 0.35rem 0; border-top: 1px solid var(--pill-bg); }
+.list-item button { min-height: 34px; padding: 0.1rem 0.8rem; font-weight: 400; }
+.item-buttons { display: flex; gap: 0.4rem; flex: none; }
+
+/* Lists: what was logged, with a pencil */
+.entry { display: flex; align-items: center; gap: 0.8rem; padding: 0.7rem 0; border-top: 1px solid var(--pill-bg); }
+.entry > div { flex: 1; min-width: 0; }
+.entry b, .entry span { display: block; }
+.entry span { overflow-wrap: anywhere; }
+.entry button { flex: none; min-height: 38px; padding: 0.2rem 0.9rem; font-weight: 400; }
+
+/* Numbers at a glance */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.8rem; margin: 1rem 0 0; }
+.stats div { display: flex; flex-direction: column; padding: 0.7rem 1rem; border-radius: 16px; background: var(--pill-bg); }
+.stats dt { font-size: 0.9rem; }
+.stats .muted { font-size: 0.85rem; }
+.stats dd { margin: 0; font-size: 1.1rem; font-weight: 600; }
+.stats.big dd { font-size: 1.35rem; }
+
+/* A list with bars: name, amount, and how much of the biggest it is */
+.bar-row { display: flex; align-items: center; gap: 0.8rem; padding: 0.45rem 0; }
+.bar-row > div { flex: 1; min-width: 0; }
+.bar-row > .emoji { flex: none; width: 1.8rem; text-align: center; font-size: 1.3rem; }
+.bar-label { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 0.3rem; }
+.bar-label .amount { font-weight: 500; color: var(--text-muted); }
+.meter { height: 8px; border-radius: 4px; background: var(--pill-bg); overflow: hidden; }
+.meter span { display: block; height: 100%; border-radius: 4px; background: var(--brand); }
+.emoji { font-size: 1.15em; line-height: 1; }
+
+/* Line charts */
+.chart { min-height: 220px; }
+.chart svg { display: block; overflow: visible; }
+.chart text { fill: var(--text-muted); font-size: 12px; }
+.chart .grid { stroke: var(--pill-bg); }
+.chart .line { fill: none; stroke: var(--brand); stroke-width: 2.5; stroke-linejoin: round; }
+.chart circle { fill: var(--brand); }
+.tool .range span { min-height: 38px; padding: 0 0.9rem; }
+
+/* Edit (pencil) and remove (bin) buttons: round, just the icon; the label is read out */
+.tool .icon-btn { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 40px; min-height: 40px; padding: 0; }
+.icon-btn svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Month calendars: a heat map, darker for more (--heat on each day) */
+.month-nav { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.8rem; }
+.month-nav h2 { margin: 0; min-width: 9.5rem; text-align: center; }
+.month-nav .amount { margin-left: auto; }
+.month-nav svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.calendar .weekday { padding: 0.2rem 0; text-align: center; font-size: 0.8rem; color: var(--text-muted); }
+.calendar button.day { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; min-height: 48px; padding: 5px 6px; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--brand) var(--heat, 0%), var(--pill-bg)); color: inherit; font: inherit; text-align: left; }
+@media (min-width: 600px) { .calendar button.day { min-height: 64px; padding: 7px 8px; } }
+.calendar button.day:hover { outline: 2px solid color-mix(in srgb, var(--brand) 45%, transparent); outline-offset: -2px; }
+.calendar .day.blank { visibility: hidden; }
+.calendar .day .day-number { font-size: 0.85rem; color: var(--text-muted); }
+.calendar .day.hot .day-number { color: var(--brand-ink); }
+.calendar .day.today .day-number { font-weight: 800; }
+.calendar button.day.picked { box-shadow: inset 0 0 0 2px var(--text); }
+/* Each week's total at the end of its row, where there's room */
+.calendar .week-total { display: none; }
+@media (min-width: 960px) {
+	.calendar:has(.week-total) { grid-template-columns: repeat(7, minmax(0, 1fr)) 5.5rem; }
+	.calendar .week-total { display: flex; align-items: center; justify-content: flex-end; padding-right: 0.3rem; font-size: 0.85rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+	.calendar .weekday.week-total { font-weight: 400; }
+}
+#calendar-day { margin-top: 1.2rem; }  /* the day you tapped */
+.calendar-key { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1rem; margin: 0.6rem 0 0; }
+.heat-key { display: inline-flex; align-items: center; gap: 3px; }
+.heat-key i { width: 14px; height: 14px; border-radius: 4px; background: color-mix(in srgb, var(--brand) var(--heat), var(--pill-bg)); }
+.heat-key i:first-child { margin-left: 3px; }
+.heat-key i:last-child { margin-right: 3px; }
+
+/* Categories in Settings, or in a form */
+.category-fields { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; }
+#category-emoji { text-align: center; font-size: 1.3rem; }
+
+/* Delete, when it asks if you're sure: red, so it can't be mistaken for anything else */
+.tool button.danger { border-color: var(--danger); background: var(--danger); color: var(--danger-ink); }
+@media (hover: hover) { .tool button.danger:hover { background: color-mix(in srgb, var(--danger) 88%, #000); } }
+
+/* + New, beside the categories: a dashed outline */
+.new-category { padding: 0 1rem; border: 2px dashed var(--brand); background: none; font-weight: 500; }
+@media (hover: hover) { .new-category:hover { background: var(--btn-hover); } }
+
+/* Buttons that look like links, and quiet ones */
+.tool button.link { display: inline; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: 0.2em; }
+.tool button.quiet { background: none; flex: 0 1 auto; padding-left: 0; padding-right: 0; border-color: transparent; color: var(--text-muted); font-weight: 400; text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* A bubble above Settings until a Sheet is connected. It has a row of its own, so it never covers Save */
+.nudge-row { flex: 0 0 100%; }
+.nudge-row:has(> .nudge[hidden]) { display: none; }
+.nudge { position: relative; max-width: 22rem; margin-bottom: 0.6rem; box-sizing: border-box; padding: 0.8rem 2.4rem 0.8rem 1rem; border-radius: 16px; background: var(--brand); color: var(--brand-ink); box-shadow: 0 6px 20px rgb(0 0 0 / 0.18); font-size: 0.95rem; line-height: 1.45; }
+.nudge::after { content: ""; position: absolute; top: 100%; left: 2.2rem; border: 9px solid transparent; border-top-color: var(--brand); }
+.nudge p { margin: 0; }
+.nudge p + p { margin-top: 0.35rem; font-weight: 600; }
+.tool .nudge button.link { color: inherit; text-decoration-color: currentColor; }
+.tool .nudge .nudge-close { position: absolute; top: 0.3rem; right: 0.3rem; width: 32px; min-height: 32px; padding: 0; border: 0; border-radius: 16px; background: none; color: inherit; font-size: 1.3rem; line-height: 1; }
+
+/* Settings: connected to a Sheet or not */
+.dialog-body h3[id] { scroll-margin-top: 0.8rem; }
+.sheet-state { display: inline-flex; align-items: center; gap: 0.45rem; margin: 0.2rem 0 0; padding: 0.35rem 1rem; border: 2px dashed color-mix(in srgb, var(--brand) 55%, var(--bg)); border-radius: 20px; font-size: 0.95rem; font-weight: 600; }
+.sheet-state svg { display: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.sheet-state.on { padding-left: 0.75rem; border: 2px solid var(--brand); background: var(--brand); color: var(--brand-ink); }
+.sheet-state.on svg { display: block; }
+.sheet-state.trouble { background: none; color: var(--text); }
+#disconnect-row { margin: -0.4rem 0 0; }
+#disconnect-row:has([hidden]) { display: none; }
+
+/* Messages: pop up at the bottom for a few seconds */
+.toast { position: fixed; left: 50%; bottom: calc(1.2rem + env(safe-area-inset-bottom)); z-index: 20; display: flex; align-items: center; gap: 0.9rem; width: max-content; max-width: calc(100% - 2rem); box-sizing: border-box; padding: 0.7rem 1.2rem; border-radius: 18px; background: var(--brand); color: var(--brand-ink); box-shadow: 0 8px 28px rgb(0 0 0 / 0.25); font-weight: 600; opacity: 0; pointer-events: none; transform: translate(-50%, 1rem); transition: opacity 0.2s, transform 0.2s; }
+.toast.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.toast button { flex: none; min-height: 32px; padding: 0.1rem 0.9rem; border: 0; border-radius: 999px; background: var(--brand-ink); color: var(--brand); font-weight: 700; }  /* Undo: the message's colours swapped, so it's as easy to read */
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+/* Dropping a file on the page to import it, and what a file should look like */
+.drop-zone { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: color-mix(in srgb, var(--bg) 80%, transparent); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); pointer-events: none; }
+.drop-zone div { padding: 2.2rem 2rem; border: 3px dashed var(--brand); border-radius: 24px; background: var(--bg); font-size: 1.15rem; font-weight: 600; text-align: center; }
+.example { overflow-x: auto; padding: 0.8rem 1rem; border-radius: 14px; background: var(--pill-bg); font-size: 0.85rem; line-height: 1.5; white-space: pre; }
+
+/* Read out, but not shown */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* On a computer: as wide as the rest of the site, with a column beside the form */
+@media (min-width: 960px) {
+	main.tool { max-width: calc(900px + 50px); }
+	.views { display: inline-grid; grid-template-columns: repeat(3, 8.5rem); }
+	.side-split:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 2.5rem; align-items: start; }
+	.side-split > * { grid-column: 1; }
+	.side-split > .side { grid-column: 2; grid-row: 1 / span 40; position: sticky; top: 1.5rem; margin-top: 0; }
+	.side-split:not(:has(> .side:not([hidden]):not(:empty))) { max-width: 40rem; grid-template-columns: minmax(0, 1fr); }  /* nothing beside it: keep the form a comfortable width */
+	.side-split > .side:empty { display: none; }
+}
+
+}
+
+/* ═════════════════════════════════════════════
+   States: the last layer, so they win over the tool's own styles with no important flag
+   ═════════════════════════════════════════════ */
+@layer states {
+	[hidden] { display: none; }  /* hidden means hidden, whatever display a style gives it */
+	@media (max-width: 959px) { .tool .pin.stuck .pin-hide { display: none; } }  /* on a phone, hidden while its bar is held at the top (pin.js) */
+}
