@@ -75,6 +75,15 @@ export const screens = {
 		['new exercise', all(click('#open-settings'), click('#add-exercise'))], ['new exercise, not filled in', inPage(() => document.getElementById('new-form').requestSubmit())],
 		['editing', all(close, view('history'), click('.entry .icon-btn, .entry button'))],
 	],
+	'task-planner': [
+		['empty', wait(0)],
+		['added', all(fill('add-task', 'Ask about the lease'), click('#add-form .main'), fill('add-task', 'Look for a new place'), click('#add-form .main'))],
+		['a step', all(view('plan'), click('.task-buttons button'), fill('new-step', ''), wait(100))],
+		['details', all(click('.task-name'), wait(100))],
+		['filter', all(close, click('#open-filter'))],
+		['settings', all(close, click('#open-settings'), wait(600))],
+		['finished', all(close, view('finished'))],
+	],
 	'weight-tracker': [
 		...['2026-10-01', '2026-11-05', '2026-12-10'].map((date, i) => [`weight ${i + 1}`, all(view('log'), fill('date', date), fill('weight', String(82 - i)), fill('notes', 'Before breakfast'), fill('waist', '90'), click('#save'))]),
 		['more details', inPage(() => { document.getElementById('more-details').open = true; })], ['history', view('history')], ['progress', view('progress')], ['a shorter time', pick('range', 0)],

@@ -38,6 +38,7 @@ const projects = [
 	{ name: "Reading Tracker", group: "personal", href: "/reading-tracker/", text: "What you're reading, what's up next, and what you've read, with covers and ratings." },
 	{ name: "Spending Tracker", group: "personal", href: "/spending-tracker/", text: "Records what you spend each day, with daily, monthly and yearly totals." },
 	{ name: "Subscription Tracker", group: "personal", href: "/subscription-tracker/", text: "Keeps track of your subscriptions and when they renew, and adds each renewal to your spending." },
+	{ name: "Task Planner", group: "personal", href: "/task-planner/", text: "Projects and tasks in the order they have to happen, with what to do next worked out for you." },
 	{ name: "Weight Tracker", group: "personal", href: "/weight-tracker/", text: "Tracks your weight, BMI and goal." },
 	{ name: "Workout Tracker", group: "personal", href: "/workout-tracker/", text: "Logs workouts and charts your progress." },
 

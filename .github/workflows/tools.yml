@@ -36,6 +36,9 @@ jobs:
   reading-tracker:
     uses: raiwet/reading-tracker/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
+  task-planner:
+    uses: raiwet/task-planner/.github/workflows/test.yml@main
+    with: { site-ref: '${{ github.sha }}' }
   weight-tracker:
     uses: raiwet/weight-tracker/.github/workflows/test.yml@main
     with: { site-ref: '${{ github.sha }}' }
