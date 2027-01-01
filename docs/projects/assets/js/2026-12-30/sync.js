@@ -137,6 +137,7 @@
 		'Highlights': 'Library', 'Reading places': 'Library',
 		'Books': 'Reading Tracker', 'Reading settings': 'Reading Tracker',
 		'Body weight': 'Weight Tracker', 'Weight settings': 'Weight Tracker',
+		'Tasks': 'Task Planner', 'Task categories': 'Task Planner', 'Task views': 'Task Planner',
 		'Sets': 'Workout Tracker', 'Exercises': 'Workout Tracker', 'Workout settings': 'Workout Tracker',
 	};
 
